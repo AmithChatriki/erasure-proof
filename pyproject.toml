@@ -8,6 +8,8 @@ dependencies = [
     "retrieval-ci @ git+https://github.com/AmithChatriki/retrieval-ci@a599b64bb346afdfac1d18d22e0f3933696974fa",
     "lancedb==0.42.1",
     "numpy>=2.0",
+    # Pinned because the generated people depend on Faker's name lists.
+    "faker==40.69.0",
 ]
 
 [project.optional-dependencies]
@@ -17,6 +19,8 @@ dev = ["pytest>=8.0"]
 requires = ["setuptools>=69"]
 build-backend = "setuptools.build_meta"
 
-# No package yet: the generator, eraser and verifier land under src/ in the next steps.
-[tool.setuptools]
-packages = []
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
