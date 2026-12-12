@@ -8,6 +8,8 @@ dependencies = [
     "retrieval-ci @ git+https://github.com/AmithChatriki/retrieval-ci@a599b64bb346afdfac1d18d22e0f3933696974fa",
     "lancedb==0.42.1",
     "numpy>=2.0",
+    "pyarrow>=16",
+    "pyyaml>=6.0",
     # Pinned because the generated people depend on Faker's name lists.
     "faker==40.69.0",
 ]
