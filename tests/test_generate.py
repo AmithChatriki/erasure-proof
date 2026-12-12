@@ -23,8 +23,8 @@ def data():
 
 
 def test_the_same_seed_writes_the_same_files(tmp_path):
-    write(generate(seed=7), tmp_path / "a")
-    write(generate(seed=7), tmp_path / "b")
+    write(generate(seed=7), tmp_path / "a" / "data", tmp_path / "a" / "truth")
+    write(generate(seed=7), tmp_path / "b" / "data", tmp_path / "b" / "truth")
     files = sorted(p.relative_to(tmp_path / "a") for p in (tmp_path / "a").rglob("*") if p.is_file())
     assert files
     for f in files:
@@ -87,7 +87,7 @@ def test_no_mobile_or_email_appears_without_a_manifest_entry(data):
 
 
 def test_tickets_load_and_chunk_with_retrieval_ci(data, tmp_path):
-    write(data, tmp_path)
+    write(data, tmp_path, tmp_path / "truth")
     corpus = load_corpus(tmp_path / "tickets")
     assert len(corpus) == len(data.tickets)
     for doc in corpus.values():
@@ -103,8 +103,8 @@ def test_eval_questions_point_at_their_customers_tickets(data):
 
 
 def test_manifest_lists_every_ticket_and_question_for_each_customer(data, tmp_path):
-    write(data, tmp_path)
-    manifest = json.loads((tmp_path / "manifest.json").read_text())
+    write(data, tmp_path / "data", tmp_path / "truth")
+    manifest = json.loads((tmp_path / "truth" / "manifest.json").read_text())
     tickets = Counter(s for t in data.tickets for s in t.subject_ids)
     questions = Counter(s for q in data.questions for s in q.subject_ids)
     for c in data.customers:

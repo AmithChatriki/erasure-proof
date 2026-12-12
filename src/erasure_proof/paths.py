@@ -13,20 +13,12 @@ class DataPaths:
     root: Path
 
     @property
-    def customers(self) -> Path:
-        return self.root / "customers.jsonl"
-
-    @property
     def tickets(self) -> Path:
         return self.root / "tickets"
 
     @property
     def eval_questions(self) -> Path:
         return self.root / "eval" / "customer_questions.jsonl"
-
-    @property
-    def manifest(self) -> Path:
-        return self.root / "manifest.json"
 
     @property
     def registry(self) -> Path:

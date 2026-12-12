@@ -30,8 +30,8 @@ from erasure_proof.summaries import write_summaries
 from erasure_proof.ticket_index import load_documents, plan_index_update, ticket_subjects
 
 
-def build(paths: DataPaths, embedder: Embedder, help_centre: Path | None) -> None:
-    customers = build_registry(paths.customers, paths.registry)
+def build(paths: DataPaths, customers_file: Path, embedder: Embedder, help_centre: Path | None) -> None:
+    customers = build_registry(customers_file, paths.registry)
     matcher = SubjectMatcher(load_customers(paths.registry))
     index = LanceIndex(paths.index)
     operations = plan_index_update(
@@ -70,6 +70,7 @@ def main() -> None:
     commands = parser.add_subparsers(dest="command", required=True)
     build_cmd = commands.add_parser("build")
     build_cmd.add_argument("--help-centre", type=Path, help="a folder of retrieval-ci articles")
+    build_cmd.add_argument("--customers", type=Path, default=Path("truth/customers.jsonl"))
     commands.add_parser("traffic")
     ask_cmd = commands.add_parser("ask")
     ask_cmd.add_argument("question")
@@ -85,7 +86,7 @@ def main() -> None:
 
     embedder = SentenceTransformerEmbedder(read_pin("primary", args.models_lock))
     if args.command == "build":
-        build(paths, embedder, args.help_centre)
+        build(paths, args.customers, embedder, args.help_centre)
     elif args.command == "traffic":
         traffic(paths, embedder)
     else:
