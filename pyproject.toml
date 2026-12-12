@@ -1,0 +1,22 @@
+[project]
+name = "erasure-proof"
+version = "0.1.0"
+description = "Deletes a person from every store of a RAG stack and proves they cannot be recovered."
+requires-python = ">=3.12"
+dependencies = [
+    # The RAG stack this project erases from, pinned to the commit that added subject_ids.
+    "retrieval-ci @ git+https://github.com/AmithChatriki/retrieval-ci@a599b64bb346afdfac1d18d22e0f3933696974fa",
+    "lancedb==0.42.1",
+    "numpy>=2.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+# No package yet: the generator, eraser and verifier land under src/ in the next steps.
+[tool.setuptools]
+packages = []

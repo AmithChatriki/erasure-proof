@@ -1,0 +1,19 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+/build/
+/dist/
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+
+# Synthetic customers and every store built from them. Regenerated from a
+# seed, never committed, so no person's data ever enters git history.
+data/
+
+# Editor and OS
+.vscode/
+.DS_Store
