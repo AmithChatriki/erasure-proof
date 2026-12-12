@@ -13,6 +13,8 @@ __pycache__/
 # Synthetic customers and every store built from them. Regenerated from a
 # seed, never committed, so no person's data ever enters git history.
 data/
+# Nightly archives of data/, so they hold the same people.
+backups/
 
 # Editor and OS
 .vscode/
