@@ -4,10 +4,12 @@
     python -m erasure_proof.cli traffic
     python -m erasure_proof.cli ask "Has the refund for Ravi Menon reached the wallet?"
     python -m erasure_proof.cli backup
+    python -m erasure_proof.cli erase SUBJECT_ID
 
 `build` loads the registry, indexes the tickets (and help-centre articles, if
 given) and writes the summaries table. `traffic` sends every customer eval
 question through the ask path, which fills the cache and the request log.
+`erase` runs the v0 eraser and prints how many records each store lost.
 """
 
 import argparse
@@ -23,6 +25,7 @@ from retrieval_ci.index import LanceIndex
 
 from erasure_proof import backup, cache
 from erasure_proof.ask import Searcher, ask
+from erasure_proof.eraser import UnknownSubject, erase
 from erasure_proof.matcher import SubjectMatcher
 from erasure_proof.paths import DataPaths
 from erasure_proof.registry import build_registry, load_customers
@@ -76,9 +79,19 @@ def main() -> None:
     ask_cmd.add_argument("question")
     backup_cmd = commands.add_parser("backup")
     backup_cmd.add_argument("--backups", type=Path, default=Path("backups"))
+    erase_cmd = commands.add_parser("erase")
+    erase_cmd.add_argument("subject_id")
     args = parser.parse_args()
 
     paths = DataPaths(args.data)
+    if args.command == "erase":
+        # A wrong or already-erased id is an operator mistake, not a crash.
+        try:
+            report = erase(paths, args.subject_id)
+        except (ValueError, UnknownSubject) as refused:
+            parser.exit(1, f"erase refused: {refused}\n")
+        print(json.dumps(report, indent=1))
+        return
     if args.command == "backup":
         archive, expired = backup.run_nightly(paths.root, args.backups, datetime.now(UTC).date())
         print(f"wrote {archive}, deleted {len(expired)} expired archives")
