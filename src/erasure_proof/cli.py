@@ -101,7 +101,9 @@ def main() -> None:
             "erased": erased,
             "complete": findings.complete,
             "residuals": findings.residuals,
-            "namesake_hits": findings.namesake_hits,
+            # Only a name shared with someone kept, and nothing to say whose: a person reviews these.
+            "possible_residuals": findings.possible,
+            "settled_as_namesake": findings.settled,
             "stores_searched": findings.stores,
         }
         print(json.dumps(report, indent=1))
