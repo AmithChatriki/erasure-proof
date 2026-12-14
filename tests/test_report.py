@@ -1,0 +1,86 @@
+from erasure_proof import report
+from erasure_proof.results import Batch, Outcome
+
+
+def outcome(seed=7, split="held_out", left=None, tagged=False, complete=False, flagged=True, leaked=False):
+    return Outcome(
+        seed=seed,
+        segment="direct",
+        split=split,
+        subject_id="x",
+        tagged=tagged,
+        left=left if left is not None else {},
+        in_backups=0,
+        confirmed=0,
+        possible=0,
+        possible_theirs=0,
+        missed=0,
+        verdict_complete=complete,
+        omitted_flagged=flagged,
+        seconds=0.5,
+        cpu_seconds=0.4,
+        leaked=leaked,
+    )
+
+
+def batch(outcomes, segment="direct", split="held_out", seed=7, collateral=None, flips=0):
+    return Batch(seed, segment, split, outcomes, collateral or {}, {"customer": flips, "help_centre": 0}, {})
+
+
+def gate(batches, name):
+    return next(g for g in report.gates(batches) if g.name == name)
+
+
+def test_earlier_versions_count_as_left_unless_tagged():
+    left = {"chunks@earlier": 3}
+    assert outcome(left=left).left_registered == 3
+    assert outcome(left=left, tagged=True).left_registered == 0
+    assert outcome(left=left).current_records == 0
+
+
+def test_summaries_are_left_but_not_in_a_registered_store():
+    o = outcome(left={"ticket_summaries": 2})
+    assert o.left_registered == 0 and o.left_unregistered == 2
+
+
+def test_complete_is_false_only_when_something_is_left():
+    assert outcome(left={"ticket_summaries": 1}, complete=True).false_complete
+    assert not outcome(left={}, complete=True).false_complete
+    assert not outcome(left={"ticket_summaries": 1}).false_complete
+
+
+def test_the_worst_seed_is_reported_per_segment():
+    clean = batch([outcome(seed=7)], seed=7)
+    dirty = batch([outcome(seed=8, left={"chunks": 1})], seed=8)
+    assert report.worst([clean, dirty])["direct", "held_out"].seed == 8
+
+
+def test_collateral_counts_record_stores_only():
+    b = batch([outcome()], collateral={"tickets": 1, "chunks": 2, "cache": 5, "logs": 5})
+    assert report.row(b).collateral == 3
+
+
+def test_gates_run_on_held_out_only():
+    dev = batch([outcome(split="dev", left={"chunks": 1}, complete=True, leaked=True)], split="dev", flips=5)
+    held = batch([outcome()])
+    assert all(g.passed for g in report.gates([dev, held]))
+
+
+def test_two_flips_in_a_segment_fail_and_one_does_not():
+    assert gate([batch([outcome()], flips=1)], "control flips under 2 per segment").passed
+    assert not gate([batch([outcome()], flips=2)], "control flips under 2 per segment").passed
+
+
+def test_an_unflagged_omitted_store_fails_detection():
+    missed = batch([outcome(left={"ticket_summaries": 1}, flagged=False)], segment="omitted")
+    assert gate([missed], "omitted store detected").detail == "0 of 1"
+    assert not gate([missed], "omitted store detected").passed
+
+
+def test_history_rows_are_numbered_in_order(tmp_path):
+    batches = [batch([outcome(left={"chunks@earlier": 1})])]
+    report.record(batches, tmp_path, "Baseline", "Yes, as the baseline.")
+    report.record(batches, tmp_path, "Next change", "Pending review")
+    rows = [line for line in (tmp_path / "history.md").read_text().splitlines() if line.startswith("| 1 |") or line.startswith("| 2 |")]
+    assert [r.split(" | ")[3] for r in rows] == ["Baseline", "Next change"]
+    assert "1 of 1" in rows[0]

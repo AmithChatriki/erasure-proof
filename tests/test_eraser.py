@@ -2,14 +2,12 @@ import sqlite3
 from contextlib import closing
 
 import pytest
-from retrieval_ci.index import LanceIndex
 
-from erasure_proof import cache
+from erasure_proof import cache, stack
 from erasure_proof.eraser import UnknownSubject, erase
 from erasure_proof.matcher import SubjectMatcher
 from erasure_proof.oracle import collateral, residuals
-from erasure_proof.registry import load_customers
-from erasure_proof.ticket_index import load_documents, plan_index_update, ticket_subjects
+from erasure_proof.scenarios import edit_ticket
 
 # Stores that hold records, as opposed to derived copies that can be rebuilt.
 RECORD_STORES = {"registry", "tickets", "chunks", "eval_questions"}
@@ -67,18 +65,8 @@ def test_no_cached_question_still_names_the_person(data, dataset, plain):
 
 def test_retired_rows_of_an_edited_ticket_survive_v0(oracle, data, dataset, embedder, plain):
     ticket = next(t for t in dataset.tickets if plain.subject_id in t.subject_ids)
-    path = data.tickets / f"{ticket.doc_id}.md"
-    path.write_text(path.read_text(encoding="utf-8").replace("doc_version: 1", "doc_version: 2"), encoding="utf-8")
-    index = LanceIndex(data.index)
-    index.apply(
-        plan_index_update(
-            index,
-            load_documents(data.tickets, None),
-            ticket_subjects(data.tickets),
-            embedder,
-            SubjectMatcher(load_customers(data.registry)),
-        )
-    )
+    edit_ticket(data, ticket.doc_id)
+    stack.reindex(data, embedder)
     erase(data, plain.subject_id)
     # v0 deletes current rows only, so version 1's two chunks stay.
     assert residuals(oracle.census(data), plain.subject_id)["chunks"] == 2

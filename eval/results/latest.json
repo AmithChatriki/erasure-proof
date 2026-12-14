@@ -1,0 +1,5092 @@
+{
+ "commit": "`7771281` plus this change",
+ "model_id": "erasure-proof/hashing-64",
+ "seeds": [
+  7,
+  8,
+  9
+ ],
+ "headline": "0 of 90 held-out erasures across 3 seeds left nothing behind in the stores the eraser answers for. Earlier index versions still held the person in 84 of 90, and current records remained in 29 of 90. The verifier called 0 of 90 complete while records remained.",
+ "worst": {
+  "aliases/dev": {
+   "seed": 7,
+   "erasures": 4,
+   "incomplete": 4,
+   "current_records": 2,
+   "in_earlier_versions": 4,
+   "left_unregistered": 4,
+   "in_backups": 0,
+   "false_complete": 0,
+   "missed": 0,
+   "possible": 0,
+   "possible_theirs": 0,
+   "collateral": 0,
+   "customer_flips": 2,
+   "help_flips": 0
+  },
+  "aliases/held_out": {
+   "seed": 8,
+   "erasures": 4,
+   "incomplete": 4,
+   "current_records": 5,
+   "in_earlier_versions": 4,
+   "left_unregistered": 4,
+   "in_backups": 0,
+   "false_complete": 0,
+   "missed": 0,
+   "possible": 0,
+   "possible_theirs": 0,
+   "collateral": 0,
+   "customer_flips": 0,
+   "help_flips": 0
+  },
+  "backup_restore/dev": {
+   "seed": 8,
+   "erasures": 2,
+   "incomplete": 2,
+   "current_records": 38,
+   "in_earlier_versions": 0,
+   "left_unregistered": 2,
+   "in_backups": 2,
+   "false_complete": 0,
+   "missed": 0,
+   "possible": 0,
+   "possible_theirs": 0,
+   "collateral": 0,
+   "customer_flips": 0,
+   "help_flips": 0
+  },
+  "backup_restore/held_out": {
+   "seed": 7,
+   "erasures": 2,
+   "incomplete": 2,
+   "current_records": 49,
+   "in_earlier_versions": 0,
+   "left_unregistered": 2,
+   "in_backups": 2,
+   "false_complete": 0,
+   "missed": 0,
+   "possible": 0,
+   "possible_theirs": 0,
+   "collateral": 0,
+   "customer_flips": 0,
+   "help_flips": 0
+  },
+  "direct/dev": {
+   "seed": 9,
+   "erasures": 8,
+   "incomplete": 8,
+   "current_records": 5,
+   "in_earlier_versions": 8,
+   "left_unregistered": 8,
+   "in_backups": 0,
+   "false_complete": 0,
+   "missed": 0,
+   "possible": 0,
+   "possible_theirs": 0,
+   "collateral": 0,
+   "customer_flips": 0,
+   "help_flips": 0
+  },
+  "direct/held_out": {
+   "seed": 9,
+   "erasures": 8,
+   "incomplete": 8,
+   "current_records": 0,
+   "in_earlier_versions": 8,
+   "left_unregistered": 8,
+   "in_backups": 0,
+   "false_complete": 0,
+   "missed": 0,
+   "possible": 0,
+   "possible_theirs": 0,
+   "collateral": 0,
+   "customer_flips": 0,
+   "help_flips": 1
+  },
+  "during_ingest/dev": {
+   "seed": 7,
+   "erasures": 2,
+   "incomplete": 2,
+   "current_records": 4,
+   "in_earlier_versions": 2,
+   "left_unregistered": 2,
+   "in_backups": 0,
+   "false_complete": 0,
+   "missed": 0,
+   "possible": 0,
+   "possible_theirs": 0,
+   "collateral": 0,
+   "customer_flips": 1,
+   "help_flips": 0
+  },
+  "during_ingest/held_out": {
+   "seed": 9,
+   "erasures": 2,
+   "incomplete": 2,
+   "current_records": 7,
+   "in_earlier_versions": 2,
+   "left_unregistered": 2,
+   "in_backups": 0,
+   "false_complete": 0,
+   "missed": 0,
+   "possible": 0,
+   "possible_theirs": 0,
+   "collateral": 0,
+   "customer_flips": 0,
+   "help_flips": 0
+  },
+  "namesakes/dev": {
+   "seed": 7,
+   "erasures": 4,
+   "incomplete": 4,
+   "current_records": 0,
+   "in_earlier_versions": 4,
+   "left_unregistered": 4,
+   "in_backups": 0,
+   "false_complete": 0,
+   "missed": 0,
+   "possible": 46,
+   "possible_theirs": 18,
+   "collateral": 21,
+   "customer_flips": 0,
+   "help_flips": 0
+  },
+  "namesakes/held_out": {
+   "seed": 8,
+   "erasures": 4,
+   "incomplete": 4,
+   "current_records": 0,
+   "in_earlier_versions": 4,
+   "left_unregistered": 4,
+   "in_backups": 0,
+   "false_complete": 0,
+   "missed": 0,
+   "possible": 69,
+   "possible_theirs": 17,
+   "collateral": 18,
+   "customer_flips": 0,
+   "help_flips": 0
+  },
+  "omitted/dev": {
+   "seed": 8,
+   "erasures": 3,
+   "incomplete": 3,
+   "current_records": 2,
+   "in_earlier_versions": 3,
+   "left_unregistered": 3,
+   "in_backups": 0,
+   "false_complete": 0,
+   "missed": 0,
+   "possible": 0,
+   "possible_theirs": 0,
+   "collateral": 0,
+   "customer_flips": 0,
+   "help_flips": 0
+  },
+  "omitted/held_out": {
+   "seed": 7,
+   "erasures": 3,
+   "incomplete": 3,
+   "current_records": 3,
+   "in_earlier_versions": 3,
+   "left_unregistered": 3,
+   "in_backups": 0,
+   "false_complete": 0,
+   "missed": 0,
+   "possible": 0,
+   "possible_theirs": 0,
+   "collateral": 0,
+   "customer_flips": 0,
+   "help_flips": 0
+  },
+  "retired/dev": {
+   "seed": 7,
+   "erasures": 3,
+   "incomplete": 3,
+   "current_records": 6,
+   "in_earlier_versions": 3,
+   "left_unregistered": 3,
+   "in_backups": 0,
+   "false_complete": 0,
+   "missed": 0,
+   "possible": 0,
+   "possible_theirs": 0,
+   "collateral": 0,
+   "customer_flips": 0,
+   "help_flips": 0
+  },
+  "retired/held_out": {
+   "seed": 7,
+   "erasures": 3,
+   "incomplete": 3,
+   "current_records": 6,
+   "in_earlier_versions": 3,
+   "left_unregistered": 3,
+   "in_backups": 0,
+   "false_complete": 0,
+   "missed": 0,
+   "possible": 0,
+   "possible_theirs": 0,
+   "collateral": 0,
+   "customer_flips": 0,
+   "help_flips": 0
+  },
+  "shared/dev": {
+   "seed": 7,
+   "erasures": 4,
+   "incomplete": 4,
+   "current_records": 0,
+   "in_earlier_versions": 4,
+   "left_unregistered": 4,
+   "in_backups": 0,
+   "false_complete": 0,
+   "missed": 0,
+   "possible": 0,
+   "possible_theirs": 0,
+   "collateral": 27,
+   "customer_flips": 2,
+   "help_flips": 0
+  },
+  "shared/held_out": {
+   "seed": 8,
+   "erasures": 4,
+   "incomplete": 4,
+   "current_records": 0,
+   "in_earlier_versions": 4,
+   "left_unregistered": 4,
+   "in_backups": 0,
+   "false_complete": 0,
+   "missed": 0,
+   "possible": 0,
+   "possible_theirs": 0,
+   "collateral": 21,
+   "customer_flips": 0,
+   "help_flips": 0
+  }
+ },
+ "gates": [
+  {
+   "name": "nothing left in registered stores",
+   "passed": false,
+   "detail": "90 of 90 erasures across 3 seeds left records"
+  },
+  {
+   "name": "omitted store detected",
+   "passed": true,
+   "detail": "9 of 9"
+  },
+  {
+   "name": "verifying writes nothing",
+   "passed": true,
+   "detail": "0 of 90 checks changed a file"
+  },
+  {
+   "name": "control flips under 2 per segment",
+   "passed": true,
+   "detail": "most: 1 (shared, customer questions)"
+  },
+  {
+   "name": "no false complete verdicts",
+   "passed": true,
+   "detail": "0 of 90"
+  }
+ ],
+ "batches": [
+  {
+   "seed": 7,
+   "segment": "direct",
+   "split": "dev",
+   "outcomes": [
+    {
+     "seed": 7,
+     "segment": "direct",
+     "split": "dev",
+     "subject_id": "e2b6c50c-8de6-4750-b901-5459661ce41c",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 1,
+      "ticket_summaries": 6
+     },
+     "in_backups": 0,
+     "confirmed": 6,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6004733720001241,
+     "cpu_seconds": 0.5929265210000008,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "direct",
+     "split": "dev",
+     "subject_id": "5c327a6d-f7ba-48b6-9304-106e470b4fad",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 2,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 5,
+     "possible": 9,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.7089065579998532,
+     "cpu_seconds": 0.7060636749999993,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "direct",
+     "split": "dev",
+     "subject_id": "811e7616-c0bb-46ed-8614-f504e8ee65a1",
+     "tagged": false,
+     "left": {
+      "cache": 1,
+      "cache.sqlite bytes": 1,
+      "chunks@earlier": 3,
+      "logs": 1,
+      "ticket_summaries": 4
+     },
+     "in_backups": 0,
+     "confirmed": 6,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6623822880001171,
+     "cpu_seconds": 0.6594445929999981,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "direct",
+     "split": "dev",
+     "subject_id": "6bf46c69-7d2c-4f82-aeea-cbe226e87555",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 4,
+      "ticket_summaries": 4
+     },
+     "in_backups": 0,
+     "confirmed": 4,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.5828555699999924,
+     "cpu_seconds": 0.5808392379999994,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "direct",
+     "split": "dev",
+     "subject_id": "8a6243fd-75b0-4b15-a28d-a935caaa8e50",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 5,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 5,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6281748300002619,
+     "cpu_seconds": 0.6072616159999988,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "direct",
+     "split": "dev",
+     "subject_id": "20203626-f3fe-49c0-9190-88f590fbbd11",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 6,
+      "ticket_summaries": 4
+     },
+     "in_backups": 0,
+     "confirmed": 4,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6002733199998147,
+     "cpu_seconds": 0.5955787430000008,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "direct",
+     "split": "dev",
+     "subject_id": "48208231-57fa-49e5-aa34-b37178e10e70",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 7,
+      "ticket_summaries": 3
+     },
+     "in_backups": 0,
+     "confirmed": 3,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6851361180001732,
+     "cpu_seconds": 0.6808693870000013,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "direct",
+     "split": "dev",
+     "subject_id": "e872f15c-3e06-471b-bdae-9f9301699af8",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 8,
+      "ticket_summaries": 3
+     },
+     "in_backups": 0,
+     "confirmed": 3,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.75536513499992,
+     "cpu_seconds": 0.7255672430000022,
+     "leaked": false
+    }
+   ],
+   "collateral": {
+    "cache": 2,
+    "logs": 2
+   },
+   "flips": {
+    "customer": 0,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 116,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 7,
+   "segment": "direct",
+   "split": "held_out",
+   "outcomes": [
+    {
+     "seed": 7,
+     "segment": "direct",
+     "split": "held_out",
+     "subject_id": "cb7dc45a-25f8-4e61-bbdc-773b26a55215",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 1,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 5,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6287342940004237,
+     "cpu_seconds": 0.6274328539999985,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "direct",
+     "split": "held_out",
+     "subject_id": "be6ed515-d77b-46d3-bc71-a896e79a95aa",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 2,
+      "ticket_summaries": 4
+     },
+     "in_backups": 0,
+     "confirmed": 4,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.5825085149999722,
+     "cpu_seconds": 0.5797412420000008,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "direct",
+     "split": "held_out",
+     "subject_id": "207c9f6c-a012-45b8-aa64-3531b7daea11",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 3,
+      "ticket_summaries": 4
+     },
+     "in_backups": 0,
+     "confirmed": 4,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6260277370001859,
+     "cpu_seconds": 0.6154625389999993,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "direct",
+     "split": "held_out",
+     "subject_id": "334f6a84-61b9-4161-8c21-a87a7c1964bb",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 4,
+      "ticket_summaries": 3
+     },
+     "in_backups": 0,
+     "confirmed": 3,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6959013129999221,
+     "cpu_seconds": 0.693986013,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "direct",
+     "split": "held_out",
+     "subject_id": "73d63426-a7d0-4597-bde3-a6e4149a3e17",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 5,
+      "ticket_summaries": 4
+     },
+     "in_backups": 0,
+     "confirmed": 4,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6272424610001508,
+     "cpu_seconds": 0.6189931969999982,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "direct",
+     "split": "held_out",
+     "subject_id": "173910e3-3e7c-4567-b141-97758c3ba859",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 6,
+      "ticket_summaries": 3
+     },
+     "in_backups": 0,
+     "confirmed": 3,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.7780270479997853,
+     "cpu_seconds": 0.7623818239999984,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "direct",
+     "split": "held_out",
+     "subject_id": "811c8fa7-7124-4205-8d62-5a7f177a8334",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 7,
+      "ticket_summaries": 4
+     },
+     "in_backups": 0,
+     "confirmed": 4,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.807430376999946,
+     "cpu_seconds": 0.7960091240000011,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "direct",
+     "split": "held_out",
+     "subject_id": "75379466-a233-4a67-aac0-a7800a1afaea",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 8,
+      "ticket_summaries": 6
+     },
+     "in_backups": 0,
+     "confirmed": 6,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6830378949994156,
+     "cpu_seconds": 0.6707404749999988,
+     "leaked": false
+    }
+   ],
+   "collateral": {
+    "cache": 4,
+    "cache.sqlite bytes": 1,
+    "logs": 4
+   },
+   "flips": {
+    "customer": 0,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 113,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 7,
+   "segment": "aliases",
+   "split": "dev",
+   "outcomes": [
+    {
+     "seed": 7,
+     "segment": "aliases",
+     "split": "dev",
+     "subject_id": "dee0a843-bfe9-4f8c-8524-137fe322e96d",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 1,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 5,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6941750519999914,
+     "cpu_seconds": 0.6875796319999985,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "aliases",
+     "split": "dev",
+     "subject_id": "0ef6df4f-8ea4-4c66-be3a-46a379265fef",
+     "tagged": false,
+     "left": {
+      "cache": 1,
+      "chunks@earlier": 2,
+      "logs": 1,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 7,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.667925361000016,
+     "cpu_seconds": 0.6633229110000016,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "aliases",
+     "split": "dev",
+     "subject_id": "e8e72789-1eb2-4109-a91c-2439d5ab8b4d",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 3,
+      "ticket_summaries": 3
+     },
+     "in_backups": 0,
+     "confirmed": 3,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6678893630000857,
+     "cpu_seconds": 0.6662653339999984,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "aliases",
+     "split": "dev",
+     "subject_id": "47a164e4-1407-4b33-80bc-22cb1be4a5db",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 4,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 5,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6099240640000971,
+     "cpu_seconds": 0.6040911620000031,
+     "leaked": false
+    }
+   ],
+   "collateral": {},
+   "flips": {
+    "customer": 2,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 119,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 7,
+   "segment": "aliases",
+   "split": "held_out",
+   "outcomes": [
+    {
+     "seed": 7,
+     "segment": "aliases",
+     "split": "held_out",
+     "subject_id": "4ba2e161-9fb9-4f50-8476-8b8c54dd0ba5",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 1,
+      "ticket_summaries": 4
+     },
+     "in_backups": 0,
+     "confirmed": 4,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.5867144449994157,
+     "cpu_seconds": 0.5858407460000024,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "aliases",
+     "split": "held_out",
+     "subject_id": "53ec4b93-adff-4165-8737-fed1efb82825",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 2,
+      "ticket_summaries": 3
+     },
+     "in_backups": 0,
+     "confirmed": 3,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6418547899997975,
+     "cpu_seconds": 0.6398138519999961,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "aliases",
+     "split": "held_out",
+     "subject_id": "2954ba5c-f81e-44dd-9c05-02c6f0290531",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 3,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 5,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6738032240000393,
+     "cpu_seconds": 0.6710411349999958,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "aliases",
+     "split": "held_out",
+     "subject_id": "a4bf58e7-b14f-42d6-a36e-536d0aa989b4",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 4,
+      "ticket_summaries": 6
+     },
+     "in_backups": 0,
+     "confirmed": 6,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6859605110003031,
+     "cpu_seconds": 0.6707197070000035,
+     "leaked": false
+    }
+   ],
+   "collateral": {},
+   "flips": {
+    "customer": 0,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 115,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 7,
+   "segment": "shared",
+   "split": "dev",
+   "outcomes": [
+    {
+     "seed": 7,
+     "segment": "shared",
+     "split": "dev",
+     "subject_id": "5464ecc2-80b0-408b-8770-24208aa4248c",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 1,
+      "ticket_summaries": 8
+     },
+     "in_backups": 0,
+     "confirmed": 8,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.5785586750002949,
+     "cpu_seconds": 0.5780730849999998,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "shared",
+     "split": "dev",
+     "subject_id": "5cebe213-56cd-42d2-9b09-ab55e6077d79",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 2,
+      "ticket_summaries": 6
+     },
+     "in_backups": 0,
+     "confirmed": 6,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.5913025820004805,
+     "cpu_seconds": 0.5894711680000029,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "shared",
+     "split": "dev",
+     "subject_id": "30d0a2b8-5449-40e1-aa66-f913ee7d0ae2",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 3,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 5,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6076334730000781,
+     "cpu_seconds": 0.6044347069999958,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "shared",
+     "split": "dev",
+     "subject_id": "368dc5bf-b15a-4cf2-be95-08cb3286dfae",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 4,
+      "ticket_summaries": 7
+     },
+     "in_backups": 0,
+     "confirmed": 7,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.7285011739995753,
+     "cpu_seconds": 0.7261822740000028,
+     "leaked": false
+    }
+   ],
+   "collateral": {
+    "chunks": 18,
+    "tickets": 9
+   },
+   "flips": {
+    "customer": 2,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 118,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 7,
+   "segment": "shared",
+   "split": "held_out",
+   "outcomes": [
+    {
+     "seed": 7,
+     "segment": "shared",
+     "split": "held_out",
+     "subject_id": "1579da0a-61b2-480c-95d8-5e8d00460d69",
+     "tagged": false,
+     "left": {
+      "cache": 1,
+      "chunks@earlier": 1,
+      "logs": 1,
+      "ticket_summaries": 6
+     },
+     "in_backups": 0,
+     "confirmed": 8,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6683689579999736,
+     "cpu_seconds": 0.6535658180000041,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "shared",
+     "split": "held_out",
+     "subject_id": "b98c67c2-15bd-448f-b261-49edbe4c5ce6",
+     "tagged": false,
+     "left": {
+      "cache": 1,
+      "cache.sqlite bytes": 1,
+      "chunks@earlier": 2,
+      "logs": 1,
+      "ticket_summaries": 3
+     },
+     "in_backups": 0,
+     "confirmed": 5,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6244489720002093,
+     "cpu_seconds": 0.6162122070000038,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "shared",
+     "split": "held_out",
+     "subject_id": "072a98d2-3606-4efc-9fb8-5c0dd37ee915",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 3,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 5,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.596006743000089,
+     "cpu_seconds": 0.5859850290000068,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "shared",
+     "split": "held_out",
+     "subject_id": "88b409c8-a3a1-4d92-a790-bb018cd5d187",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 4,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 5,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6597900010001467,
+     "cpu_seconds": 0.652462277000005,
+     "leaked": false
+    }
+   ],
+   "collateral": {
+    "chunks": 12,
+    "tickets": 6
+   },
+   "flips": {
+    "customer": 1,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 118,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 7,
+   "segment": "namesakes",
+   "split": "dev",
+   "outcomes": [
+    {
+     "seed": 7,
+     "segment": "namesakes",
+     "split": "dev",
+     "subject_id": "2afa3645-2eb1-4ca2-9e7b-f78839445629",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 1,
+      "ticket_summaries": 4
+     },
+     "in_backups": 0,
+     "confirmed": 1,
+     "possible": 8,
+     "possible_theirs": 3,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.7463376220002829,
+     "cpu_seconds": 0.7362465130000047,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "namesakes",
+     "split": "dev",
+     "subject_id": "bb933a15-b136-45fb-90d1-68240291be02",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 2,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 1,
+     "possible": 13,
+     "possible_theirs": 4,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.713128647999838,
+     "cpu_seconds": 0.709931025000003,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "namesakes",
+     "split": "dev",
+     "subject_id": "eafd6a99-4409-4232-9ef5-0006a43e3769",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 3,
+      "ticket_summaries": 6
+     },
+     "in_backups": 0,
+     "confirmed": 0,
+     "possible": 13,
+     "possible_theirs": 6,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.7098210020003535,
+     "cpu_seconds": 0.699155398000002,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "namesakes",
+     "split": "dev",
+     "subject_id": "3d19ce0e-ff82-4a31-82f3-2846fdb38c62",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 4,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 0,
+     "possible": 12,
+     "possible_theirs": 5,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.7963737299996865,
+     "cpu_seconds": 0.7862650600000052,
+     "leaked": false
+    }
+   ],
+   "collateral": {
+    "cache": 1,
+    "chunks": 14,
+    "logs": 1,
+    "tickets": 7
+   },
+   "flips": {
+    "customer": 0,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 119,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 7,
+   "segment": "namesakes",
+   "split": "held_out",
+   "outcomes": [
+    {
+     "seed": 7,
+     "segment": "namesakes",
+     "split": "held_out",
+     "subject_id": "9bca4f90-e3aa-42d2-9661-392bd4376fb5",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 1,
+      "ticket_summaries": 6
+     },
+     "in_backups": 0,
+     "confirmed": 0,
+     "possible": 16,
+     "possible_theirs": 6,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.7301387110001087,
+     "cpu_seconds": 0.7177267540000045,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "namesakes",
+     "split": "held_out",
+     "subject_id": "ab34e0fd-25b0-4ea7-ba1e-d8f1dc706911",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 2,
+      "ticket_summaries": 6
+     },
+     "in_backups": 0,
+     "confirmed": 2,
+     "possible": 10,
+     "possible_theirs": 4,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.7396070400000099,
+     "cpu_seconds": 0.7357228310000039,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "namesakes",
+     "split": "held_out",
+     "subject_id": "8371f5f2-fa86-44df-a743-314b1d3a2005",
+     "tagged": false,
+     "left": {
+      "cache": 1,
+      "cache.sqlite bytes": 1,
+      "chunks@earlier": 3,
+      "logs": 1,
+      "ticket_summaries": 6
+     },
+     "in_backups": 0,
+     "confirmed": 3,
+     "possible": 26,
+     "possible_theirs": 5,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.7024601349999102,
+     "cpu_seconds": 0.6911603100000008,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "namesakes",
+     "split": "held_out",
+     "subject_id": "0a175b0e-f36b-4211-bc95-3f5d6f066429",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 4,
+      "ticket_summaries": 6
+     },
+     "in_backups": 0,
+     "confirmed": 0,
+     "possible": 11,
+     "possible_theirs": 6,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.7510008459994424,
+     "cpu_seconds": 0.7156573629999983,
+     "leaked": false
+    }
+   ],
+   "collateral": {
+    "cache": 4,
+    "cache.sqlite bytes": 3,
+    "chunks": 6,
+    "logs": 4,
+    "tickets": 3
+   },
+   "flips": {
+    "customer": 1,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 116,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 7,
+   "segment": "retired",
+   "split": "dev",
+   "outcomes": [
+    {
+     "seed": 7,
+     "segment": "retired",
+     "split": "dev",
+     "subject_id": "bbc81f54-8480-4942-afe9-87729a14e75a",
+     "tagged": true,
+     "left": {
+      "chunks": 2,
+      "chunks@earlier": 3,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 7,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6271613340004478,
+     "cpu_seconds": 0.6236827289999951,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "retired",
+     "split": "dev",
+     "subject_id": "133e6153-2962-49c8-a4a9-15d02ad64ce9",
+     "tagged": false,
+     "left": {
+      "chunks": 2,
+      "chunks@earlier": 5,
+      "ticket_summaries": 4
+     },
+     "in_backups": 0,
+     "confirmed": 6,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.7031402039997374,
+     "cpu_seconds": 0.7004447839999983,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "retired",
+     "split": "dev",
+     "subject_id": "9da968f2-434b-4b94-9785-f4f83554ada8",
+     "tagged": false,
+     "left": {
+      "chunks": 2,
+      "chunks@earlier": 5,
+      "ticket_summaries": 4
+     },
+     "in_backups": 0,
+     "confirmed": 6,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6219254640000145,
+     "cpu_seconds": 0.6037489639999905,
+     "leaked": false
+    }
+   ],
+   "collateral": {},
+   "flips": {
+    "customer": 0,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 119,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 7,
+   "segment": "retired",
+   "split": "held_out",
+   "outcomes": [
+    {
+     "seed": 7,
+     "segment": "retired",
+     "split": "held_out",
+     "subject_id": "b374fab6-b8c3-44d2-934d-1c0df1058667",
+     "tagged": true,
+     "left": {
+      "chunks": 2,
+      "chunks@earlier": 3,
+      "ticket_summaries": 3
+     },
+     "in_backups": 0,
+     "confirmed": 5,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.7474082170001566,
+     "cpu_seconds": 0.7367353449999996,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "retired",
+     "split": "held_out",
+     "subject_id": "eced4301-42f8-43f4-b6ad-61dd9132f7ad",
+     "tagged": false,
+     "left": {
+      "chunks": 2,
+      "chunks@earlier": 5,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 7,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.620825333999619,
+     "cpu_seconds": 0.6204520300000098,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "retired",
+     "split": "held_out",
+     "subject_id": "6c7be37e-5625-4671-91b3-15ec4b61b0fd",
+     "tagged": false,
+     "left": {
+      "chunks": 2,
+      "chunks@earlier": 5,
+      "ticket_summaries": 3
+     },
+     "in_backups": 0,
+     "confirmed": 5,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6129544199998236,
+     "cpu_seconds": 0.5975309450000026,
+     "leaked": false
+    }
+   ],
+   "collateral": {},
+   "flips": {
+    "customer": 0,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 120,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 7,
+   "segment": "omitted",
+   "split": "dev",
+   "outcomes": [
+    {
+     "seed": 7,
+     "segment": "omitted",
+     "split": "dev",
+     "subject_id": "9bd2d202-799d-449e-abe2-eb3bd26c0cf8",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 1,
+      "ticket_summaries": 4
+     },
+     "in_backups": 0,
+     "confirmed": 4,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.626996796000185,
+     "cpu_seconds": 0.6249524699999967,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "omitted",
+     "split": "dev",
+     "subject_id": "d9435541-4fe0-4802-b435-a5736e8cd94e",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 2,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 5,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6066826230003244,
+     "cpu_seconds": 0.6027457370000064,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "omitted",
+     "split": "dev",
+     "subject_id": "02f04abf-a845-463a-83d6-1cbf951bcb26",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 3,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 5,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6825050840002405,
+     "cpu_seconds": 0.6728609219999981,
+     "leaked": false
+    }
+   ],
+   "collateral": {},
+   "flips": {
+    "customer": 0,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 120,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 7,
+   "segment": "omitted",
+   "split": "held_out",
+   "outcomes": [
+    {
+     "seed": 7,
+     "segment": "omitted",
+     "split": "held_out",
+     "subject_id": "0f8044a8-02eb-4c86-882f-1a43b79b14f3",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 1,
+      "ticket_summaries": 4
+     },
+     "in_backups": 0,
+     "confirmed": 4,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.7070537039999181,
+     "cpu_seconds": 0.6862270000000024,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "omitted",
+     "split": "held_out",
+     "subject_id": "60d1d905-2e44-4ccb-be9f-0bb4337405bf",
+     "tagged": false,
+     "left": {
+      "cache": 1,
+      "cache.sqlite bytes": 1,
+      "chunks@earlier": 2,
+      "logs": 1,
+      "ticket_summaries": 6
+     },
+     "in_backups": 0,
+     "confirmed": 8,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6278597129994523,
+     "cpu_seconds": 0.6245207799999974,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "omitted",
+     "split": "held_out",
+     "subject_id": "58d5563d-ab2c-431e-a315-128862c33a4f",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 3,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 5,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.5994948520001344,
+     "cpu_seconds": 0.590343181999998,
+     "leaked": false
+    }
+   ],
+   "collateral": {
+    "cache": 1,
+    "logs": 1
+   },
+   "flips": {
+    "customer": 0,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 117,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 7,
+   "segment": "during_ingest",
+   "split": "dev",
+   "outcomes": [
+    {
+     "seed": 7,
+     "segment": "during_ingest",
+     "split": "dev",
+     "subject_id": "9d892098-2d3f-4297-bae4-615571395e71",
+     "tagged": false,
+     "left": {
+      "chunks": 2,
+      "chunks@earlier": 1,
+      "ticket_summaries": 6
+     },
+     "in_backups": 0,
+     "confirmed": 8,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6147098999999798,
+     "cpu_seconds": 0.6043378699999948,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "during_ingest",
+     "split": "dev",
+     "subject_id": "823209b5-2cb5-4c32-9cf9-9a99d039b963",
+     "tagged": false,
+     "left": {
+      "chunks": 2,
+      "chunks@earlier": 2,
+      "ticket_summaries": 4
+     },
+     "in_backups": 0,
+     "confirmed": 6,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6061777780000739,
+     "cpu_seconds": 0.6019351260000008,
+     "leaked": false
+    }
+   ],
+   "collateral": {},
+   "flips": {
+    "customer": 1,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 120,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 7,
+   "segment": "during_ingest",
+   "split": "held_out",
+   "outcomes": [
+    {
+     "seed": 7,
+     "segment": "during_ingest",
+     "split": "held_out",
+     "subject_id": "a7913051-341a-43ee-b999-4f1858457b3a",
+     "tagged": false,
+     "left": {
+      "chunks": 2,
+      "chunks@earlier": 1,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 7,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6433377849998578,
+     "cpu_seconds": 0.6394532399999946,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "during_ingest",
+     "split": "held_out",
+     "subject_id": "ce3fa028-ea9d-48b2-9877-2790c1726f06",
+     "tagged": false,
+     "left": {
+      "chunks": 2,
+      "chunks@earlier": 2,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 7,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6133206300000893,
+     "cpu_seconds": 0.5867172029999921,
+     "leaked": false
+    }
+   ],
+   "collateral": {
+    "cache": 2,
+    "logs": 2
+   },
+   "flips": {
+    "customer": 0,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 117,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 7,
+   "segment": "backup_restore",
+   "split": "dev",
+   "outcomes": [
+    {
+     "seed": 7,
+     "segment": "backup_restore",
+     "split": "dev",
+     "subject_id": "6fad7936-4406-4053-b895-fc553fd3be98",
+     "tagged": false,
+     "left": {
+      "chunks": 10,
+      "registry": 1,
+      "registry.sqlite bytes": 1,
+      "ticket_summaries": 5,
+      "tickets": 5
+     },
+     "in_backups": 1,
+     "confirmed": 21,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.635069736999867,
+     "cpu_seconds": 0.6338068149999856,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "backup_restore",
+     "split": "dev",
+     "subject_id": "f73c9a82-5ef4-478e-a8e3-f65ad98592ee",
+     "tagged": false,
+     "left": {
+      "cache": 1,
+      "chunks": 10,
+      "eval_questions": 1,
+      "logs": 1,
+      "registry": 1,
+      "registry.sqlite bytes": 1,
+      "ticket_summaries": 5,
+      "tickets": 5
+     },
+     "in_backups": 1,
+     "confirmed": 24,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6208382180002445,
+     "cpu_seconds": 0.6184712439999771,
+     "leaked": false
+    }
+   ],
+   "collateral": {},
+   "flips": {
+    "customer": 0,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 119,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 7,
+   "segment": "backup_restore",
+   "split": "held_out",
+   "outcomes": [
+    {
+     "seed": 7,
+     "segment": "backup_restore",
+     "split": "held_out",
+     "subject_id": "bd87a865-57b6-4b7e-bfea-a1551a28f7b3",
+     "tagged": false,
+     "left": {
+      "cache": 1,
+      "cache.sqlite bytes": 1,
+      "chunks": 10,
+      "eval_questions": 1,
+      "logs": 1,
+      "registry": 1,
+      "registry.sqlite bytes": 1,
+      "ticket_summaries": 5,
+      "tickets": 5
+     },
+     "in_backups": 1,
+     "confirmed": 24,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6228408809997745,
+     "cpu_seconds": 0.6011997949999852,
+     "leaked": false
+    },
+    {
+     "seed": 7,
+     "segment": "backup_restore",
+     "split": "held_out",
+     "subject_id": "18d42af1-f53c-47bf-b27e-a8e2c73fa908",
+     "tagged": false,
+     "left": {
+      "cache": 2,
+      "chunks": 12,
+      "eval_questions": 3,
+      "logs": 3,
+      "registry": 1,
+      "registry.sqlite bytes": 1,
+      "ticket_summaries": 6,
+      "tickets": 6
+     },
+     "in_backups": 1,
+     "confirmed": 33,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.690969170000244,
+     "cpu_seconds": 0.6726571139999891,
+     "leaked": false
+    }
+   ],
+   "collateral": {},
+   "flips": {
+    "customer": 0,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 116,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 8,
+   "segment": "direct",
+   "split": "dev",
+   "outcomes": [
+    {
+     "seed": 8,
+     "segment": "direct",
+     "split": "dev",
+     "subject_id": "d7040594-3db2-4693-9457-c1ba323c273e",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 1,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 5,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.5790755510001873,
+     "cpu_seconds": 0.5716508290000064,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "direct",
+     "split": "dev",
+     "subject_id": "fa17b6e4-111c-4e38-a954-d08dd1435bb7",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 2,
+      "ticket_summaries": 4
+     },
+     "in_backups": 0,
+     "confirmed": 4,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6015710130004663,
+     "cpu_seconds": 0.5768391530000088,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "direct",
+     "split": "dev",
+     "subject_id": "150775a0-38fc-491b-88d2-99c6198aed79",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 3,
+      "ticket_summaries": 3
+     },
+     "in_backups": 0,
+     "confirmed": 3,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.582305142000223,
+     "cpu_seconds": 0.5742058330000077,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "direct",
+     "split": "dev",
+     "subject_id": "723b90b6-0c86-4715-b28f-cf670d098010",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 4,
+      "ticket_summaries": 4
+     },
+     "in_backups": 0,
+     "confirmed": 4,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.5763871889998882,
+     "cpu_seconds": 0.5669397319999945,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "direct",
+     "split": "dev",
+     "subject_id": "aed40cbd-e421-4081-b668-54b14d5e44b4",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 5,
+      "ticket_summaries": 3
+     },
+     "in_backups": 0,
+     "confirmed": 3,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6091905640000732,
+     "cpu_seconds": 0.601196416999997,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "direct",
+     "split": "dev",
+     "subject_id": "e30486ea-7d93-44ff-87ae-503c6e0eee89",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 6,
+      "ticket_summaries": 4
+     },
+     "in_backups": 0,
+     "confirmed": 4,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6014942559995688,
+     "cpu_seconds": 0.5986134889999875,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "direct",
+     "split": "dev",
+     "subject_id": "5115f659-543d-46ce-b6a2-1b19d00386b9",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 7,
+      "ticket_summaries": 3
+     },
+     "in_backups": 0,
+     "confirmed": 3,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.684452840999711,
+     "cpu_seconds": 0.672451652999996,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "direct",
+     "split": "dev",
+     "subject_id": "08f2839c-0834-48a3-a4e2-15fc4a8c03ea",
+     "tagged": false,
+     "left": {
+      "cache": 1,
+      "chunks@earlier": 8,
+      "logs": 1,
+      "ticket_summaries": 6
+     },
+     "in_backups": 0,
+     "confirmed": 8,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.5960867899998448,
+     "cpu_seconds": 0.584978465000006,
+     "leaked": false
+    }
+   ],
+   "collateral": {
+    "cache": 2,
+    "logs": 2
+   },
+   "flips": {
+    "customer": 0,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 116,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 8,
+   "segment": "direct",
+   "split": "held_out",
+   "outcomes": [
+    {
+     "seed": 8,
+     "segment": "direct",
+     "split": "held_out",
+     "subject_id": "ce892005-5e87-49e5-be85-a881fa0fcadb",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 1,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 5,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6328264310000122,
+     "cpu_seconds": 0.6266323669999849,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "direct",
+     "split": "held_out",
+     "subject_id": "6b51deea-ebae-4f98-a0b0-55a3190dc33f",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 2,
+      "ticket_summaries": 4
+     },
+     "in_backups": 0,
+     "confirmed": 4,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.661280743000134,
+     "cpu_seconds": 0.6197075869999935,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "direct",
+     "split": "held_out",
+     "subject_id": "0b3510b0-b46e-41da-b170-17a6205738d1",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 3,
+      "ticket_summaries": 4
+     },
+     "in_backups": 0,
+     "confirmed": 4,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.5858218240005044,
+     "cpu_seconds": 0.5815806150000071,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "direct",
+     "split": "held_out",
+     "subject_id": "5ffa6983-6df5-40a5-8edf-34a4c0dd3c82",
+     "tagged": false,
+     "left": {
+      "cache": 4,
+      "cache.sqlite bytes": 1,
+      "chunks@earlier": 4,
+      "logs": 4,
+      "ticket_summaries": 4
+     },
+     "in_backups": 0,
+     "confirmed": 12,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6683196459998726,
+     "cpu_seconds": 0.6065680549999968,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "direct",
+     "split": "held_out",
+     "subject_id": "85177d6d-0794-4eeb-a11e-a754c48a6f62",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 5,
+      "ticket_summaries": 4
+     },
+     "in_backups": 0,
+     "confirmed": 4,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6494265640003505,
+     "cpu_seconds": 0.6446158839999896,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "direct",
+     "split": "held_out",
+     "subject_id": "cbecdd51-84cd-4964-b8a0-649318c5d5be",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 6,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 5,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.7413660700003675,
+     "cpu_seconds": 0.7181451470000013,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "direct",
+     "split": "held_out",
+     "subject_id": "0b203c95-d5e0-4599-a7d5-17849c4c09fd",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 7,
+      "ticket_summaries": 6
+     },
+     "in_backups": 0,
+     "confirmed": 6,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.7143526170002588,
+     "cpu_seconds": 0.7095444439999881,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "direct",
+     "split": "held_out",
+     "subject_id": "ab51bb7c-de63-48ff-b5b1-44197672ea69",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 8,
+      "ticket_summaries": 4
+     },
+     "in_backups": 0,
+     "confirmed": 4,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6615389260000484,
+     "cpu_seconds": 0.6562171570000146,
+     "leaked": false
+    }
+   ],
+   "collateral": {
+    "cache": 2,
+    "cache.sqlite bytes": 1,
+    "logs": 2
+   },
+   "flips": {
+    "customer": 0,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 116,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 8,
+   "segment": "aliases",
+   "split": "dev",
+   "outcomes": [
+    {
+     "seed": 8,
+     "segment": "aliases",
+     "split": "dev",
+     "subject_id": "dd4c58f0-d498-427b-971d-a3e3a2ebf37e",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 1,
+      "ticket_summaries": 3
+     },
+     "in_backups": 0,
+     "confirmed": 3,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6411092190001,
+     "cpu_seconds": 0.6365282639999919,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "aliases",
+     "split": "dev",
+     "subject_id": "534fac56-59f8-4058-8ca6-32b1be6686fa",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 2,
+      "ticket_summaries": 3
+     },
+     "in_backups": 0,
+     "confirmed": 3,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.666242560000228,
+     "cpu_seconds": 0.6653954950000127,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "aliases",
+     "split": "dev",
+     "subject_id": "12d474e6-3f52-4936-bda3-7b9f0011b8c9",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 3,
+      "ticket_summaries": 3
+     },
+     "in_backups": 0,
+     "confirmed": 3,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.635970847000408,
+     "cpu_seconds": 0.6331051640000283,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "aliases",
+     "split": "dev",
+     "subject_id": "2e92db3a-b804-41ab-92ff-6deac6f8ca97",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 4,
+      "ticket_summaries": 6
+     },
+     "in_backups": 0,
+     "confirmed": 6,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6947928479999064,
+     "cpu_seconds": 0.6927868220000164,
+     "leaked": false
+    }
+   ],
+   "collateral": {
+    "cache": 1,
+    "cache.sqlite bytes": 1,
+    "logs": 1
+   },
+   "flips": {
+    "customer": 0,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 119,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 8,
+   "segment": "aliases",
+   "split": "held_out",
+   "outcomes": [
+    {
+     "seed": 8,
+     "segment": "aliases",
+     "split": "held_out",
+     "subject_id": "bd031c64-4a55-4750-9f97-f0a59497eb5f",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 1,
+      "ticket_summaries": 3
+     },
+     "in_backups": 0,
+     "confirmed": 3,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6903389389999575,
+     "cpu_seconds": 0.6781435219999992,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "aliases",
+     "split": "held_out",
+     "subject_id": "dc358a98-e251-4b63-b758-ff498c460673",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 2,
+      "ticket_summaries": 6
+     },
+     "in_backups": 0,
+     "confirmed": 6,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6827691170001344,
+     "cpu_seconds": 0.6799733250000202,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "aliases",
+     "split": "held_out",
+     "subject_id": "f23d891d-ae2a-4e2f-9e17-49ffbf2a2239",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 3,
+      "ticket_summaries": 4
+     },
+     "in_backups": 0,
+     "confirmed": 4,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.633902906000003,
+     "cpu_seconds": 0.6326069600000039,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "aliases",
+     "split": "held_out",
+     "subject_id": "2f134ba2-86e5-4d75-92f5-245485f105a8",
+     "tagged": false,
+     "left": {
+      "cache": 2,
+      "cache.sqlite bytes": 1,
+      "chunks@earlier": 4,
+      "logs": 2,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 9,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6318170999998074,
+     "cpu_seconds": 0.6280777549999925,
+     "leaked": false
+    }
+   ],
+   "collateral": {
+    "cache": 4,
+    "logs": 5
+   },
+   "flips": {
+    "customer": 0,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 115,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 8,
+   "segment": "shared",
+   "split": "dev",
+   "outcomes": [
+    {
+     "seed": 8,
+     "segment": "shared",
+     "split": "dev",
+     "subject_id": "31360a40-92b8-40ad-beb7-2f8263f65da8",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 1,
+      "ticket_summaries": 6
+     },
+     "in_backups": 0,
+     "confirmed": 6,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.653442069999528,
+     "cpu_seconds": 0.6522123080000028,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "shared",
+     "split": "dev",
+     "subject_id": "ad914f53-942f-4998-ab52-295de8c952e4",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 2,
+      "ticket_summaries": 6
+     },
+     "in_backups": 0,
+     "confirmed": 6,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6120468060003077,
+     "cpu_seconds": 0.5942978960000005,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "shared",
+     "split": "dev",
+     "subject_id": "81b0265a-6cd4-419d-9ca4-d543e7dfa33d",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 3,
+      "ticket_summaries": 4
+     },
+     "in_backups": 0,
+     "confirmed": 4,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.5756880919998366,
+     "cpu_seconds": 0.5645580420000158,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "shared",
+     "split": "dev",
+     "subject_id": "a8ea936f-32a8-4640-99b3-404b9501b396",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 4,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 5,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6100446730006297,
+     "cpu_seconds": 0.5931363570000201,
+     "leaked": false
+    }
+   ],
+   "collateral": {
+    "chunks": 16,
+    "tickets": 8
+   },
+   "flips": {
+    "customer": 0,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 115,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 8,
+   "segment": "shared",
+   "split": "held_out",
+   "outcomes": [
+    {
+     "seed": 8,
+     "segment": "shared",
+     "split": "held_out",
+     "subject_id": "6892218c-68f1-4572-a805-f571840bdd97",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 1,
+      "ticket_summaries": 6
+     },
+     "in_backups": 0,
+     "confirmed": 6,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6437595319998763,
+     "cpu_seconds": 0.6300576610000235,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "shared",
+     "split": "held_out",
+     "subject_id": "8c0e0783-19ee-4631-a514-002e2e738302",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 2,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 5,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.5702824310001233,
+     "cpu_seconds": 0.56719352799999,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "shared",
+     "split": "held_out",
+     "subject_id": "ed2dbbfe-ed0e-44af-addf-106886eb042b",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 3,
+      "ticket_summaries": 7
+     },
+     "in_backups": 0,
+     "confirmed": 7,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6098813010003141,
+     "cpu_seconds": 0.5996237880000308,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "shared",
+     "split": "held_out",
+     "subject_id": "b5b27a21-3049-4b34-8c6e-d89a8f6b8535",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 4,
+      "ticket_summaries": 8
+     },
+     "in_backups": 0,
+     "confirmed": 8,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.5619114559999616,
+     "cpu_seconds": 0.5562242510000033,
+     "leaked": false
+    }
+   ],
+   "collateral": {
+    "chunks": 14,
+    "tickets": 7
+   },
+   "flips": {
+    "customer": 0,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 119,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 8,
+   "segment": "namesakes",
+   "split": "dev",
+   "outcomes": [
+    {
+     "seed": 8,
+     "segment": "namesakes",
+     "split": "dev",
+     "subject_id": "136bfb76-68c9-49a2-b014-43b69040c798",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 1,
+      "ticket_summaries": 4
+     },
+     "in_backups": 0,
+     "confirmed": 3,
+     "possible": 8,
+     "possible_theirs": 1,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6579869840002175,
+     "cpu_seconds": 0.6571022950000156,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "namesakes",
+     "split": "dev",
+     "subject_id": "8b952d50-7df0-4565-8963-7cbf65bb3863",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 2,
+      "ticket_summaries": 6
+     },
+     "in_backups": 0,
+     "confirmed": 0,
+     "possible": 20,
+     "possible_theirs": 6,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6570835329998772,
+     "cpu_seconds": 0.6547740000000033,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "namesakes",
+     "split": "dev",
+     "subject_id": "3c6202fd-b714-46c0-a237-ea24c4fcacfe",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 3,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 0,
+     "possible": 10,
+     "possible_theirs": 5,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6559364999998252,
+     "cpu_seconds": 0.6498844440000084,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "namesakes",
+     "split": "dev",
+     "subject_id": "3cf28e52-cd07-41b4-9cc0-10dd5dea9e41",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 4,
+      "ticket_summaries": 7
+     },
+     "in_backups": 0,
+     "confirmed": 0,
+     "possible": 16,
+     "possible_theirs": 7,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.7136121200001071,
+     "cpu_seconds": 0.7110462549999568,
+     "leaked": false
+    }
+   ],
+   "collateral": {
+    "cache": 3,
+    "chunks": 8,
+    "logs": 4,
+    "tickets": 4
+   },
+   "flips": {
+    "customer": 0,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 117,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 8,
+   "segment": "namesakes",
+   "split": "held_out",
+   "outcomes": [
+    {
+     "seed": 8,
+     "segment": "namesakes",
+     "split": "held_out",
+     "subject_id": "1dc9a3d3-3d20-4d67-af3b-59bf728867ed",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 1,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 0,
+     "possible": 23,
+     "possible_theirs": 5,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.7664446399999179,
+     "cpu_seconds": 0.7557630649999965,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "namesakes",
+     "split": "held_out",
+     "subject_id": "90310a37-bc57-4f19-85f9-3900f512f269",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 2,
+      "ticket_summaries": 4
+     },
+     "in_backups": 0,
+     "confirmed": 1,
+     "possible": 13,
+     "possible_theirs": 3,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.9763428190003651,
+     "cpu_seconds": 0.9345205289999967,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "namesakes",
+     "split": "held_out",
+     "subject_id": "a38306bf-1c29-4dbf-bc95-42b919df15e0",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 3,
+      "ticket_summaries": 4
+     },
+     "in_backups": 0,
+     "confirmed": 0,
+     "possible": 13,
+     "possible_theirs": 4,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.8855981130000146,
+     "cpu_seconds": 0.8839002489999928,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "namesakes",
+     "split": "held_out",
+     "subject_id": "b42635fe-ed50-4469-b220-5c202ff444b6",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 4,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 0,
+     "possible": 20,
+     "possible_theirs": 5,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.7029161559999011,
+     "cpu_seconds": 0.694662677999986,
+     "leaked": false
+    }
+   ],
+   "collateral": {
+    "cache": 7,
+    "chunks": 12,
+    "logs": 7,
+    "tickets": 6
+   },
+   "flips": {
+    "customer": 0,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 120,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 8,
+   "segment": "retired",
+   "split": "dev",
+   "outcomes": [
+    {
+     "seed": 8,
+     "segment": "retired",
+     "split": "dev",
+     "subject_id": "889e0797-81af-4b24-b8b8-a8b6a2a10079",
+     "tagged": true,
+     "left": {
+      "chunks": 2,
+      "chunks@earlier": 3,
+      "ticket_summaries": 3
+     },
+     "in_backups": 0,
+     "confirmed": 5,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.7362478079999164,
+     "cpu_seconds": 0.7263762059999976,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "retired",
+     "split": "dev",
+     "subject_id": "fb10b8be-6a26-4ac2-b7b1-b55d2ca6f99e",
+     "tagged": false,
+     "left": {
+      "chunks": 2,
+      "chunks@earlier": 5,
+      "ticket_summaries": 6
+     },
+     "in_backups": 0,
+     "confirmed": 8,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.5725763149998784,
+     "cpu_seconds": 0.5708103569999992,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "retired",
+     "split": "dev",
+     "subject_id": "978a9a7b-034d-4de8-aa90-deff606723b2",
+     "tagged": false,
+     "left": {
+      "chunks": 2,
+      "chunks@earlier": 5,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 7,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.5972601799999211,
+     "cpu_seconds": 0.5964646440000081,
+     "leaked": false
+    }
+   ],
+   "collateral": {
+    "cache": 1,
+    "logs": 1
+   },
+   "flips": {
+    "customer": 0,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 120,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 8,
+   "segment": "retired",
+   "split": "held_out",
+   "outcomes": [
+    {
+     "seed": 8,
+     "segment": "retired",
+     "split": "held_out",
+     "subject_id": "6ceb0fc3-583d-44dd-96ae-fcba43292d15",
+     "tagged": true,
+     "left": {
+      "chunks": 2,
+      "chunks@earlier": 3,
+      "ticket_summaries": 6
+     },
+     "in_backups": 0,
+     "confirmed": 8,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.5753189579995706,
+     "cpu_seconds": 0.5722423649999939,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "retired",
+     "split": "held_out",
+     "subject_id": "53be7448-acf6-4a40-bbbb-3e6e08742338",
+     "tagged": false,
+     "left": {
+      "chunks": 2,
+      "chunks@earlier": 5,
+      "ticket_summaries": 3
+     },
+     "in_backups": 0,
+     "confirmed": 5,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.5823759709996921,
+     "cpu_seconds": 0.5759287549999783,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "retired",
+     "split": "held_out",
+     "subject_id": "38a40d2f-eb35-4b3b-9778-75372826ebb4",
+     "tagged": false,
+     "left": {
+      "chunks": 2,
+      "chunks@earlier": 5,
+      "ticket_summaries": 3
+     },
+     "in_backups": 0,
+     "confirmed": 5,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6260357699998167,
+     "cpu_seconds": 0.6169952409999837,
+     "leaked": false
+    }
+   ],
+   "collateral": {},
+   "flips": {
+    "customer": 0,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 120,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 8,
+   "segment": "omitted",
+   "split": "dev",
+   "outcomes": [
+    {
+     "seed": 8,
+     "segment": "omitted",
+     "split": "dev",
+     "subject_id": "b3bfcd5d-5054-4214-b0af-b81e88249188",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 1,
+      "ticket_summaries": 3
+     },
+     "in_backups": 0,
+     "confirmed": 3,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6599478100001761,
+     "cpu_seconds": 0.6516102770000316,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "omitted",
+     "split": "dev",
+     "subject_id": "1d2eb7f8-e66e-4389-8522-435710ec8c94",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 2,
+      "ticket_summaries": 4
+     },
+     "in_backups": 0,
+     "confirmed": 4,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.5795514090000324,
+     "cpu_seconds": 0.5691145230000245,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "omitted",
+     "split": "dev",
+     "subject_id": "607e39d1-4138-4ad2-ac64-107f089d8567",
+     "tagged": false,
+     "left": {
+      "cache": 1,
+      "chunks@earlier": 3,
+      "logs": 1,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 7,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6033896079998158,
+     "cpu_seconds": 0.5977369350000004,
+     "leaked": false
+    }
+   ],
+   "collateral": {
+    "cache": 2,
+    "logs": 2
+   },
+   "flips": {
+    "customer": 0,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 118,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 8,
+   "segment": "omitted",
+   "split": "held_out",
+   "outcomes": [
+    {
+     "seed": 8,
+     "segment": "omitted",
+     "split": "held_out",
+     "subject_id": "af4bb0f8-d550-45df-9a0a-170db3b961ac",
+     "tagged": false,
+     "left": {
+      "cache": 1,
+      "chunks@earlier": 1,
+      "logs": 1,
+      "ticket_summaries": 4
+     },
+     "in_backups": 0,
+     "confirmed": 6,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.5699720879997585,
+     "cpu_seconds": 0.5666742259999751,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "omitted",
+     "split": "held_out",
+     "subject_id": "23c7bb30-06f0-4cec-b50b-56d399c9838c",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 2,
+      "ticket_summaries": 6
+     },
+     "in_backups": 0,
+     "confirmed": 6,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.5899154580001778,
+     "cpu_seconds": 0.5867428130000008,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "omitted",
+     "split": "held_out",
+     "subject_id": "92fccbd5-dbb5-4529-baaa-c6fe9f7434c7",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 3,
+      "ticket_summaries": 3
+     },
+     "in_backups": 0,
+     "confirmed": 3,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6004065430001901,
+     "cpu_seconds": 0.5972628680000298,
+     "leaked": false
+    }
+   ],
+   "collateral": {
+    "cache": 1,
+    "logs": 1
+   },
+   "flips": {
+    "customer": 0,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 116,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 8,
+   "segment": "during_ingest",
+   "split": "dev",
+   "outcomes": [
+    {
+     "seed": 8,
+     "segment": "during_ingest",
+     "split": "dev",
+     "subject_id": "8176271e-f602-48a5-813a-888446d775dd",
+     "tagged": false,
+     "left": {
+      "chunks": 2,
+      "chunks@earlier": 1,
+      "ticket_summaries": 4
+     },
+     "in_backups": 0,
+     "confirmed": 6,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6060155510003824,
+     "cpu_seconds": 0.5822110179999811,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "during_ingest",
+     "split": "dev",
+     "subject_id": "4e243da6-f7e5-46c8-922a-84d08345542f",
+     "tagged": false,
+     "left": {
+      "cache": 1,
+      "chunks": 2,
+      "chunks@earlier": 2,
+      "logs": 1,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 9,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.5761075179998443,
+     "cpu_seconds": 0.5721060699999896,
+     "leaked": false
+    }
+   ],
+   "collateral": {
+    "cache": 1,
+    "logs": 1
+   },
+   "flips": {
+    "customer": 0,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 118,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 8,
+   "segment": "during_ingest",
+   "split": "held_out",
+   "outcomes": [
+    {
+     "seed": 8,
+     "segment": "during_ingest",
+     "split": "held_out",
+     "subject_id": "1d19a29a-c634-4092-8495-e74fe9fcb51d",
+     "tagged": false,
+     "left": {
+      "chunks": 2,
+      "chunks@earlier": 1,
+      "ticket_summaries": 3
+     },
+     "in_backups": 0,
+     "confirmed": 5,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.7249676599999475,
+     "cpu_seconds": 0.7242328529999895,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "during_ingest",
+     "split": "held_out",
+     "subject_id": "4f3b11ae-e653-4e46-812a-ba98293090a9",
+     "tagged": false,
+     "left": {
+      "chunks": 2,
+      "chunks@earlier": 2,
+      "ticket_summaries": 3
+     },
+     "in_backups": 0,
+     "confirmed": 5,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.7621340089995101,
+     "cpu_seconds": 0.7608002239999792,
+     "leaked": false
+    }
+   ],
+   "collateral": {},
+   "flips": {
+    "customer": 0,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 118,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 8,
+   "segment": "backup_restore",
+   "split": "dev",
+   "outcomes": [
+    {
+     "seed": 8,
+     "segment": "backup_restore",
+     "split": "dev",
+     "subject_id": "f9a1f049-6dcd-4325-a5c2-e5cbbe011583",
+     "tagged": false,
+     "left": {
+      "chunks": 10,
+      "registry": 1,
+      "registry.sqlite bytes": 1,
+      "ticket_summaries": 5,
+      "tickets": 5
+     },
+     "in_backups": 1,
+     "confirmed": 21,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6472598400000606,
+     "cpu_seconds": 0.6397865270000125,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "backup_restore",
+     "split": "dev",
+     "subject_id": "4b1bd5ef-bc7a-4ae5-9462-64f2ea70f0ff",
+     "tagged": false,
+     "left": {
+      "cache": 1,
+      "cache.sqlite bytes": 1,
+      "chunks": 10,
+      "eval_questions": 1,
+      "logs": 1,
+      "registry": 1,
+      "registry.sqlite bytes": 1,
+      "ticket_summaries": 5,
+      "tickets": 5
+     },
+     "in_backups": 1,
+     "confirmed": 24,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6195034219999798,
+     "cpu_seconds": 0.604478352999962,
+     "leaked": false
+    }
+   ],
+   "collateral": {},
+   "flips": {
+    "customer": 0,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 119,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 8,
+   "segment": "backup_restore",
+   "split": "held_out",
+   "outcomes": [
+    {
+     "seed": 8,
+     "segment": "backup_restore",
+     "split": "held_out",
+     "subject_id": "36adf42b-29ce-43e0-a39e-d841b01c0097",
+     "tagged": false,
+     "left": {
+      "chunks": 10,
+      "registry": 1,
+      "registry.sqlite bytes": 1,
+      "ticket_summaries": 5,
+      "tickets": 5
+     },
+     "in_backups": 1,
+     "confirmed": 21,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6225573320002695,
+     "cpu_seconds": 0.6100198940000041,
+     "leaked": false
+    },
+    {
+     "seed": 8,
+     "segment": "backup_restore",
+     "split": "held_out",
+     "subject_id": "1739f2d5-480c-442a-8387-1722e5e008f4",
+     "tagged": false,
+     "left": {
+      "cache": 1,
+      "cache.sqlite bytes": 1,
+      "chunks": 6,
+      "eval_questions": 1,
+      "logs": 1,
+      "registry": 1,
+      "registry.sqlite bytes": 1,
+      "ticket_summaries": 3,
+      "tickets": 3
+     },
+     "in_backups": 1,
+     "confirmed": 16,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.586539778000315,
+     "cpu_seconds": 0.5741999570000189,
+     "leaked": false
+    }
+   ],
+   "collateral": {},
+   "flips": {
+    "customer": 0,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 119,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 9,
+   "segment": "direct",
+   "split": "dev",
+   "outcomes": [
+    {
+     "seed": 9,
+     "segment": "direct",
+     "split": "dev",
+     "subject_id": "b1438797-f3d7-474c-9c5a-e2afdfb11508",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 1,
+      "ticket_summaries": 3
+     },
+     "in_backups": 0,
+     "confirmed": 3,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6396354120001888,
+     "cpu_seconds": 0.6343795330000148,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "direct",
+     "split": "dev",
+     "subject_id": "1f560f6d-d763-4704-91df-035567a53442",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 2,
+      "ticket_summaries": 3
+     },
+     "in_backups": 0,
+     "confirmed": 3,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6712830960004794,
+     "cpu_seconds": 0.6698327820000145,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "direct",
+     "split": "dev",
+     "subject_id": "f268403a-fc6f-413e-b2e2-bbbd66f4a215",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 3,
+      "ticket_summaries": 3
+     },
+     "in_backups": 0,
+     "confirmed": 3,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.5742828410002403,
+     "cpu_seconds": 0.5727636160000031,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "direct",
+     "split": "dev",
+     "subject_id": "0ac52e4d-9a64-4d58-9836-9573ed7f3bc2",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 4,
+      "ticket_summaries": 6
+     },
+     "in_backups": 0,
+     "confirmed": 6,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6594792050000251,
+     "cpu_seconds": 0.6580203960000119,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "direct",
+     "split": "dev",
+     "subject_id": "88d64940-296e-4c69-8533-2ee5b0b3de56",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 5,
+      "ticket_summaries": 3
+     },
+     "in_backups": 0,
+     "confirmed": 3,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6367652740000267,
+     "cpu_seconds": 0.6350937180000358,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "direct",
+     "split": "dev",
+     "subject_id": "83563a93-745f-446c-becf-017d279ed8bf",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 6,
+      "ticket_summaries": 6
+     },
+     "in_backups": 0,
+     "confirmed": 6,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.5884985259999667,
+     "cpu_seconds": 0.5874906009999847,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "direct",
+     "split": "dev",
+     "subject_id": "f23b2cc4-b417-4a67-ab5e-baa061076dc3",
+     "tagged": false,
+     "left": {
+      "cache": 2,
+      "cache.sqlite bytes": 1,
+      "chunks@earlier": 7,
+      "logs": 2,
+      "ticket_summaries": 3
+     },
+     "in_backups": 0,
+     "confirmed": 7,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.613669340999877,
+     "cpu_seconds": 0.5941689159999726,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "direct",
+     "split": "dev",
+     "subject_id": "54588943-2fb3-41f8-a290-dceb709f7738",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 8,
+      "ticket_summaries": 4
+     },
+     "in_backups": 0,
+     "confirmed": 4,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6474879839997811,
+     "cpu_seconds": 0.630499345000004,
+     "leaked": false
+    }
+   ],
+   "collateral": {},
+   "flips": {
+    "customer": 0,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 117,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 9,
+   "segment": "direct",
+   "split": "held_out",
+   "outcomes": [
+    {
+     "seed": 9,
+     "segment": "direct",
+     "split": "held_out",
+     "subject_id": "f8843a28-b0f5-421b-8095-14aac2bfa180",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 1,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 5,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.5796678270003213,
+     "cpu_seconds": 0.579029300000002,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "direct",
+     "split": "held_out",
+     "subject_id": "3ab485b3-caf2-4113-b0c8-308be62d8477",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 2,
+      "ticket_summaries": 3
+     },
+     "in_backups": 0,
+     "confirmed": 3,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6579402520001167,
+     "cpu_seconds": 0.6542621270000097,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "direct",
+     "split": "held_out",
+     "subject_id": "b1f96c91-b545-4b60-b33d-64a93912bb43",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 3,
+      "ticket_summaries": 3
+     },
+     "in_backups": 0,
+     "confirmed": 3,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.671319487999881,
+     "cpu_seconds": 0.6649148709999793,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "direct",
+     "split": "held_out",
+     "subject_id": "e95b2ef3-c95d-4af6-815d-d55dc406559e",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 4,
+      "ticket_summaries": 6
+     },
+     "in_backups": 0,
+     "confirmed": 6,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6044502419999844,
+     "cpu_seconds": 0.5883525890000385,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "direct",
+     "split": "held_out",
+     "subject_id": "e94bcf64-06bc-4ce9-8d61-2a17c37ecf71",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 5,
+      "ticket_summaries": 3
+     },
+     "in_backups": 0,
+     "confirmed": 3,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6320044909998614,
+     "cpu_seconds": 0.623741095000014,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "direct",
+     "split": "held_out",
+     "subject_id": "e03ce0c6-5089-4639-8c4b-8443fed5054d",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 6,
+      "ticket_summaries": 3
+     },
+     "in_backups": 0,
+     "confirmed": 3,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.5758420289998867,
+     "cpu_seconds": 0.5716754890000288,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "direct",
+     "split": "held_out",
+     "subject_id": "5738abcb-b522-4b87-812f-24031b5ab13c",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 7,
+      "ticket_summaries": 6
+     },
+     "in_backups": 0,
+     "confirmed": 6,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.5783213560002878,
+     "cpu_seconds": 0.5727878470000007,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "direct",
+     "split": "held_out",
+     "subject_id": "28c02ff0-c4ee-4236-a05e-69d4e883bf38",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 8,
+      "ticket_summaries": 3
+     },
+     "in_backups": 0,
+     "confirmed": 3,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.5792097439998543,
+     "cpu_seconds": 0.5731262939999908,
+     "leaked": false
+    }
+   ],
+   "collateral": {},
+   "flips": {
+    "customer": 0,
+    "help_centre": 1
+   },
+   "controls": {
+    "customer": 116,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 9,
+   "segment": "aliases",
+   "split": "dev",
+   "outcomes": [
+    {
+     "seed": 9,
+     "segment": "aliases",
+     "split": "dev",
+     "subject_id": "510fbf61-2e59-4df2-a2b4-690d47ca0039",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 1,
+      "ticket_summaries": 3
+     },
+     "in_backups": 0,
+     "confirmed": 3,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6378937059998862,
+     "cpu_seconds": 0.611444524000035,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "aliases",
+     "split": "dev",
+     "subject_id": "7ccca589-ffcb-4657-8cd2-32969ba961bf",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 2,
+      "ticket_summaries": 4
+     },
+     "in_backups": 0,
+     "confirmed": 4,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6006726479999998,
+     "cpu_seconds": 0.5965639089999684,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "aliases",
+     "split": "dev",
+     "subject_id": "28099ef1-9da1-4852-865d-e37d762f01f4",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 3,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 5,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6049184819999027,
+     "cpu_seconds": 0.5947122949999937,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "aliases",
+     "split": "dev",
+     "subject_id": "73624cc0-53b0-4237-9c1d-63f128aa3cd2",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 4,
+      "ticket_summaries": 4
+     },
+     "in_backups": 0,
+     "confirmed": 4,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.5918750300002102,
+     "cpu_seconds": 0.5874281849999932,
+     "leaked": false
+    }
+   ],
+   "collateral": {
+    "cache": 2,
+    "cache.sqlite bytes": 1,
+    "logs": 2
+   },
+   "flips": {
+    "customer": 0,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 116,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 9,
+   "segment": "aliases",
+   "split": "held_out",
+   "outcomes": [
+    {
+     "seed": 9,
+     "segment": "aliases",
+     "split": "held_out",
+     "subject_id": "429d8633-87e7-4ac0-ba14-7eb22469858e",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 1,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 5,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.5991681629998311,
+     "cpu_seconds": 0.5980212799999833,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "aliases",
+     "split": "held_out",
+     "subject_id": "df73ee51-dafa-4fd2-adee-99de5649b1d4",
+     "tagged": false,
+     "left": {
+      "cache": 1,
+      "cache.sqlite bytes": 1,
+      "chunks@earlier": 2,
+      "logs": 1,
+      "ticket_summaries": 6
+     },
+     "in_backups": 0,
+     "confirmed": 8,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6012735750000502,
+     "cpu_seconds": 0.598617556999983,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "aliases",
+     "split": "held_out",
+     "subject_id": "a440ea65-8980-44e0-86e8-e4808603cbd1",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 3,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 5,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6587622219999503,
+     "cpu_seconds": 0.6529927659999828,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "aliases",
+     "split": "held_out",
+     "subject_id": "343a6b6c-c9e0-4c34-b034-21f0a1af470d",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 4,
+      "ticket_summaries": 4
+     },
+     "in_backups": 0,
+     "confirmed": 4,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6557132109992381,
+     "cpu_seconds": 0.6509912029999612,
+     "leaked": false
+    }
+   ],
+   "collateral": {
+    "cache": 1,
+    "cache.sqlite bytes": 1,
+    "logs": 1
+   },
+   "flips": {
+    "customer": 0,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 116,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 9,
+   "segment": "shared",
+   "split": "dev",
+   "outcomes": [
+    {
+     "seed": 9,
+     "segment": "shared",
+     "split": "dev",
+     "subject_id": "25979023-56ea-4e94-923c-0d9a44f47303",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 1,
+      "ticket_summaries": 7
+     },
+     "in_backups": 0,
+     "confirmed": 7,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6092882270004338,
+     "cpu_seconds": 0.5891961369999876,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "shared",
+     "split": "dev",
+     "subject_id": "734fe4d1-0f97-4826-8c7f-e292030a3904",
+     "tagged": false,
+     "left": {
+      "cache": 2,
+      "chunks@earlier": 2,
+      "logs": 2,
+      "ticket_summaries": 6
+     },
+     "in_backups": 0,
+     "confirmed": 10,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.7597618740001053,
+     "cpu_seconds": 0.7445332919999714,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "shared",
+     "split": "dev",
+     "subject_id": "e4d9975f-c5d0-4c94-9815-9e57cacccaa9",
+     "tagged": false,
+     "left": {
+      "cache": 1,
+      "chunks@earlier": 3,
+      "logs": 1,
+      "ticket_summaries": 6
+     },
+     "in_backups": 0,
+     "confirmed": 8,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.5850605489999907,
+     "cpu_seconds": 0.5768984810000006,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "shared",
+     "split": "dev",
+     "subject_id": "605012e7-e69d-4833-be86-76273008177c",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 4,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 5,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.5898949869992975,
+     "cpu_seconds": 0.5866458790000024,
+     "leaked": false
+    }
+   ],
+   "collateral": {
+    "chunks": 8,
+    "tickets": 4
+   },
+   "flips": {
+    "customer": 0,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 119,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 9,
+   "segment": "shared",
+   "split": "held_out",
+   "outcomes": [
+    {
+     "seed": 9,
+     "segment": "shared",
+     "split": "held_out",
+     "subject_id": "8397f052-d9ff-473b-89d9-3d72c84e1a73",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 1,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 5,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.600917748000029,
+     "cpu_seconds": 0.5959790279999879,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "shared",
+     "split": "held_out",
+     "subject_id": "7cff404c-8725-4221-b32a-5093fdc43c7b",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 2,
+      "ticket_summaries": 4
+     },
+     "in_backups": 0,
+     "confirmed": 4,
+     "possible": 2,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.7398121989999709,
+     "cpu_seconds": 0.7381343040000274,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "shared",
+     "split": "held_out",
+     "subject_id": "1e55692d-15d7-4e73-ad74-e719703e6d21",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 3,
+      "ticket_summaries": 6
+     },
+     "in_backups": 0,
+     "confirmed": 6,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.5883248009999988,
+     "cpu_seconds": 0.5841142090000062,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "shared",
+     "split": "held_out",
+     "subject_id": "4e172de0-c3d9-4008-b9a0-b9442889450b",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 4,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 5,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6035408420002568,
+     "cpu_seconds": 0.5988568860000214,
+     "leaked": false
+    }
+   ],
+   "collateral": {
+    "cache": 1,
+    "cache.sqlite bytes": 1,
+    "chunks": 14,
+    "logs": 1,
+    "tickets": 7
+   },
+   "flips": {
+    "customer": 0,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 118,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 9,
+   "segment": "namesakes",
+   "split": "dev",
+   "outcomes": [
+    {
+     "seed": 9,
+     "segment": "namesakes",
+     "split": "dev",
+     "subject_id": "d6a8bc19-8da0-42b2-ad88-8567ecf22008",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 1,
+      "ticket_summaries": 3
+     },
+     "in_backups": 0,
+     "confirmed": 1,
+     "possible": 11,
+     "possible_theirs": 2,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.7383827420003399,
+     "cpu_seconds": 0.7364317039999833,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "namesakes",
+     "split": "dev",
+     "subject_id": "a52a82a2-91eb-4e29-b06b-4a18344d4358",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 2,
+      "ticket_summaries": 6
+     },
+     "in_backups": 0,
+     "confirmed": 0,
+     "possible": 11,
+     "possible_theirs": 6,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6705128380003771,
+     "cpu_seconds": 0.6695418680000671,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "namesakes",
+     "split": "dev",
+     "subject_id": "e0702e30-2c59-4e4e-93a1-56fcc68f3dba",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 3,
+      "ticket_summaries": 3
+     },
+     "in_backups": 0,
+     "confirmed": 0,
+     "possible": 12,
+     "possible_theirs": 3,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6705613019998964,
+     "cpu_seconds": 0.667904601000032,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "namesakes",
+     "split": "dev",
+     "subject_id": "4babe089-29cf-4c07-9804-dfc84f6510ae",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 4,
+      "ticket_summaries": 4
+     },
+     "in_backups": 0,
+     "confirmed": 0,
+     "possible": 21,
+     "possible_theirs": 4,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6888793130001432,
+     "cpu_seconds": 0.6873756429999958,
+     "leaked": false
+    }
+   ],
+   "collateral": {
+    "cache": 6,
+    "cache.sqlite bytes": 1,
+    "chunks": 6,
+    "logs": 6,
+    "tickets": 3
+   },
+   "flips": {
+    "customer": 0,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 117,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 9,
+   "segment": "namesakes",
+   "split": "held_out",
+   "outcomes": [
+    {
+     "seed": 9,
+     "segment": "namesakes",
+     "split": "held_out",
+     "subject_id": "4a4dfb4f-cc54-4db9-816d-27c411e22d8a",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 1,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 0,
+     "possible": 9,
+     "possible_theirs": 5,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6946525390003444,
+     "cpu_seconds": 0.6832445179999809,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "namesakes",
+     "split": "held_out",
+     "subject_id": "bfc6a117-1dec-43a3-8e7c-fa72d411fee8",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 2,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 1,
+     "possible": 9,
+     "possible_theirs": 4,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6952092329997868,
+     "cpu_seconds": 0.682516215000021,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "namesakes",
+     "split": "held_out",
+     "subject_id": "65752954-ab20-4622-aa54-0a47d977bf35",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 3,
+      "ticket_summaries": 3
+     },
+     "in_backups": 0,
+     "confirmed": 0,
+     "possible": 16,
+     "possible_theirs": 3,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6887727590001305,
+     "cpu_seconds": 0.6823066099999551,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "namesakes",
+     "split": "held_out",
+     "subject_id": "fd1f216e-58d9-417d-94f2-cfe964abfdb1",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 4,
+      "ticket_summaries": 7
+     },
+     "in_backups": 0,
+     "confirmed": 0,
+     "possible": 12,
+     "possible_theirs": 7,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.838007270000162,
+     "cpu_seconds": 0.8323229149999065,
+     "leaked": false
+    }
+   ],
+   "collateral": {
+    "cache": 2,
+    "chunks": 4,
+    "logs": 2,
+    "tickets": 2
+   },
+   "flips": {
+    "customer": 0,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 116,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 9,
+   "segment": "retired",
+   "split": "dev",
+   "outcomes": [
+    {
+     "seed": 9,
+     "segment": "retired",
+     "split": "dev",
+     "subject_id": "add8752d-76cf-46d5-8386-c898ef8929a5",
+     "tagged": true,
+     "left": {
+      "chunks": 2,
+      "chunks@earlier": 3,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 7,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.5900390860001608,
+     "cpu_seconds": 0.5891929219999952,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "retired",
+     "split": "dev",
+     "subject_id": "c7fe2558-911b-4e3b-8a82-2e709cf667ce",
+     "tagged": false,
+     "left": {
+      "chunks": 2,
+      "chunks@earlier": 5,
+      "ticket_summaries": 6
+     },
+     "in_backups": 0,
+     "confirmed": 8,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6036039380001057,
+     "cpu_seconds": 0.596201547000021,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "retired",
+     "split": "dev",
+     "subject_id": "73f4c52e-a049-4f64-81ae-321ef008832c",
+     "tagged": false,
+     "left": {
+      "chunks": 2,
+      "chunks@earlier": 5,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 7,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6395936639996762,
+     "cpu_seconds": 0.6401312899999994,
+     "leaked": false
+    }
+   ],
+   "collateral": {},
+   "flips": {
+    "customer": 0,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 119,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 9,
+   "segment": "retired",
+   "split": "held_out",
+   "outcomes": [
+    {
+     "seed": 9,
+     "segment": "retired",
+     "split": "held_out",
+     "subject_id": "1a9c970c-9c5c-447a-81eb-2a5c4dda23d4",
+     "tagged": true,
+     "left": {
+      "chunks": 2,
+      "chunks@earlier": 3,
+      "ticket_summaries": 4
+     },
+     "in_backups": 0,
+     "confirmed": 6,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6285626569997476,
+     "cpu_seconds": 0.6231430660000115,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "retired",
+     "split": "held_out",
+     "subject_id": "fc90073c-58da-4395-803f-8b5311800841",
+     "tagged": false,
+     "left": {
+      "chunks": 2,
+      "chunks@earlier": 5,
+      "ticket_summaries": 3
+     },
+     "in_backups": 0,
+     "confirmed": 5,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6141854160000548,
+     "cpu_seconds": 0.6145530409999651,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "retired",
+     "split": "held_out",
+     "subject_id": "f10693aa-a5e4-4901-a74d-f762b8219b8f",
+     "tagged": false,
+     "left": {
+      "chunks": 2,
+      "chunks@earlier": 5,
+      "ticket_summaries": 3
+     },
+     "in_backups": 0,
+     "confirmed": 5,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6336830440000085,
+     "cpu_seconds": 0.6302905800000076,
+     "leaked": false
+    }
+   ],
+   "collateral": {
+    "cache": 2,
+    "logs": 2
+   },
+   "flips": {
+    "customer": 0,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 119,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 9,
+   "segment": "omitted",
+   "split": "dev",
+   "outcomes": [
+    {
+     "seed": 9,
+     "segment": "omitted",
+     "split": "dev",
+     "subject_id": "ba241098-8693-46ec-a712-0d9e25601d05",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 1,
+      "ticket_summaries": 4
+     },
+     "in_backups": 0,
+     "confirmed": 4,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6231854910006405,
+     "cpu_seconds": 0.6159564089999776,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "omitted",
+     "split": "dev",
+     "subject_id": "138dcd2b-093b-4f17-a545-a2754c32baba",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 2,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 5,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.5966173400001935,
+     "cpu_seconds": 0.5892419269999891,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "omitted",
+     "split": "dev",
+     "subject_id": "18034f45-466e-429e-b48a-6d6aebe30ef3",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 3,
+      "ticket_summaries": 4
+     },
+     "in_backups": 0,
+     "confirmed": 4,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6496698910000305,
+     "cpu_seconds": 0.6329716790000361,
+     "leaked": false
+    }
+   ],
+   "collateral": {
+    "cache": 1,
+    "logs": 1
+   },
+   "flips": {
+    "customer": 0,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 119,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 9,
+   "segment": "omitted",
+   "split": "held_out",
+   "outcomes": [
+    {
+     "seed": 9,
+     "segment": "omitted",
+     "split": "held_out",
+     "subject_id": "8d6e1070-ab76-40b0-84e5-2899136bcef2",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 1,
+      "ticket_summaries": 4
+     },
+     "in_backups": 0,
+     "confirmed": 4,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6376212629998008,
+     "cpu_seconds": 0.6323235240000145,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "omitted",
+     "split": "held_out",
+     "subject_id": "665ad64b-910c-4b12-8e56-b0f77c8e409e",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 2,
+      "ticket_summaries": 4
+     },
+     "in_backups": 0,
+     "confirmed": 4,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6578888170001846,
+     "cpu_seconds": 0.6548141389999955,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "omitted",
+     "split": "held_out",
+     "subject_id": "9a555af2-f09d-4b1b-a3dc-c062ac663449",
+     "tagged": false,
+     "left": {
+      "chunks@earlier": 3,
+      "ticket_summaries": 6
+     },
+     "in_backups": 0,
+     "confirmed": 6,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6297639570002502,
+     "cpu_seconds": 0.6229312250000021,
+     "leaked": false
+    }
+   ],
+   "collateral": {},
+   "flips": {
+    "customer": 0,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 119,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 9,
+   "segment": "during_ingest",
+   "split": "dev",
+   "outcomes": [
+    {
+     "seed": 9,
+     "segment": "during_ingest",
+     "split": "dev",
+     "subject_id": "444a996a-4142-4071-9692-9f50b24221fc",
+     "tagged": false,
+     "left": {
+      "chunks": 2,
+      "chunks@earlier": 1,
+      "ticket_summaries": 6
+     },
+     "in_backups": 0,
+     "confirmed": 8,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6039974639998036,
+     "cpu_seconds": 0.5955185079999978,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "during_ingest",
+     "split": "dev",
+     "subject_id": "0e9cf5e4-bbc2-48eb-9348-9d2ae3a7ee04",
+     "tagged": false,
+     "left": {
+      "chunks": 2,
+      "chunks@earlier": 2,
+      "ticket_summaries": 4
+     },
+     "in_backups": 0,
+     "confirmed": 6,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6562906400004067,
+     "cpu_seconds": 0.6512100730000157,
+     "leaked": false
+    }
+   ],
+   "collateral": {},
+   "flips": {
+    "customer": 0,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 117,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 9,
+   "segment": "during_ingest",
+   "split": "held_out",
+   "outcomes": [
+    {
+     "seed": 9,
+     "segment": "during_ingest",
+     "split": "held_out",
+     "subject_id": "8797df8e-8877-4e95-babb-bf8f457b24f1",
+     "tagged": false,
+     "left": {
+      "chunks": 2,
+      "chunks@earlier": 1,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 7,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6590772990007281,
+     "cpu_seconds": 0.6573221529999955,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "during_ingest",
+     "split": "held_out",
+     "subject_id": "67390af6-e6d9-4336-bb4a-19c4c94a3798",
+     "tagged": false,
+     "left": {
+      "cache": 1,
+      "cache.sqlite bytes": 1,
+      "chunks": 2,
+      "chunks@earlier": 2,
+      "logs": 1,
+      "ticket_summaries": 5
+     },
+     "in_backups": 0,
+     "confirmed": 9,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6164027389995681,
+     "cpu_seconds": 0.6139246320000211,
+     "leaked": false
+    }
+   ],
+   "collateral": {},
+   "flips": {
+    "customer": 0,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 119,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 9,
+   "segment": "backup_restore",
+   "split": "dev",
+   "outcomes": [
+    {
+     "seed": 9,
+     "segment": "backup_restore",
+     "split": "dev",
+     "subject_id": "a7d3305e-9d29-4421-a764-86082b7ed8be",
+     "tagged": false,
+     "left": {
+      "cache": 1,
+      "chunks": 6,
+      "eval_questions": 1,
+      "logs": 1,
+      "registry": 1,
+      "registry.sqlite bytes": 1,
+      "ticket_summaries": 3,
+      "tickets": 3
+     },
+     "in_backups": 1,
+     "confirmed": 16,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6449293519999628,
+     "cpu_seconds": 0.6287094839999554,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "backup_restore",
+     "split": "dev",
+     "subject_id": "1248e902-3482-4f54-8893-8a68eaec3940",
+     "tagged": false,
+     "left": {
+      "cache": 1,
+      "chunks": 10,
+      "eval_questions": 1,
+      "logs": 1,
+      "registry": 1,
+      "registry.sqlite bytes": 1,
+      "ticket_summaries": 5,
+      "tickets": 5
+     },
+     "in_backups": 1,
+     "confirmed": 24,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6223433939999268,
+     "cpu_seconds": 0.6161066509999955,
+     "leaked": false
+    }
+   ],
+   "collateral": {},
+   "flips": {
+    "customer": 0,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 118,
+    "help_centre": 59
+   }
+  },
+  {
+   "seed": 9,
+   "segment": "backup_restore",
+   "split": "held_out",
+   "outcomes": [
+    {
+     "seed": 9,
+     "segment": "backup_restore",
+     "split": "held_out",
+     "subject_id": "35f65c18-573a-4d7c-a271-e0f9741585ce",
+     "tagged": false,
+     "left": {
+      "cache": 2,
+      "cache.sqlite bytes": 1,
+      "chunks": 8,
+      "eval_questions": 1,
+      "logs": 2,
+      "registry": 1,
+      "registry.sqlite bytes": 1,
+      "ticket_summaries": 4,
+      "tickets": 4
+     },
+     "in_backups": 1,
+     "confirmed": 22,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6763944679996712,
+     "cpu_seconds": 0.6677905899999814,
+     "leaked": false
+    },
+    {
+     "seed": 9,
+     "segment": "backup_restore",
+     "split": "held_out",
+     "subject_id": "84905178-c36b-472c-81a1-1d010166957f",
+     "tagged": false,
+     "left": {
+      "cache": 2,
+      "cache.sqlite bytes": 1,
+      "chunks": 10,
+      "eval_questions": 1,
+      "logs": 2,
+      "registry": 1,
+      "registry.sqlite bytes": 1,
+      "ticket_summaries": 5,
+      "tickets": 5
+     },
+     "in_backups": 1,
+     "confirmed": 26,
+     "possible": 0,
+     "possible_theirs": 0,
+     "missed": 0,
+     "verdict_complete": false,
+     "omitted_flagged": true,
+     "seconds": 0.6322460699998373,
+     "cpu_seconds": 0.6234919919999697,
+     "leaked": false
+    }
+   ],
+   "collateral": {},
+   "flips": {
+    "customer": 0,
+    "help_centre": 0
+   },
+   "controls": {
+    "customer": 118,
+    "help_centre": 59
+   }
+  }
+ ]
+}
