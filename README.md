@@ -10,12 +10,13 @@ There are no results yet. The first end-to-end evaluation run is step 8 of the b
 - A spike on lancedb 0.42.1 settled how deletion behaves on disk: [docs/spike-lancedb.md](docs/spike-lancedb.md).
 - The generator writes 200 synthetic customers, about 900 support tickets (about 13% shared between two customers), 120 customer eval questions and a manifest of every place each customer appears.
 - The stores a deployed service would hold are built from that data: an identity registry (SQLite), the tickets indexed into LanceDB through retrieval-ci with every chunk tagged with the customers it names, a response cache (SQLite) and daily request logs written by the ask path, nightly backups kept 30 days, and a `ticket_summaries` table that is deliberately never registered with the eraser.
+- The oracle is the evaluation's answer key. For every customer it counts the records each store still holds, earlier LanceDB versions and SQLite free pages included, and it counts records of other customers lost by mistake. On seed 7 a full census takes about a second.
 
 ## How to run
 
 ```
 pip install -e ".[dev]"
-python -m erasure_proof.generate --seed 7 --out data
+python -m erasure_proof.generate --seed 7 --out data --truth truth
 python -m erasure_proof.cli build      # registry, tagged index, summaries
 python -m erasure_proof.cli traffic    # asks every customer eval question: fills the cache and logs
 python -m erasure_proof.cli backup     # tonight's archive in backups/
@@ -23,4 +24,4 @@ python -m pytest
 python spikes/lancedb_deletion.py
 ```
 
-`data/` and `backups/` are git-ignored. The same seed always writes the same files. `build` downloads the embedding model pinned in `models.lock.json` (the same revision retrieval-ci pins) on first use; the tests use a hashing embedder and need no download.
+`data/`, `truth/` and `backups/` are git-ignored. `data/` holds what the service stores; `truth/` holds the generator's customer list and manifest, kept apart so they are not one more store to erase. The same seed always writes the same files. `build` downloads the embedding model pinned in `models.lock.json` (the same revision retrieval-ci pins) on first use; the tests use a hashing embedder and need no download.

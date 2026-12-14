@@ -1,16 +1,20 @@
 """Generate the synthetic customer data set from a seed.
 
-Writes into a directory that git ignores:
+Writes two directories, both ignored by git:
 
-    customers.jsonl            the identity registry's source rows
-    tickets/ticket-NNNN.md     support tickets in retrieval-ci's corpus format
-    eval/customer_questions.jsonl
-    manifest.json              every place each customer's identifiers were written
+    data/tickets/ticket-NNNN.md       support tickets in retrieval-ci's corpus format
+    data/eval/customer_questions.jsonl
+    truth/customers.jsonl             the sign-ups the identity registry is loaded from
+    truth/manifest.json               every place each customer's identifiers were written
+
+data/ holds what the service stores, so the eraser and the verifier work on it.
+truth/ is the evaluation's answer key. It stays outside data/ because a copy of
+every customer inside data/ would be one more store to erase.
 
 The same seed always produces the same files, so a run can be repeated
 exactly and the data never has to be committed.
 
-Run: python -m erasure_proof.generate --seed 7 --out data
+Run: python -m erasure_proof.generate --seed 7 --out data --truth truth
 """
 
 import argparse
@@ -116,10 +120,11 @@ def generate(seed: int) -> DataSet:
     return DataSet(customers, tickets, _questions(customers, tickets, rng), alias_only)
 
 
-def write(data: DataSet, out: Path) -> None:
+def write(data: DataSet, out: Path, truth: Path) -> None:
     (out / "tickets").mkdir(parents=True, exist_ok=True)
     (out / "eval").mkdir(parents=True, exist_ok=True)
-    with (out / "customers.jsonl").open("w", encoding="utf-8") as f:
+    truth.mkdir(parents=True, exist_ok=True)
+    with (truth / "customers.jsonl").open("w", encoding="utf-8") as f:
         for c in data.customers:
             row = {**asdict(c), "alias_only": c.subject_id in data.alias_only}
             f.write(json.dumps(row) + "\n")
@@ -128,16 +133,17 @@ def write(data: DataSet, out: Path) -> None:
     with (out / "eval" / "customer_questions.jsonl").open("w", encoding="utf-8") as f:
         for q in data.questions:
             f.write(json.dumps(asdict(q)) + "\n")
-    (out / "manifest.json").write_text(json.dumps(data.manifest(), indent=1), encoding="utf-8")
+    (truth / "manifest.json").write_text(json.dumps(data.manifest(), indent=1), encoding="utf-8")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--out", type=Path, default=Path("data"))
+    parser.add_argument("--truth", type=Path, default=Path("truth"))
     args = parser.parse_args()
     data = generate(args.seed)
-    write(data, args.out)
+    write(data, args.out, args.truth)
     shared = sum(1 for t in data.tickets if len(t.subject_ids) > 1)
     print(
         f"{len(data.customers)} customers, {len(data.tickets)} tickets "

@@ -49,9 +49,10 @@ def dataset():
 @pytest.fixture(scope="session")
 def built(tmp_path_factory, dataset, embedder) -> DataPaths:
     """Seed 7's data with the registry, the index and the summaries built."""
-    paths = DataPaths(tmp_path_factory.mktemp("data"))
-    write(dataset, paths.root)
-    build_registry(paths.customers, paths.registry)
+    root = tmp_path_factory.mktemp("run")
+    paths = DataPaths(root / "data")
+    write(dataset, paths.root, root / "truth")
+    build_registry(root / "truth" / "customers.jsonl", paths.registry)
     index = LanceIndex(paths.index)
     index.apply(
         plan_index_update(
