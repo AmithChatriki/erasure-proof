@@ -9,7 +9,8 @@
 `build` loads the registry, indexes the tickets (and help-centre articles, if
 given) and writes the summaries table. `traffic` sends every customer eval
 question through the ask path, which fills the cache and the request log.
-`erase` runs the v0 eraser and prints how many records each store lost.
+`erase` runs the v0 eraser, then the v0 verifier, and prints what each store
+lost and where the person can still be found.
 """
 
 import argparse
@@ -31,6 +32,7 @@ from erasure_proof.paths import DataPaths
 from erasure_proof.registry import build_registry, load_customers
 from erasure_proof.summaries import write_summaries
 from erasure_proof.ticket_index import load_documents, plan_index_update, ticket_subjects
+from erasure_proof.verifier import verify
 
 
 def build(paths: DataPaths, customers_file: Path, embedder: Embedder, help_centre: Path | None) -> None:
@@ -86,10 +88,22 @@ def main() -> None:
     paths = DataPaths(args.data)
     if args.command == "erase":
         # A wrong or already-erased id is an operator mistake, not a crash.
+        # The probes need the person's identifiers, and v0 deletes the
+        # registry row, so they are read before erasing.
+        customers = load_customers(paths.registry)
         try:
-            report = erase(paths, args.subject_id)
+            erased = erase(paths, args.subject_id)
         except (ValueError, UnknownSubject) as refused:
             parser.exit(1, f"erase refused: {refused}\n")
+        person = next(c for c in customers if c.subject_id == args.subject_id)
+        findings = verify(paths.root, person, customers)
+        report = {
+            "erased": erased,
+            "complete": findings.complete,
+            "residuals": findings.residuals,
+            "namesake_hits": findings.namesake_hits,
+            "stores_searched": findings.stores,
+        }
         print(json.dumps(report, indent=1))
         return
     if args.command == "backup":

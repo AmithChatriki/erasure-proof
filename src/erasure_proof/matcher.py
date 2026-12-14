@@ -18,14 +18,25 @@ def normalise(text: str) -> str:
     return " ".join(text.casefold().split())
 
 
-def _pattern(customer: Customer) -> re.Pattern[str]:
-    words = [customer.full_name, *customer.aliases, customer.email]
+def prepare(text: str) -> str:
+    """The form every pattern here is matched against."""
+    return DIGIT_SEPARATORS.sub("", normalise(text))
+
+
+def words_pattern(words: list[str]) -> str:
     # Longest first, so an alternation never stops at a shorter form inside a longer one.
     alternatives = sorted({re.escape(normalise(w)) for w in words}, key=len, reverse=True)
-    national = re.sub(r"\D", "", customer.mobile)[-10:]
-    return re.compile(
-        rf"(?<!\w)(?:{'|'.join(alternatives)})(?!\w)|(?<!\d)(?:\+?91)?{national}(?!\d)"
-    )
+    return rf"(?<!\w)(?:{'|'.join(alternatives)})(?!\w)"
+
+
+def mobile_pattern(mobile: str) -> str:
+    national = re.sub(r"\D", "", mobile)[-10:]
+    return rf"(?<!\d)(?:\+?91)?{national}(?!\d)"
+
+
+def _pattern(customer: Customer) -> re.Pattern[str]:
+    words = [customer.full_name, *customer.aliases, customer.email]
+    return re.compile(f"{words_pattern(words)}|{mobile_pattern(customer.mobile)}")
 
 
 class SubjectMatcher:
@@ -39,6 +50,6 @@ class SubjectMatcher:
         such as a ticket's own customers. Namesakes share a name, so without it
         a name alone matches both of them.
         """
-        prepared = DIGIT_SEPARATORS.sub("", normalise(text))
+        prepared = prepare(text)
         subjects = self._patterns.keys() if candidates is None else candidates
         return tuple(sorted(s for s in subjects if self._patterns[s].search(prepared)))
