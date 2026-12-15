@@ -20,6 +20,21 @@ ORACLE_STORE = {
 }
 
 
+# The verifier names an earlier version of a table `<table>@v<n>`. The oracle
+# counts versions, not records, as `<table>@earlier`, so the two are compared
+# as a number of versions.
+CHUNKS = "lancedb:index/chunks.lance"
+
+
+def versions_found(findings: Findings, table: str = CHUNKS) -> int:
+    """Earlier versions of `table` in which the verifier found the person or flagged a shared name."""
+    return sum(
+        1
+        for store in findings.stores
+        if store.startswith(f"{table}@v") and (findings.residuals[store] or findings.possible[store])
+    )
+
+
 @dataclass(frozen=True)
 class PossibleSplit:
     # Possible residuals the oracle says really were the person's.

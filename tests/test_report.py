@@ -2,7 +2,7 @@ from erasure_proof import report
 from erasure_proof.results import Batch, Outcome
 
 
-def outcome(seed=7, split="held_out", left=None, tagged=False, complete=False, flagged=True, leaked=False, tags=()):
+def outcome(seed=7, split="held_out", left=None, tagged=False, complete=False, flagged=True, leaked=False, tags=(), found=0):
     return Outcome(
         seed=seed,
         segment="direct",
@@ -15,6 +15,7 @@ def outcome(seed=7, split="held_out", left=None, tagged=False, complete=False, f
         possible=0,
         possible_theirs=0,
         missed=0,
+        versions_found=found,
         verdict_complete=complete,
         omitted_flagged=flagged,
         seconds=0.5,
@@ -104,3 +105,15 @@ def test_history_collateral_is_the_most_on_any_seed_not_the_worst_seeds(tmp_path
     report.record(batches, tmp_path, "Change", "Pending review")
     cells = (tmp_path / "history.md").read_text().splitlines()[-1].split(" | ")
     assert "21 (shared)" in cells
+
+
+def test_earlier_versions_the_verifier_did_not_find_are_counted_as_missed():
+    held = {"chunks@earlier": 2}
+    r = report.row(batch([outcome(left=held, found=1), outcome(left=held, found=2), outcome(found=1)]))
+    assert (r.versions_held, r.versions_missed) == (4, 1)
+
+
+def test_history_counts_earlier_versions_the_verifier_found(tmp_path):
+    held = {"chunks@earlier": 2}
+    report.record([batch([outcome(left=held, found=1), outcome(found=0)])], tmp_path, "Change", "Pending review")
+    assert "| 1 of 2 |" in (tmp_path / "history.md").read_text()

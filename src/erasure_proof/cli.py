@@ -9,7 +9,7 @@
 `build` loads the registry, indexes the tickets (and help-centre articles, if
 given) and writes the summaries table. `traffic` sends every customer eval
 question through the ask path, which fills the cache and the request log.
-`erase` runs the v0 eraser, then the v0 verifier, and prints what each store
+`erase` runs the eraser, compaction included, then the verifier, and prints what each store
 lost and where the person can still be found.
 """
 
