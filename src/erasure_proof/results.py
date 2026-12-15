@@ -38,6 +38,8 @@ class Outcome:
     possible_theirs: int
     # Records the oracle counts in those stores that the verifier neither confirmed nor flagged.
     missed: int
+    # Earlier versions of the chunks table in which the verifier found or flagged the person.
+    versions_found: int
     verdict_complete: bool
     omitted_flagged: bool
     # Erase and verify, the compaction inside the erase included.
@@ -61,6 +63,11 @@ class Outcome:
     def current_records(self) -> int:
         """Records left in the registered stores' current state, earlier index versions aside."""
         return sum(n for store, n in self.left.items() if store in REGISTERED_STORES - {EARLIER_VERSIONS})
+
+    @property
+    def versions_missed(self) -> int:
+        """Earlier versions the oracle says hold the person that the verifier did not find."""
+        return max(0, self.left.get(EARLIER_VERSIONS, 0) - self.versions_found)
 
     @property
     def left_unregistered(self) -> int:

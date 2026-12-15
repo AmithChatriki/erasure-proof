@@ -3,19 +3,23 @@ import sqlite3
 from collections import Counter
 from contextlib import closing
 
+import lancedb
 import pytest
+from retrieval_ci.index import TABLE
 
 from erasure_proof.eraser import erase
 from erasure_proof.oracle import residuals
-from erasure_proof.score import ORACLE_STORE, PossibleSplit, split_possible
+from erasure_proof.scenarios import tag_index
+from erasure_proof.score import CHUNKS, ORACLE_STORE, PossibleSplit, split_possible, versions_found
 from erasure_proof.verifier import Findings, verify
 
 def as_oracle(counts) -> dict[str, int]:
-    return {ORACLE_STORE[store]: n for store, n in counts.items() if n}
+    # Current stores only; earlier versions are compared as a count of versions.
+    return {ORACLE_STORE[store]: n for store, n in counts.items() if n and store in ORACLE_STORE}
 
 
 def current_only(census_left) -> dict[str, int]:
-    # v0 probes stores as they stand: no earlier versions, no raw bytes, no backups.
+    # Record counts of the stores as they stand: no earlier versions, no raw bytes, no backups.
     return {store: n for store, n in census_left.items() if store in ORACLE_STORE.values()}
 
 
@@ -156,3 +160,47 @@ def test_a_namesakes_identifier_in_a_cached_answer_settles_nothing(served_copy, 
     store = "sqlite:cache.sqlite/responses"
     assert after.possible[store] == before.possible[store] + 1
     assert after.settled[store] == before.settled[store]
+
+
+def delete_without_compacting(data, person, batches=2):
+    """Delete the person's chunks in `batches` commits and leave every earlier version in place."""
+    table = lancedb.connect(str(data.index)).open_table(TABLE)
+    doc_ids = sorted({r["doc_id"] for r in table.to_arrow().to_pylist() if person.subject_id in r["subject_ids"]})
+    for part in (doc_ids[i::batches] for i in range(batches)):
+        table.delete("doc_id IN (" + ", ".join(f"'{d}'" for d in part) + ")")
+
+
+def test_every_earlier_version_is_probed_and_matches_the_oracle(oracle, served_copy, dataset, plain):
+    delete_without_compacting(served_copy, plain)
+    # One more commit, about someone else, so one earlier version no longer holds the person.
+    table = lancedb.connect(str(served_copy.index)).open_table(TABLE)
+    other = next(r["doc_id"] for r in table.to_arrow().to_pylist() if plain.subject_id not in r["subject_ids"])
+    table.delete(f"doc_id = '{other}'")
+    findings = verify(served_copy.root, plain, dataset.customers)
+    held = residuals(oracle.census(served_copy), plain.subject_id)["chunks@earlier"]
+    assert held == 2
+    assert versions_found(findings) == held
+    assert {f"{CHUNKS}@v1", f"{CHUNKS}@v2", f"{CHUNKS}@v3"} <= set(findings.stores)
+    # The current version no longer holds them; only the checkouts do.
+    assert findings.residuals[CHUNKS] == 0 and not findings.complete
+
+
+def test_after_an_erasure_no_earlier_version_is_left_to_probe(served_copy, dataset, plain):
+    erase(served_copy, plain.subject_id)
+    findings = verify(served_copy.root, plain, dataset.customers)
+    assert not [store for store in findings.stores if "@v" in store]
+
+
+def test_a_tagged_version_is_found_without_the_erasers_report(served_copy, dataset, plain):
+    version = tag_index(served_copy, "audit")
+    erase(served_copy, plain.subject_id)
+    findings = verify(served_copy.root, plain, dataset.customers)
+    assert findings.residuals[f"{CHUNKS}@v{version}"] > 0
+    assert versions_found(findings) == 1 and not findings.complete
+
+
+def test_checking_out_earlier_versions_writes_nothing(served_copy, dataset, plain):
+    delete_without_compacting(served_copy, plain)
+    before = {p: p.read_bytes() for p in served_copy.index.rglob("*") if p.is_file()}
+    verify(served_copy.root, plain, dataset.customers)
+    assert {p: p.read_bytes() for p in served_copy.index.rglob("*") if p.is_file()} == before

@@ -39,6 +39,9 @@ class Row:
     in_backups: int
     false_complete: int
     missed: int
+    # Earlier versions of the chunks table that held the person, and how many of those the verifier found.
+    versions_held: int
+    versions_missed: int
     possible: int
     possible_theirs: int
     collateral: int
@@ -49,7 +52,7 @@ class Row:
         return (
             self.incomplete,
             self.false_complete,
-            self.missed,
+            self.missed + self.versions_missed,
             self.collateral,
             self.customer_flips + self.help_flips,
             self.current_records,
@@ -76,6 +79,8 @@ def row(batch: Batch) -> Row:
         in_backups=sum(x.in_backups > 0 for x in o),
         false_complete=sum(x.false_complete for x in o),
         missed=sum(x.missed for x in o),
+        versions_held=sum(x.left.get(EARLIER_VERSIONS, 0) for x in o),
+        versions_missed=sum(x.versions_missed for x in o),
         possible=sum(x.possible for x in o),
         possible_theirs=sum(x.possible_theirs for x in o),
         collateral=sum(n for store, n in batch.collateral.items() if store in RECORD_STORES),
@@ -150,7 +155,9 @@ def write(batches: list[Batch], out: Path, *, model_id: str, help_centre: bool, 
         "the oracle finds it. The stores the eraser answers for are the ones it registers, the earlier "
         "versions of its chunks table and the free pages of its SQLite files; earlier versions in a tagged "
         "snapshot are reported but not gated. The unregistered store is `ticket_summaries`, which the "
-        "eraser is never told about and the verifier has to find. Collateral counts records of kept "
+        "eraser is never told about and the verifier has to find. Earlier versions found counts the "
+        "versions of the chunks table that the oracle says still hold the person and the verifier "
+        "found by checking each one out. Collateral counts records of kept "
         "customers lost from the registry, tickets, chunks and eval questions; cached answers and log "
         "lines are copies the service writes again.",
     ]
@@ -188,8 +195,8 @@ HISTORY_HEADER = """# Results history
 
 One row per change to the eraser, the verifier or the eval, measured on all 60 erasures for each seed. Every column is held-out: counts are across every seed, collateral and flips are the most any one segment had on any one seed, and the p95 is the worst seed's. The current full report is in [latest.md](latest.md).
 
-| # | Date | Commit | Change | Erasures leaving records | False complete | Omitted store detected | Collateral records (worst segment) | Control flips (worst segment) | p95 erase and verify | Kept |
-|---|---|---|---|---|---|---|---|---|---|---|
+| # | Date | Commit | Change | Erasures leaving records | False complete | Omitted store detected | Earlier versions found by the verifier | Collateral records (worst segment) | Control flips (worst segment) | p95 erase and verify | Kept |
+|---|---|---|---|---|---|---|---|---|---|---|---|
 """
 
 
@@ -213,6 +220,8 @@ def record(batches: list[Batch], out: Path, change: str, kept: str) -> None:
         f"{sum(o.left_registered > 0 for o in held_out)} of {len(held_out)}",
         f"{sum(o.false_complete for o in held_out)} of {len(held_out)}",
         g["omitted store detected"].detail,
+        f"{sum(o.left.get(EARLIER_VERSIONS, 0) - o.versions_missed for o in held_out)} of "
+        f"{sum(o.left.get(EARLIER_VERSIONS, 0) for o in held_out)}",
         f"{collateral[0]} ({collateral[1]})",
         f"{flips[0]} ({flips[1]})",
         f"{p95:.2f} s",
@@ -248,14 +257,15 @@ def _tags(r: Row) -> str:
 
 def _verifier_table(cells: dict[tuple[str, str], Row], split: str, help_centre: bool) -> list[str]:
     lines = [
-        "| Segment | Worst seed | False complete | Records missed | Possible: theirs of flagged | Collateral records | Flips: customer | Flips: help-centre |",
-        "|---|---|---|---|---|---|---|---|",
+        "| Segment | Worst seed | False complete | Records missed | Earlier versions found | Possible: theirs of flagged | Collateral records | Flips: customer | Flips: help-centre |",
+        "|---|---|---|---|---|---|---|---|---|",
     ]
     for segment in SEGMENTS:
         r = cells[segment, split]
         help_flips = str(r.help_flips) if help_centre else "not run"
         lines.append(
             f"| {segment} | {r.seed} | {r.false_complete} of {r.erasures} | {r.missed} "
+            f"| {r.versions_held - r.versions_missed} of {r.versions_held} "
             f"| {r.possible_theirs} of {r.possible} | {r.collateral} | {r.customer_flips} | {help_flips} |"
         )
     return lines

@@ -35,7 +35,7 @@ from erasure_proof.paths import DataPaths
 from erasure_proof.people import Customer
 from erasure_proof.results import Batch, Outcome
 from erasure_proof.scenarios import edit_ticket, restore, tag_index
-from erasure_proof.score import ORACLE_STORE, split_possible
+from erasure_proof.score import ORACLE_STORE, split_possible, versions_found
 from erasure_proof.segments import Pick, pick
 from erasure_proof.verifier import Findings, verify
 
@@ -185,6 +185,7 @@ def _outcome(
         possible=possible,
         possible_theirs=theirs,
         missed=max(0, visible - confirmed - theirs),
+        versions_found=versions_found(findings),
         verdict_complete=verdict(findings, erasure),
         omitted_flagged=bool(findings.residuals[OMITTED_STORE] + findings.possible[OMITTED_STORE]),
         seconds=seconds,
@@ -197,7 +198,8 @@ def _outcome(
 
 def verdict(findings: Findings, erasure: Erasure) -> bool:
     """The request's verdict: the verifier found nothing, and the eraser kept
-    no tagged version that may still hold the person."""
+    no tagged version. The verifier now probes tagged versions itself; the
+    eraser's report stays in the verdict so neither check rests on the other."""
     return findings.complete and not erasure.compaction.kept_by_tags
 
 

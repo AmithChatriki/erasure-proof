@@ -1,4 +1,4 @@
-"""Look for an erased person in whatever the data folder now holds. Version 0.
+"""Look for an erased person in whatever the data folder now holds.
 
 The verifier is the eraser's check, so it shares none of the eraser's
 shortcuts. It does not read the eraser's list of stores: it walks the data
@@ -17,10 +17,14 @@ in. The document link uses the record's own key, never a subject tag. A
 record that is not one document, such as a cached question and its answer,
 gets no such clue and stays possible.
 
-v0 probes each store as it stands now, with exact matches after the matcher's
-normalisation. Retired rows still sitting in a table's current version are
-found; earlier table versions, SQLite free pages, vectors and backups are not
-searched yet. Those probes are later changes, each measured on its own.
+Probes are exact matches after the matcher's normalisation. Retired rows
+still sitting in a table's current version are found. Every earlier version
+of every LanceDB table is checked out and probed the same way, as a store of
+its own named `<table>@v<n>`: a deleted row stays one checkout away until the
+version is pruned, and a tag keeps a version for good. The verifier finds
+those versions itself rather than trusting the eraser to say they are gone.
+SQLite free pages, vectors and backups are not searched yet. Those probes are
+later changes, each measured on its own.
 
 Every store is opened read-only and no probe goes through the ask path, so
 verifying writes nothing back.
@@ -165,7 +169,16 @@ def records(root: Path) -> Iterator[Record]:
 
 
 def _lance_records(path: Path, store: str) -> Iterator[Record]:
-    table = lancedb.connect(str(path.parent)).open_table(path.stem).to_arrow()
+    table = lancedb.connect(str(path.parent)).open_table(path.stem)
+    *earlier, _ = sorted(v["version"] for v in table.list_versions())
+    yield from _rows(table.to_arrow(), store)
+    for version in earlier:
+        # A checkout only moves this handle; nothing on disk changes.
+        table.checkout(version)
+        yield from _rows(table.to_arrow(), f"{store}@v{version}")
+
+
+def _rows(table: pa.Table, store: str) -> Iterator[Record]:
     columns = [f.name for f in table.schema if pa.types.is_string(f.type) or pa.types.is_large_string(f.type)]
     for row in table.select(columns).to_pylist():
         yield Record(store, "\n".join(v for v in row.values() if v is not None), row.get("doc_id"))

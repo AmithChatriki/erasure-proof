@@ -59,6 +59,8 @@ def test_a_tagged_snapshot_is_reported_but_not_gated(stack_, plain, tmp_path):
     [untagged] = run(stack_, "retired", [plain.subject_id], tmp_path / "again").outcomes
     assert tagged.left["chunks@earlier"] > 0 and "chunks@earlier" not in untagged.left
     assert tagged.kept_by_tags and not untagged.kept_by_tags
+    # The verifier finds the tagged version itself, not only through the eraser's report.
+    assert tagged.versions_found == tagged.left["chunks@earlier"] and untagged.versions_found == 0
     # Reported, so never called complete, but the tag is its owner's to delete.
     assert not tagged.verdict_complete
     assert tagged.left_registered == untagged.left_registered
