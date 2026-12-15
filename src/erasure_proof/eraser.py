@@ -1,16 +1,16 @@
 """Erase one person from every registered store.
 
-It removes the person's tickets, their current chunks, the cached answers
-and log lines whose question names them, their eval questions and, last,
+It removes the person's tickets, their current chunks, every cached answer
+tagged with them (the question names them or a retrieved chunk is theirs),
+the log lines whose question names them, their eval questions and, last,
 their registry row. Then it compacts the chunks table and prunes every
 earlier version of it, so no checkout can read the deleted rows, and
-vacuums the SQLite files, so their free pages are rewritten. That second
-phase is the first change measured against the v0 baseline.
+vacuums the SQLite files, so their free pages are rewritten.
 
 It does not yet redact shared tickets (the other customer's ticket goes
-too), touch retired rows, look inside cached or logged answers, freeze
-ingest, or handle backups. It has never heard of ticket_summaries. Each gap
-is a later change, measured one at a time.
+too), touch retired rows, look inside logged answers, freeze ingest, or
+handle backups. It has never heard of ticket_summaries. Each gap is a later
+change, measured one at a time.
 """
 
 import json
@@ -26,6 +26,7 @@ from datetime import timedelta
 import lancedb
 from retrieval_ci.index import TABLE
 
+from erasure_proof import cache
 from erasure_proof.matcher import SubjectMatcher
 from erasure_proof.paths import DataPaths
 from erasure_proof.people import Customer
@@ -67,14 +68,10 @@ def erase_chunks(data: DataPaths, target: Target) -> int:
 def erase_cache(data: DataPaths, target: Target) -> int:
     if not data.cache.exists():
         return 0
-    with closing(sqlite3.connect(data.cache)) as conn, conn:
-        keys = [
-            key
-            for key, query in conn.execute("SELECT cache_key, query FROM responses")
-            if target.person.subject_id in target.matcher.find(query)
-        ]
-        conn.executemany("DELETE FROM responses WHERE cache_key = ?", [(k,) for k in keys])
-    return len(keys)
+    # By the row's provenance tags, not its question: an answer can quote the
+    # person's ticket under a question that never names them.
+    with closing(sqlite3.connect(data.cache)) as conn:
+        return cache.delete_subject(conn, target.person.subject_id)
 
 
 def erase_logs(data: DataPaths, target: Target) -> int:

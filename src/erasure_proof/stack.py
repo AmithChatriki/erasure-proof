@@ -60,11 +60,12 @@ def plan_reindex(paths: DataPaths, embedder: Embedder, help_centre: Path | None 
 def traffic(paths: DataPaths, embedder: Embedder, now: datetime) -> int:
     """Send every customer eval question through the ask path. Returns how many."""
     searcher = Searcher(LanceIndex(paths.index).records(), embedder)
+    matcher = SubjectMatcher(load_customers(paths.registry))
     questions = [
         json.loads(line)["question"]
         for line in paths.eval_questions.read_text(encoding="utf-8").splitlines()
     ]
     with closing(cache.connect(paths.cache)) as conn:
         for question in questions:
-            ask(question, searcher, conn, paths.logs, now)
+            ask(question, searcher, matcher, conn, paths.logs, now)
     return len(questions)

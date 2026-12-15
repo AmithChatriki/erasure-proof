@@ -152,8 +152,8 @@ def test_a_namesakes_identifier_in_a_cached_answer_settles_nothing(served_copy, 
     before = verify(served_copy.root, person, dataset.customers)
     with closing(sqlite3.connect(served_copy.cache)) as conn, conn:
         conn.execute(
-            "INSERT INTO responses VALUES (?, ?, ?, ?, ?, ?)",
-            ("k", f"Is the refund for {person.full_name} done?", b"", "ticket-9999@1#00", f"Registered mobile: {kept.mobile}.", "2026-12-12"),
+            "INSERT INTO responses VALUES (?, ?, ?, ?, ?, ?, ?)",
+            ("k", f"Is the refund for {person.full_name} done?", b"", "ticket-9999@1#00", f"Registered mobile: {kept.mobile}.", "", "2026-12-12"),
         )
     after = verify(served_copy.root, person, dataset.customers)
     # The question may be about the person and the snippet about the namesake.

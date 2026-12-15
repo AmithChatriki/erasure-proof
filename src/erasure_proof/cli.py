@@ -26,6 +26,7 @@ from retrieval_ci.index import LanceIndex
 from erasure_proof import backup, cache, stack
 from erasure_proof.ask import Searcher, ask
 from erasure_proof.eraser import UnknownSubject, erase
+from erasure_proof.matcher import SubjectMatcher
 from erasure_proof.paths import DataPaths
 from erasure_proof.registry import load_customers
 from erasure_proof.verifier import verify
@@ -90,8 +91,9 @@ def main() -> None:
         print(f"{stack.traffic(paths, embedder, datetime.now(UTC))} questions asked")
     else:
         searcher = Searcher(LanceIndex(paths.index).records(), embedder)
+        matcher = SubjectMatcher(load_customers(paths.registry))
         with closing(cache.connect(paths.cache)) as conn:
-            answer = ask(args.question, searcher, conn, paths.logs, datetime.now(UTC))
+            answer = ask(args.question, searcher, matcher, conn, paths.logs, datetime.now(UTC))
         print(json.dumps(asdict(answer), indent=1, ensure_ascii=False))
 
 
