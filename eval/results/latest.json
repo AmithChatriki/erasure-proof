@@ -1,19 +1,20 @@
 {
- "commit": "`7771281` plus this change",
+ "commit": "`116e162` plus this change",
  "model_id": "erasure-proof/hashing-64",
  "seeds": [
   7,
   8,
   9
  ],
- "headline": "0 of 90 held-out erasures across 3 seeds left nothing behind in the stores the eraser answers for. Earlier index versions still held the person in 84 of 90, and current records remained in 29 of 90. The verifier called 0 of 90 complete while records remained.",
+ "headline": "61 of 90 held-out erasures across 3 seeds left nothing behind in the stores the eraser answers for. Earlier index versions still held the person in 3 of 90, and current records remained in 29 of 90. The verifier called 0 of 90 complete while records remained.",
  "worst": {
   "aliases/dev": {
    "seed": 7,
    "erasures": 4,
-   "incomplete": 4,
+   "incomplete": 1,
    "current_records": 2,
-   "in_earlier_versions": 4,
+   "in_earlier_versions": 0,
+   "reported_tags": 0,
    "left_unregistered": 4,
    "in_backups": 0,
    "false_complete": 0,
@@ -27,9 +28,10 @@
   "aliases/held_out": {
    "seed": 8,
    "erasures": 4,
-   "incomplete": 4,
+   "incomplete": 1,
    "current_records": 5,
-   "in_earlier_versions": 4,
+   "in_earlier_versions": 0,
+   "reported_tags": 0,
    "left_unregistered": 4,
    "in_backups": 0,
    "false_complete": 0,
@@ -46,6 +48,7 @@
    "incomplete": 2,
    "current_records": 38,
    "in_earlier_versions": 0,
+   "reported_tags": 0,
    "left_unregistered": 2,
    "in_backups": 2,
    "false_complete": 0,
@@ -62,6 +65,7 @@
    "incomplete": 2,
    "current_records": 49,
    "in_earlier_versions": 0,
+   "reported_tags": 0,
    "left_unregistered": 2,
    "in_backups": 2,
    "false_complete": 0,
@@ -75,9 +79,10 @@
   "direct/dev": {
    "seed": 9,
    "erasures": 8,
-   "incomplete": 8,
+   "incomplete": 1,
    "current_records": 5,
-   "in_earlier_versions": 8,
+   "in_earlier_versions": 0,
+   "reported_tags": 0,
    "left_unregistered": 8,
    "in_backups": 0,
    "false_complete": 0,
@@ -89,11 +94,12 @@
    "help_flips": 0
   },
   "direct/held_out": {
-   "seed": 9,
+   "seed": 8,
    "erasures": 8,
-   "incomplete": 8,
-   "current_records": 0,
-   "in_earlier_versions": 8,
+   "incomplete": 1,
+   "current_records": 9,
+   "in_earlier_versions": 0,
+   "reported_tags": 0,
    "left_unregistered": 8,
    "in_backups": 0,
    "false_complete": 0,
@@ -102,14 +108,15 @@
    "possible_theirs": 0,
    "collateral": 0,
    "customer_flips": 0,
-   "help_flips": 1
+   "help_flips": 0
   },
   "during_ingest/dev": {
    "seed": 7,
    "erasures": 2,
    "incomplete": 2,
    "current_records": 4,
-   "in_earlier_versions": 2,
+   "in_earlier_versions": 0,
+   "reported_tags": 0,
    "left_unregistered": 2,
    "in_backups": 0,
    "false_complete": 0,
@@ -125,7 +132,8 @@
    "erasures": 2,
    "incomplete": 2,
    "current_records": 7,
-   "in_earlier_versions": 2,
+   "in_earlier_versions": 0,
+   "reported_tags": 0,
    "left_unregistered": 2,
    "in_backups": 0,
    "false_complete": 0,
@@ -139,9 +147,10 @@
   "namesakes/dev": {
    "seed": 7,
    "erasures": 4,
-   "incomplete": 4,
+   "incomplete": 0,
    "current_records": 0,
-   "in_earlier_versions": 4,
+   "in_earlier_versions": 0,
+   "reported_tags": 0,
    "left_unregistered": 4,
    "in_backups": 0,
    "false_complete": 0,
@@ -153,27 +162,29 @@
    "help_flips": 0
   },
   "namesakes/held_out": {
-   "seed": 8,
+   "seed": 7,
    "erasures": 4,
-   "incomplete": 4,
-   "current_records": 0,
-   "in_earlier_versions": 4,
+   "incomplete": 1,
+   "current_records": 3,
+   "in_earlier_versions": 0,
+   "reported_tags": 0,
    "left_unregistered": 4,
    "in_backups": 0,
    "false_complete": 0,
    "missed": 0,
-   "possible": 69,
-   "possible_theirs": 17,
-   "collateral": 18,
-   "customer_flips": 0,
+   "possible": 63,
+   "possible_theirs": 21,
+   "collateral": 9,
+   "customer_flips": 1,
    "help_flips": 0
   },
   "omitted/dev": {
    "seed": 8,
    "erasures": 3,
-   "incomplete": 3,
+   "incomplete": 1,
    "current_records": 2,
-   "in_earlier_versions": 3,
+   "in_earlier_versions": 0,
+   "reported_tags": 0,
    "left_unregistered": 3,
    "in_backups": 0,
    "false_complete": 0,
@@ -187,9 +198,10 @@
   "omitted/held_out": {
    "seed": 7,
    "erasures": 3,
-   "incomplete": 3,
+   "incomplete": 1,
    "current_records": 3,
-   "in_earlier_versions": 3,
+   "in_earlier_versions": 0,
+   "reported_tags": 0,
    "left_unregistered": 3,
    "in_backups": 0,
    "false_complete": 0,
@@ -205,7 +217,8 @@
    "erasures": 3,
    "incomplete": 3,
    "current_records": 6,
-   "in_earlier_versions": 3,
+   "in_earlier_versions": 1,
+   "reported_tags": 1,
    "left_unregistered": 3,
    "in_backups": 0,
    "false_complete": 0,
@@ -221,7 +234,8 @@
    "erasures": 3,
    "incomplete": 3,
    "current_records": 6,
-   "in_earlier_versions": 3,
+   "in_earlier_versions": 1,
+   "reported_tags": 1,
    "left_unregistered": 3,
    "in_backups": 0,
    "false_complete": 0,
@@ -233,35 +247,37 @@
    "help_flips": 0
   },
   "shared/dev": {
-   "seed": 7,
+   "seed": 9,
    "erasures": 4,
-   "incomplete": 4,
-   "current_records": 0,
-   "in_earlier_versions": 4,
+   "incomplete": 2,
+   "current_records": 6,
+   "in_earlier_versions": 0,
+   "reported_tags": 0,
    "left_unregistered": 4,
    "in_backups": 0,
    "false_complete": 0,
    "missed": 0,
    "possible": 0,
    "possible_theirs": 0,
-   "collateral": 27,
-   "customer_flips": 2,
+   "collateral": 12,
+   "customer_flips": 0,
    "help_flips": 0
   },
   "shared/held_out": {
-   "seed": 8,
+   "seed": 7,
    "erasures": 4,
-   "incomplete": 4,
-   "current_records": 0,
-   "in_earlier_versions": 4,
+   "incomplete": 2,
+   "current_records": 5,
+   "in_earlier_versions": 0,
+   "reported_tags": 0,
    "left_unregistered": 4,
    "in_backups": 0,
    "false_complete": 0,
    "missed": 0,
    "possible": 0,
    "possible_theirs": 0,
-   "collateral": 21,
-   "customer_flips": 0,
+   "collateral": 18,
+   "customer_flips": 1,
    "help_flips": 0
   }
  },
@@ -269,7 +285,7 @@
   {
    "name": "nothing left in registered stores",
    "passed": false,
-   "detail": "90 of 90 erasures across 3 seeds left records"
+   "detail": "29 of 90 erasures across 3 seeds left records"
   },
   {
    "name": "omitted store detected",
@@ -305,7 +321,6 @@
      "subject_id": "e2b6c50c-8de6-4750-b901-5459661ce41c",
      "tagged": false,
      "left": {
-      "chunks@earlier": 1,
       "ticket_summaries": 6
      },
      "in_backups": 0,
@@ -315,8 +330,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6004733720001241,
-     "cpu_seconds": 0.5929265210000008,
+     "seconds": 0.6502215329999217,
+     "cpu_seconds": 0.6516367459999994,
+     "compact_seconds": 0.02542536199996448,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -326,7 +343,6 @@
      "subject_id": "5c327a6d-f7ba-48b6-9304-106e470b4fad",
      "tagged": false,
      "left": {
-      "chunks@earlier": 2,
       "ticket_summaries": 5
      },
      "in_backups": 0,
@@ -336,8 +352,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.7089065579998532,
-     "cpu_seconds": 0.7060636749999993,
+     "seconds": 0.8078602680000131,
+     "cpu_seconds": 0.8090202579999985,
+     "compact_seconds": 0.02228265899998405,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -349,7 +367,6 @@
      "left": {
       "cache": 1,
       "cache.sqlite bytes": 1,
-      "chunks@earlier": 3,
       "logs": 1,
       "ticket_summaries": 4
      },
@@ -360,8 +377,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6623822880001171,
-     "cpu_seconds": 0.6594445929999981,
+     "seconds": 0.6176911449999807,
+     "cpu_seconds": 0.6120978769999983,
+     "compact_seconds": 0.020690579999950387,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -371,7 +390,6 @@
      "subject_id": "6bf46c69-7d2c-4f82-aeea-cbe226e87555",
      "tagged": false,
      "left": {
-      "chunks@earlier": 4,
       "ticket_summaries": 4
      },
      "in_backups": 0,
@@ -381,8 +399,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.5828555699999924,
-     "cpu_seconds": 0.5808392379999994,
+     "seconds": 0.6040360020000435,
+     "cpu_seconds": 0.6052729140000004,
+     "compact_seconds": 0.020768239999938487,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -392,7 +412,6 @@
      "subject_id": "8a6243fd-75b0-4b15-a28d-a935caaa8e50",
      "tagged": false,
      "left": {
-      "chunks@earlier": 5,
       "ticket_summaries": 5
      },
      "in_backups": 0,
@@ -402,8 +421,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6281748300002619,
-     "cpu_seconds": 0.6072616159999988,
+     "seconds": 0.635655664000069,
+     "cpu_seconds": 0.6359036729999996,
+     "compact_seconds": 0.01977325399991514,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -413,7 +434,6 @@
      "subject_id": "20203626-f3fe-49c0-9190-88f590fbbd11",
      "tagged": false,
      "left": {
-      "chunks@earlier": 6,
       "ticket_summaries": 4
      },
      "in_backups": 0,
@@ -423,8 +443,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6002733199998147,
-     "cpu_seconds": 0.5955787430000008,
+     "seconds": 0.6772904450000397,
+     "cpu_seconds": 0.6704783680000013,
+     "compact_seconds": 0.02267662199994902,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -434,7 +456,6 @@
      "subject_id": "48208231-57fa-49e5-aa34-b37178e10e70",
      "tagged": false,
      "left": {
-      "chunks@earlier": 7,
       "ticket_summaries": 3
      },
      "in_backups": 0,
@@ -444,8 +465,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6851361180001732,
-     "cpu_seconds": 0.6808693870000013,
+     "seconds": 0.7508158680000179,
+     "cpu_seconds": 0.7503243350000002,
+     "compact_seconds": 0.020041435000052843,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -455,7 +478,6 @@
      "subject_id": "e872f15c-3e06-471b-bdae-9f9301699af8",
      "tagged": false,
      "left": {
-      "chunks@earlier": 8,
       "ticket_summaries": 3
      },
      "in_backups": 0,
@@ -465,8 +487,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.75536513499992,
-     "cpu_seconds": 0.7255672430000022,
+     "seconds": 0.7812691200000472,
+     "cpu_seconds": 0.7743899680000013,
+     "compact_seconds": 0.02400265699998272,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
@@ -495,7 +519,6 @@
      "subject_id": "cb7dc45a-25f8-4e61-bbdc-773b26a55215",
      "tagged": false,
      "left": {
-      "chunks@earlier": 1,
       "ticket_summaries": 5
      },
      "in_backups": 0,
@@ -505,8 +528,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6287342940004237,
-     "cpu_seconds": 0.6274328539999985,
+     "seconds": 0.6111058980000053,
+     "cpu_seconds": 0.6140165600000032,
+     "compact_seconds": 0.021242717999939487,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -516,7 +541,6 @@
      "subject_id": "be6ed515-d77b-46d3-bc71-a896e79a95aa",
      "tagged": false,
      "left": {
-      "chunks@earlier": 2,
       "ticket_summaries": 4
      },
      "in_backups": 0,
@@ -526,8 +550,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.5825085149999722,
-     "cpu_seconds": 0.5797412420000008,
+     "seconds": 0.613710370999911,
+     "cpu_seconds": 0.6132693149999966,
+     "compact_seconds": 0.022239520999960405,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -537,7 +563,6 @@
      "subject_id": "207c9f6c-a012-45b8-aa64-3531b7daea11",
      "tagged": false,
      "left": {
-      "chunks@earlier": 3,
       "ticket_summaries": 4
      },
      "in_backups": 0,
@@ -547,8 +572,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6260277370001859,
-     "cpu_seconds": 0.6154625389999993,
+     "seconds": 0.6125603169999749,
+     "cpu_seconds": 0.6141602439999971,
+     "compact_seconds": 0.02105961900008424,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -558,7 +585,6 @@
      "subject_id": "334f6a84-61b9-4161-8c21-a87a7c1964bb",
      "tagged": false,
      "left": {
-      "chunks@earlier": 4,
       "ticket_summaries": 3
      },
      "in_backups": 0,
@@ -568,8 +594,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6959013129999221,
-     "cpu_seconds": 0.693986013,
+     "seconds": 0.6435347279999633,
+     "cpu_seconds": 0.6406149720000016,
+     "compact_seconds": 0.02403486299999713,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -579,7 +607,6 @@
      "subject_id": "73d63426-a7d0-4597-bde3-a6e4149a3e17",
      "tagged": false,
      "left": {
-      "chunks@earlier": 5,
       "ticket_summaries": 4
      },
      "in_backups": 0,
@@ -589,8 +616,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6272424610001508,
-     "cpu_seconds": 0.6189931969999982,
+     "seconds": 0.6154003929998453,
+     "cpu_seconds": 0.6169066049999969,
+     "compact_seconds": 0.023444008000069516,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -600,7 +629,6 @@
      "subject_id": "173910e3-3e7c-4567-b141-97758c3ba859",
      "tagged": false,
      "left": {
-      "chunks@earlier": 6,
       "ticket_summaries": 3
      },
      "in_backups": 0,
@@ -610,8 +638,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.7780270479997853,
-     "cpu_seconds": 0.7623818239999984,
+     "seconds": 0.5990827340000351,
+     "cpu_seconds": 0.5996972209999996,
+     "compact_seconds": 0.02164582699992934,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -621,7 +651,6 @@
      "subject_id": "811c8fa7-7124-4205-8d62-5a7f177a8334",
      "tagged": false,
      "left": {
-      "chunks@earlier": 7,
       "ticket_summaries": 4
      },
      "in_backups": 0,
@@ -631,8 +660,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.807430376999946,
-     "cpu_seconds": 0.7960091240000011,
+     "seconds": 0.6138155480000478,
+     "cpu_seconds": 0.6094139789999993,
+     "compact_seconds": 0.021349988999986635,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -642,7 +673,6 @@
      "subject_id": "75379466-a233-4a67-aac0-a7800a1afaea",
      "tagged": false,
      "left": {
-      "chunks@earlier": 8,
       "ticket_summaries": 6
      },
      "in_backups": 0,
@@ -652,8 +682,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6830378949994156,
-     "cpu_seconds": 0.6707404749999988,
+     "seconds": 0.6116980549998061,
+     "cpu_seconds": 0.6047819839999988,
+     "compact_seconds": 0.021005318999982592,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
@@ -683,7 +715,6 @@
      "subject_id": "dee0a843-bfe9-4f8c-8524-137fe322e96d",
      "tagged": false,
      "left": {
-      "chunks@earlier": 1,
       "ticket_summaries": 5
      },
      "in_backups": 0,
@@ -693,8 +724,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6941750519999914,
-     "cpu_seconds": 0.6875796319999985,
+     "seconds": 0.6183512049999536,
+     "cpu_seconds": 0.618215591000002,
+     "compact_seconds": 0.022355243999982122,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -705,7 +738,6 @@
      "tagged": false,
      "left": {
       "cache": 1,
-      "chunks@earlier": 2,
       "logs": 1,
       "ticket_summaries": 5
      },
@@ -716,8 +748,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.667925361000016,
-     "cpu_seconds": 0.6633229110000016,
+     "seconds": 0.6308877360000906,
+     "cpu_seconds": 0.6260763370000006,
+     "compact_seconds": 0.021291825000048448,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -727,7 +761,6 @@
      "subject_id": "e8e72789-1eb2-4109-a91c-2439d5ab8b4d",
      "tagged": false,
      "left": {
-      "chunks@earlier": 3,
       "ticket_summaries": 3
      },
      "in_backups": 0,
@@ -737,8 +770,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6678893630000857,
-     "cpu_seconds": 0.6662653339999984,
+     "seconds": 0.6139349889999721,
+     "cpu_seconds": 0.6132171759999991,
+     "compact_seconds": 0.019027865999987625,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -748,7 +783,6 @@
      "subject_id": "47a164e4-1407-4b33-80bc-22cb1be4a5db",
      "tagged": false,
      "left": {
-      "chunks@earlier": 4,
       "ticket_summaries": 5
      },
      "in_backups": 0,
@@ -758,8 +792,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6099240640000971,
-     "cpu_seconds": 0.6040911620000031,
+     "seconds": 0.6244303659999559,
+     "cpu_seconds": 0.6272298360000015,
+     "compact_seconds": 0.01863599000000704,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
@@ -785,7 +821,6 @@
      "subject_id": "4ba2e161-9fb9-4f50-8476-8b8c54dd0ba5",
      "tagged": false,
      "left": {
-      "chunks@earlier": 1,
       "ticket_summaries": 4
      },
      "in_backups": 0,
@@ -795,8 +830,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.5867144449994157,
-     "cpu_seconds": 0.5858407460000024,
+     "seconds": 0.651632798999799,
+     "cpu_seconds": 0.6488324699999986,
+     "compact_seconds": 0.022444706999976916,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -806,7 +843,6 @@
      "subject_id": "53ec4b93-adff-4165-8737-fed1efb82825",
      "tagged": false,
      "left": {
-      "chunks@earlier": 2,
       "ticket_summaries": 3
      },
      "in_backups": 0,
@@ -816,8 +852,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6418547899997975,
-     "cpu_seconds": 0.6398138519999961,
+     "seconds": 0.6713567709999779,
+     "cpu_seconds": 0.6700872709999999,
+     "compact_seconds": 0.02108552700008204,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -827,7 +865,6 @@
      "subject_id": "2954ba5c-f81e-44dd-9c05-02c6f0290531",
      "tagged": false,
      "left": {
-      "chunks@earlier": 3,
       "ticket_summaries": 5
      },
      "in_backups": 0,
@@ -837,8 +874,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6738032240000393,
-     "cpu_seconds": 0.6710411349999958,
+     "seconds": 0.6252418369999759,
+     "cpu_seconds": 0.6161780649999997,
+     "compact_seconds": 0.022329839999997603,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -848,7 +887,6 @@
      "subject_id": "a4bf58e7-b14f-42d6-a36e-536d0aa989b4",
      "tagged": false,
      "left": {
-      "chunks@earlier": 4,
       "ticket_summaries": 6
      },
      "in_backups": 0,
@@ -858,8 +896,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6859605110003031,
-     "cpu_seconds": 0.6707197070000035,
+     "seconds": 0.6142109180000261,
+     "cpu_seconds": 0.611380601999997,
+     "compact_seconds": 0.0219016929999043,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
@@ -885,7 +925,6 @@
      "subject_id": "5464ecc2-80b0-408b-8770-24208aa4248c",
      "tagged": false,
      "left": {
-      "chunks@earlier": 1,
       "ticket_summaries": 8
      },
      "in_backups": 0,
@@ -895,8 +934,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.5785586750002949,
-     "cpu_seconds": 0.5780730849999998,
+     "seconds": 0.6025937780000277,
+     "cpu_seconds": 0.602929924999998,
+     "compact_seconds": 0.02289842800007591,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -906,7 +947,6 @@
      "subject_id": "5cebe213-56cd-42d2-9b09-ab55e6077d79",
      "tagged": false,
      "left": {
-      "chunks@earlier": 2,
       "ticket_summaries": 6
      },
      "in_backups": 0,
@@ -916,8 +956,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.5913025820004805,
-     "cpu_seconds": 0.5894711680000029,
+     "seconds": 0.5997642110000925,
+     "cpu_seconds": 0.6009125870000034,
+     "compact_seconds": 0.018448316999979397,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -927,7 +969,6 @@
      "subject_id": "30d0a2b8-5449-40e1-aa66-f913ee7d0ae2",
      "tagged": false,
      "left": {
-      "chunks@earlier": 3,
       "ticket_summaries": 5
      },
      "in_backups": 0,
@@ -937,8 +978,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6076334730000781,
-     "cpu_seconds": 0.6044347069999958,
+     "seconds": 0.5959800059999907,
+     "cpu_seconds": 0.5967105170000053,
+     "compact_seconds": 0.021521818999985953,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -948,7 +991,6 @@
      "subject_id": "368dc5bf-b15a-4cf2-be95-08cb3286dfae",
      "tagged": false,
      "left": {
-      "chunks@earlier": 4,
       "ticket_summaries": 7
      },
      "in_backups": 0,
@@ -958,8 +1000,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.7285011739995753,
-     "cpu_seconds": 0.7261822740000028,
+     "seconds": 0.6119768229999636,
+     "cpu_seconds": 0.6100139890000023,
+     "compact_seconds": 0.022572796000076778,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
@@ -989,7 +1033,6 @@
      "tagged": false,
      "left": {
       "cache": 1,
-      "chunks@earlier": 1,
       "logs": 1,
       "ticket_summaries": 6
      },
@@ -1000,8 +1043,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6683689579999736,
-     "cpu_seconds": 0.6535658180000041,
+     "seconds": 0.5974563839999973,
+     "cpu_seconds": 0.6003722769999982,
+     "compact_seconds": 0.01841208399991956,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -1013,7 +1058,6 @@
      "left": {
       "cache": 1,
       "cache.sqlite bytes": 1,
-      "chunks@earlier": 2,
       "logs": 1,
       "ticket_summaries": 3
      },
@@ -1024,8 +1068,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6244489720002093,
-     "cpu_seconds": 0.6162122070000038,
+     "seconds": 0.6007153049999943,
+     "cpu_seconds": 0.6001380669999961,
+     "compact_seconds": 0.020294710999905874,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -1035,7 +1081,6 @@
      "subject_id": "072a98d2-3606-4efc-9fb8-5c0dd37ee915",
      "tagged": false,
      "left": {
-      "chunks@earlier": 3,
       "ticket_summaries": 5
      },
      "in_backups": 0,
@@ -1045,8 +1090,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.596006743000089,
-     "cpu_seconds": 0.5859850290000068,
+     "seconds": 0.6023503670000991,
+     "cpu_seconds": 0.6017513030000003,
+     "compact_seconds": 0.018080144000009568,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -1056,7 +1103,6 @@
      "subject_id": "88b409c8-a3a1-4d92-a790-bb018cd5d187",
      "tagged": false,
      "left": {
-      "chunks@earlier": 4,
       "ticket_summaries": 5
      },
      "in_backups": 0,
@@ -1066,8 +1112,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6597900010001467,
-     "cpu_seconds": 0.652462277000005,
+     "seconds": 0.5999371039998778,
+     "cpu_seconds": 0.5977827770000061,
+     "compact_seconds": 0.01808631999995214,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
@@ -1096,7 +1144,6 @@
      "subject_id": "2afa3645-2eb1-4ca2-9e7b-f78839445629",
      "tagged": false,
      "left": {
-      "chunks@earlier": 1,
       "ticket_summaries": 4
      },
      "in_backups": 0,
@@ -1106,8 +1153,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.7463376220002829,
-     "cpu_seconds": 0.7362465130000047,
+     "seconds": 0.711280454999951,
+     "cpu_seconds": 0.708695763999998,
+     "compact_seconds": 0.022564376999980595,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -1117,7 +1166,6 @@
      "subject_id": "bb933a15-b136-45fb-90d1-68240291be02",
      "tagged": false,
      "left": {
-      "chunks@earlier": 2,
       "ticket_summaries": 5
      },
      "in_backups": 0,
@@ -1127,8 +1175,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.713128647999838,
-     "cpu_seconds": 0.709931025000003,
+     "seconds": 0.7108560770000167,
+     "cpu_seconds": 0.7108532720000014,
+     "compact_seconds": 0.021713231000035194,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -1138,7 +1188,6 @@
      "subject_id": "eafd6a99-4409-4232-9ef5-0006a43e3769",
      "tagged": false,
      "left": {
-      "chunks@earlier": 3,
       "ticket_summaries": 6
      },
      "in_backups": 0,
@@ -1148,8 +1197,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.7098210020003535,
-     "cpu_seconds": 0.699155398000002,
+     "seconds": 0.7083351330001051,
+     "cpu_seconds": 0.7083225430000013,
+     "compact_seconds": 0.022141287000067678,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -1159,7 +1210,6 @@
      "subject_id": "3d19ce0e-ff82-4a31-82f3-2846fdb38c62",
      "tagged": false,
      "left": {
-      "chunks@earlier": 4,
       "ticket_summaries": 5
      },
      "in_backups": 0,
@@ -1169,8 +1219,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.7963737299996865,
-     "cpu_seconds": 0.7862650600000052,
+     "seconds": 0.6858479639998905,
+     "cpu_seconds": 0.6877151380000086,
+     "compact_seconds": 0.019733469999891895,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
@@ -1201,7 +1253,6 @@
      "subject_id": "9bca4f90-e3aa-42d2-9661-392bd4376fb5",
      "tagged": false,
      "left": {
-      "chunks@earlier": 1,
       "ticket_summaries": 6
      },
      "in_backups": 0,
@@ -1211,8 +1262,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.7301387110001087,
-     "cpu_seconds": 0.7177267540000045,
+     "seconds": 0.689045619000126,
+     "cpu_seconds": 0.6911372209999982,
+     "compact_seconds": 0.017696724999950675,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -1222,7 +1275,6 @@
      "subject_id": "ab34e0fd-25b0-4ea7-ba1e-d8f1dc706911",
      "tagged": false,
      "left": {
-      "chunks@earlier": 2,
       "ticket_summaries": 6
      },
      "in_backups": 0,
@@ -1232,8 +1284,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.7396070400000099,
-     "cpu_seconds": 0.7357228310000039,
+     "seconds": 0.7069311259999722,
+     "cpu_seconds": 0.7064782499999964,
+     "compact_seconds": 0.018422488999931375,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -1245,7 +1299,6 @@
      "left": {
       "cache": 1,
       "cache.sqlite bytes": 1,
-      "chunks@earlier": 3,
       "logs": 1,
       "ticket_summaries": 6
      },
@@ -1256,8 +1309,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.7024601349999102,
-     "cpu_seconds": 0.6911603100000008,
+     "seconds": 0.6875107930000013,
+     "cpu_seconds": 0.6882369619999977,
+     "compact_seconds": 0.021290883000006033,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -1267,7 +1322,6 @@
      "subject_id": "0a175b0e-f36b-4211-bc95-3f5d6f066429",
      "tagged": false,
      "left": {
-      "chunks@earlier": 4,
       "ticket_summaries": 6
      },
      "in_backups": 0,
@@ -1277,8 +1331,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.7510008459994424,
-     "cpu_seconds": 0.7156573629999983,
+     "seconds": 0.6878004139999803,
+     "cpu_seconds": 0.6840306650000016,
+     "compact_seconds": 0.020107907999999952,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
@@ -1311,7 +1367,7 @@
      "tagged": true,
      "left": {
       "chunks": 2,
-      "chunks@earlier": 3,
+      "chunks@earlier": 1,
       "ticket_summaries": 5
      },
      "in_backups": 0,
@@ -1321,8 +1377,12 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6271613340004478,
-     "cpu_seconds": 0.6236827289999951,
+     "seconds": 0.606247468000106,
+     "cpu_seconds": 0.6049209359999992,
+     "compact_seconds": 0.01971077299992885,
+     "kept_by_tags": [
+      "audit-snapshot (version 3)"
+     ],
      "leaked": false
     },
     {
@@ -1333,7 +1393,6 @@
      "tagged": false,
      "left": {
       "chunks": 2,
-      "chunks@earlier": 5,
       "ticket_summaries": 4
      },
      "in_backups": 0,
@@ -1343,8 +1402,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.7031402039997374,
-     "cpu_seconds": 0.7004447839999983,
+     "seconds": 0.6188592030000564,
+     "cpu_seconds": 0.6195427780000031,
+     "compact_seconds": 0.020593866000012895,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -1355,7 +1416,6 @@
      "tagged": false,
      "left": {
       "chunks": 2,
-      "chunks@earlier": 5,
       "ticket_summaries": 4
      },
      "in_backups": 0,
@@ -1365,12 +1425,16 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6219254640000145,
-     "cpu_seconds": 0.6037489639999905,
+     "seconds": 0.6283857650000755,
+     "cpu_seconds": 0.6208829270000038,
+     "compact_seconds": 0.02148834000001898,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
-   "collateral": {},
+   "collateral": {
+    "chunks@earlier": 793
+   },
    "flips": {
     "customer": 0,
     "help_centre": 0
@@ -1393,7 +1457,7 @@
      "tagged": true,
      "left": {
       "chunks": 2,
-      "chunks@earlier": 3,
+      "chunks@earlier": 1,
       "ticket_summaries": 3
      },
      "in_backups": 0,
@@ -1403,8 +1467,12 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.7474082170001566,
-     "cpu_seconds": 0.7367353449999996,
+     "seconds": 0.6095976740000424,
+     "cpu_seconds": 0.6112746089999987,
+     "compact_seconds": 0.019080787999996573,
+     "kept_by_tags": [
+      "audit-snapshot (version 3)"
+     ],
      "leaked": false
     },
     {
@@ -1415,7 +1483,6 @@
      "tagged": false,
      "left": {
       "chunks": 2,
-      "chunks@earlier": 5,
       "ticket_summaries": 5
      },
      "in_backups": 0,
@@ -1425,8 +1492,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.620825333999619,
-     "cpu_seconds": 0.6204520300000098,
+     "seconds": 0.6000563899999634,
+     "cpu_seconds": 0.6050627770000006,
+     "compact_seconds": 0.01921588699997301,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -1437,7 +1506,6 @@
      "tagged": false,
      "left": {
       "chunks": 2,
-      "chunks@earlier": 5,
       "ticket_summaries": 3
      },
      "in_backups": 0,
@@ -1447,12 +1515,16 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6129544199998236,
-     "cpu_seconds": 0.5975309450000026,
+     "seconds": 0.6180170029999772,
+     "cpu_seconds": 0.6192080830000037,
+     "compact_seconds": 0.01958980500000962,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
-   "collateral": {},
+   "collateral": {
+    "chunks@earlier": 793
+   },
    "flips": {
     "customer": 0,
     "help_centre": 0
@@ -1474,7 +1546,6 @@
      "subject_id": "9bd2d202-799d-449e-abe2-eb3bd26c0cf8",
      "tagged": false,
      "left": {
-      "chunks@earlier": 1,
       "ticket_summaries": 4
      },
      "in_backups": 0,
@@ -1484,8 +1555,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.626996796000185,
-     "cpu_seconds": 0.6249524699999967,
+     "seconds": 0.6186603959999957,
+     "cpu_seconds": 0.6145941950000093,
+     "compact_seconds": 0.018060294999941107,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -1495,7 +1568,6 @@
      "subject_id": "d9435541-4fe0-4802-b435-a5736e8cd94e",
      "tagged": false,
      "left": {
-      "chunks@earlier": 2,
       "ticket_summaries": 5
      },
      "in_backups": 0,
@@ -1505,8 +1577,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6066826230003244,
-     "cpu_seconds": 0.6027457370000064,
+     "seconds": 0.6057994450000024,
+     "cpu_seconds": 0.6060952170000036,
+     "compact_seconds": 0.016866578999952253,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -1516,7 +1590,6 @@
      "subject_id": "02f04abf-a845-463a-83d6-1cbf951bcb26",
      "tagged": false,
      "left": {
-      "chunks@earlier": 3,
       "ticket_summaries": 5
      },
      "in_backups": 0,
@@ -1526,8 +1599,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6825050840002405,
-     "cpu_seconds": 0.6728609219999981,
+     "seconds": 0.601404885000079,
+     "cpu_seconds": 0.6000811250000027,
+     "compact_seconds": 0.01809057999992092,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
@@ -1553,7 +1628,6 @@
      "subject_id": "0f8044a8-02eb-4c86-882f-1a43b79b14f3",
      "tagged": false,
      "left": {
-      "chunks@earlier": 1,
       "ticket_summaries": 4
      },
      "in_backups": 0,
@@ -1563,8 +1637,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.7070537039999181,
-     "cpu_seconds": 0.6862270000000024,
+     "seconds": 0.6112540819999595,
+     "cpu_seconds": 0.6097870149999949,
+     "compact_seconds": 0.0179887870000357,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -1576,7 +1652,6 @@
      "left": {
       "cache": 1,
       "cache.sqlite bytes": 1,
-      "chunks@earlier": 2,
       "logs": 1,
       "ticket_summaries": 6
      },
@@ -1587,8 +1662,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6278597129994523,
-     "cpu_seconds": 0.6245207799999974,
+     "seconds": 0.607678915000065,
+     "cpu_seconds": 0.6065163550000108,
+     "compact_seconds": 0.023347979000050145,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -1598,7 +1675,6 @@
      "subject_id": "58d5563d-ab2c-431e-a315-128862c33a4f",
      "tagged": false,
      "left": {
-      "chunks@earlier": 3,
       "ticket_summaries": 5
      },
      "in_backups": 0,
@@ -1608,8 +1684,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.5994948520001344,
-     "cpu_seconds": 0.590343181999998,
+     "seconds": 0.6040073749999237,
+     "cpu_seconds": 0.6047986269999939,
+     "compact_seconds": 0.021362495000062154,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
@@ -1639,7 +1717,6 @@
      "tagged": false,
      "left": {
       "chunks": 2,
-      "chunks@earlier": 1,
       "ticket_summaries": 6
      },
      "in_backups": 0,
@@ -1649,8 +1726,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6147098999999798,
-     "cpu_seconds": 0.6043378699999948,
+     "seconds": 0.6269706570000153,
+     "cpu_seconds": 0.62551705300001,
+     "compact_seconds": 0.022078692000036426,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -1661,7 +1740,6 @@
      "tagged": false,
      "left": {
       "chunks": 2,
-      "chunks@earlier": 2,
       "ticket_summaries": 4
      },
      "in_backups": 0,
@@ -1671,8 +1749,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6061777780000739,
-     "cpu_seconds": 0.6019351260000008,
+     "seconds": 0.6271968149999338,
+     "cpu_seconds": 0.6258340960000055,
+     "compact_seconds": 0.021038418999978603,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
@@ -1699,7 +1779,6 @@
      "tagged": false,
      "left": {
       "chunks": 2,
-      "chunks@earlier": 1,
       "ticket_summaries": 5
      },
      "in_backups": 0,
@@ -1709,8 +1788,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6433377849998578,
-     "cpu_seconds": 0.6394532399999946,
+     "seconds": 0.6169424130001744,
+     "cpu_seconds": 0.6151127249999888,
+     "compact_seconds": 0.022535452999932204,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -1721,7 +1802,6 @@
      "tagged": false,
      "left": {
       "chunks": 2,
-      "chunks@earlier": 2,
       "ticket_summaries": 5
      },
      "in_backups": 0,
@@ -1731,8 +1811,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6133206300000893,
-     "cpu_seconds": 0.5867172029999921,
+     "seconds": 0.6130785679999917,
+     "cpu_seconds": 0.6111578720000068,
+     "compact_seconds": 0.02061143900004936,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
@@ -1774,8 +1856,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.635069736999867,
-     "cpu_seconds": 0.6338068149999856,
+     "seconds": 0.6305686240000341,
+     "cpu_seconds": 0.6309493149999952,
+     "compact_seconds": 0.019835090000015043,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -1801,8 +1885,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6208382180002445,
-     "cpu_seconds": 0.6184712439999771,
+     "seconds": 0.6083632779999562,
+     "cpu_seconds": 0.6080511910000155,
+     "compact_seconds": 0.020693833999985145,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
@@ -1845,8 +1931,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6228408809997745,
-     "cpu_seconds": 0.6011997949999852,
+     "seconds": 0.6027451030000748,
+     "cpu_seconds": 0.6040704680000033,
+     "compact_seconds": 0.02011793500003023,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -1872,8 +1960,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.690969170000244,
-     "cpu_seconds": 0.6726571139999891,
+     "seconds": 0.6093871690000014,
+     "cpu_seconds": 0.6098086570000021,
+     "compact_seconds": 0.023231097999996564,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
@@ -1899,7 +1989,6 @@
      "subject_id": "d7040594-3db2-4693-9457-c1ba323c273e",
      "tagged": false,
      "left": {
-      "chunks@earlier": 1,
       "ticket_summaries": 5
      },
      "in_backups": 0,
@@ -1909,8 +1998,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.5790755510001873,
-     "cpu_seconds": 0.5716508290000064,
+     "seconds": 0.5877195260000008,
+     "cpu_seconds": 0.5880358440000037,
+     "compact_seconds": 0.018692123000050742,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -1920,7 +2011,6 @@
      "subject_id": "fa17b6e4-111c-4e38-a954-d08dd1435bb7",
      "tagged": false,
      "left": {
-      "chunks@earlier": 2,
       "ticket_summaries": 4
      },
      "in_backups": 0,
@@ -1930,8 +2020,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6015710130004663,
-     "cpu_seconds": 0.5768391530000088,
+     "seconds": 0.5783038490000081,
+     "cpu_seconds": 0.5740698409999965,
+     "compact_seconds": 0.018706867999981114,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -1941,7 +2033,6 @@
      "subject_id": "150775a0-38fc-491b-88d2-99c6198aed79",
      "tagged": false,
      "left": {
-      "chunks@earlier": 3,
       "ticket_summaries": 3
      },
      "in_backups": 0,
@@ -1951,8 +2042,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.582305142000223,
-     "cpu_seconds": 0.5742058330000077,
+     "seconds": 0.5881358970001429,
+     "cpu_seconds": 0.5875644719999968,
+     "compact_seconds": 0.01848398200002066,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -1962,7 +2055,6 @@
      "subject_id": "723b90b6-0c86-4715-b28f-cf670d098010",
      "tagged": false,
      "left": {
-      "chunks@earlier": 4,
       "ticket_summaries": 4
      },
      "in_backups": 0,
@@ -1972,8 +2064,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.5763871889998882,
-     "cpu_seconds": 0.5669397319999945,
+     "seconds": 0.5924141160001,
+     "cpu_seconds": 0.5918913679999918,
+     "compact_seconds": 0.018377189000034377,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -1983,7 +2077,6 @@
      "subject_id": "aed40cbd-e421-4081-b668-54b14d5e44b4",
      "tagged": false,
      "left": {
-      "chunks@earlier": 5,
       "ticket_summaries": 3
      },
      "in_backups": 0,
@@ -1993,8 +2086,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6091905640000732,
-     "cpu_seconds": 0.601196416999997,
+     "seconds": 0.5903123540000479,
+     "cpu_seconds": 0.5875760089999886,
+     "compact_seconds": 0.019321714999932738,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -2004,7 +2099,6 @@
      "subject_id": "e30486ea-7d93-44ff-87ae-503c6e0eee89",
      "tagged": false,
      "left": {
-      "chunks@earlier": 6,
       "ticket_summaries": 4
      },
      "in_backups": 0,
@@ -2014,8 +2108,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6014942559995688,
-     "cpu_seconds": 0.5986134889999875,
+     "seconds": 0.5754120940000576,
+     "cpu_seconds": 0.5763934029999973,
+     "compact_seconds": 0.019209498999998686,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -2025,7 +2121,6 @@
      "subject_id": "5115f659-543d-46ce-b6a2-1b19d00386b9",
      "tagged": false,
      "left": {
-      "chunks@earlier": 7,
       "ticket_summaries": 3
      },
      "in_backups": 0,
@@ -2035,8 +2130,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.684452840999711,
-     "cpu_seconds": 0.672451652999996,
+     "seconds": 0.5838151689999904,
+     "cpu_seconds": 0.5796693849999883,
+     "compact_seconds": 0.02118026900006953,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -2047,7 +2144,6 @@
      "tagged": false,
      "left": {
       "cache": 1,
-      "chunks@earlier": 8,
       "logs": 1,
       "ticket_summaries": 6
      },
@@ -2058,8 +2154,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.5960867899998448,
-     "cpu_seconds": 0.584978465000006,
+     "seconds": 0.595138749000057,
+     "cpu_seconds": 0.5896069340000167,
+     "compact_seconds": 0.023908527000003232,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
@@ -2088,7 +2186,6 @@
      "subject_id": "ce892005-5e87-49e5-be85-a881fa0fcadb",
      "tagged": false,
      "left": {
-      "chunks@earlier": 1,
       "ticket_summaries": 5
      },
      "in_backups": 0,
@@ -2098,8 +2195,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6328264310000122,
-     "cpu_seconds": 0.6266323669999849,
+     "seconds": 0.5917278089999627,
+     "cpu_seconds": 0.5918708629999969,
+     "compact_seconds": 0.0202162100000578,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -2109,7 +2208,6 @@
      "subject_id": "6b51deea-ebae-4f98-a0b0-55a3190dc33f",
      "tagged": false,
      "left": {
-      "chunks@earlier": 2,
       "ticket_summaries": 4
      },
      "in_backups": 0,
@@ -2119,8 +2217,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.661280743000134,
-     "cpu_seconds": 0.6197075869999935,
+     "seconds": 0.5876949700000296,
+     "cpu_seconds": 0.5860812220000042,
+     "compact_seconds": 0.021868810999990274,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -2130,7 +2230,6 @@
      "subject_id": "0b3510b0-b46e-41da-b170-17a6205738d1",
      "tagged": false,
      "left": {
-      "chunks@earlier": 3,
       "ticket_summaries": 4
      },
      "in_backups": 0,
@@ -2140,8 +2239,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.5858218240005044,
-     "cpu_seconds": 0.5815806150000071,
+     "seconds": 0.5825067350000381,
+     "cpu_seconds": 0.5782127010000124,
+     "compact_seconds": 0.021821498000008432,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -2153,7 +2254,6 @@
      "left": {
       "cache": 4,
       "cache.sqlite bytes": 1,
-      "chunks@earlier": 4,
       "logs": 4,
       "ticket_summaries": 4
      },
@@ -2164,8 +2264,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6683196459998726,
-     "cpu_seconds": 0.6065680549999968,
+     "seconds": 0.5747814409999137,
+     "cpu_seconds": 0.5749290479999871,
+     "compact_seconds": 0.019820987999992212,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -2175,7 +2277,6 @@
      "subject_id": "85177d6d-0794-4eeb-a11e-a754c48a6f62",
      "tagged": false,
      "left": {
-      "chunks@earlier": 5,
       "ticket_summaries": 4
      },
      "in_backups": 0,
@@ -2185,8 +2286,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6494265640003505,
-     "cpu_seconds": 0.6446158839999896,
+     "seconds": 0.5730638420000105,
+     "cpu_seconds": 0.5705229960000082,
+     "compact_seconds": 0.021698675000038747,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -2196,7 +2299,6 @@
      "subject_id": "cbecdd51-84cd-4964-b8a0-649318c5d5be",
      "tagged": false,
      "left": {
-      "chunks@earlier": 6,
       "ticket_summaries": 5
      },
      "in_backups": 0,
@@ -2206,8 +2308,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.7413660700003675,
-     "cpu_seconds": 0.7181451470000013,
+     "seconds": 0.6201828850000766,
+     "cpu_seconds": 0.6214548829999984,
+     "compact_seconds": 0.019030589000067266,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -2217,7 +2321,6 @@
      "subject_id": "0b203c95-d5e0-4599-a7d5-17849c4c09fd",
      "tagged": false,
      "left": {
-      "chunks@earlier": 7,
       "ticket_summaries": 6
      },
      "in_backups": 0,
@@ -2227,8 +2330,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.7143526170002588,
-     "cpu_seconds": 0.7095444439999881,
+     "seconds": 0.5759312729999237,
+     "cpu_seconds": 0.5753166239999956,
+     "compact_seconds": 0.019661227000028703,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -2238,7 +2343,6 @@
      "subject_id": "ab51bb7c-de63-48ff-b5b1-44197672ea69",
      "tagged": false,
      "left": {
-      "chunks@earlier": 8,
       "ticket_summaries": 4
      },
      "in_backups": 0,
@@ -2248,8 +2352,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6615389260000484,
-     "cpu_seconds": 0.6562171570000146,
+     "seconds": 0.6074735899999268,
+     "cpu_seconds": 0.6055925870000038,
+     "compact_seconds": 0.02211533199999849,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
@@ -2279,7 +2385,6 @@
      "subject_id": "dd4c58f0-d498-427b-971d-a3e3a2ebf37e",
      "tagged": false,
      "left": {
-      "chunks@earlier": 1,
       "ticket_summaries": 3
      },
      "in_backups": 0,
@@ -2289,8 +2394,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6411092190001,
-     "cpu_seconds": 0.6365282639999919,
+     "seconds": 0.5939167640000278,
+     "cpu_seconds": 0.5936424859999931,
+     "compact_seconds": 0.020644003000029443,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -2300,7 +2407,6 @@
      "subject_id": "534fac56-59f8-4058-8ca6-32b1be6686fa",
      "tagged": false,
      "left": {
-      "chunks@earlier": 2,
       "ticket_summaries": 3
      },
      "in_backups": 0,
@@ -2310,8 +2416,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.666242560000228,
-     "cpu_seconds": 0.6653954950000127,
+     "seconds": 0.5863306699999384,
+     "cpu_seconds": 0.5857129770000142,
+     "compact_seconds": 0.019372933999989073,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -2321,7 +2429,6 @@
      "subject_id": "12d474e6-3f52-4936-bda3-7b9f0011b8c9",
      "tagged": false,
      "left": {
-      "chunks@earlier": 3,
       "ticket_summaries": 3
      },
      "in_backups": 0,
@@ -2331,8 +2438,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.635970847000408,
-     "cpu_seconds": 0.6331051640000283,
+     "seconds": 0.5902140149999013,
+     "cpu_seconds": 0.5907108130000012,
+     "compact_seconds": 0.022648676000017076,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -2342,7 +2451,6 @@
      "subject_id": "2e92db3a-b804-41ab-92ff-6deac6f8ca97",
      "tagged": false,
      "left": {
-      "chunks@earlier": 4,
       "ticket_summaries": 6
      },
      "in_backups": 0,
@@ -2352,8 +2460,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6947928479999064,
-     "cpu_seconds": 0.6927868220000164,
+     "seconds": 0.5884602300001234,
+     "cpu_seconds": 0.5876913749999915,
+     "compact_seconds": 0.020047331999990092,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
@@ -2383,7 +2493,6 @@
      "subject_id": "bd031c64-4a55-4750-9f97-f0a59497eb5f",
      "tagged": false,
      "left": {
-      "chunks@earlier": 1,
       "ticket_summaries": 3
      },
      "in_backups": 0,
@@ -2393,8 +2502,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6903389389999575,
-     "cpu_seconds": 0.6781435219999992,
+     "seconds": 0.5729686469999251,
+     "cpu_seconds": 0.5713764160000068,
+     "compact_seconds": 0.017806995000000825,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -2404,7 +2515,6 @@
      "subject_id": "dc358a98-e251-4b63-b758-ff498c460673",
      "tagged": false,
      "left": {
-      "chunks@earlier": 2,
       "ticket_summaries": 6
      },
      "in_backups": 0,
@@ -2414,8 +2524,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6827691170001344,
-     "cpu_seconds": 0.6799733250000202,
+     "seconds": 0.5632947900001,
+     "cpu_seconds": 0.5632541599999996,
+     "compact_seconds": 0.018740878000016892,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -2425,7 +2537,6 @@
      "subject_id": "f23d891d-ae2a-4e2f-9e17-49ffbf2a2239",
      "tagged": false,
      "left": {
-      "chunks@earlier": 3,
       "ticket_summaries": 4
      },
      "in_backups": 0,
@@ -2435,8 +2546,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.633902906000003,
-     "cpu_seconds": 0.6326069600000039,
+     "seconds": 0.5688539470000933,
+     "cpu_seconds": 0.5691454950000008,
+     "compact_seconds": 0.019239923999975872,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -2448,7 +2561,6 @@
      "left": {
       "cache": 2,
       "cache.sqlite bytes": 1,
-      "chunks@earlier": 4,
       "logs": 2,
       "ticket_summaries": 5
      },
@@ -2459,8 +2571,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6318170999998074,
-     "cpu_seconds": 0.6280777549999925,
+     "seconds": 0.5761852910000016,
+     "cpu_seconds": 0.5756103990000128,
+     "compact_seconds": 0.016342570000006162,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
@@ -2489,7 +2603,6 @@
      "subject_id": "31360a40-92b8-40ad-beb7-2f8263f65da8",
      "tagged": false,
      "left": {
-      "chunks@earlier": 1,
       "ticket_summaries": 6
      },
      "in_backups": 0,
@@ -2499,8 +2612,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.653442069999528,
-     "cpu_seconds": 0.6522123080000028,
+     "seconds": 0.5871239179999748,
+     "cpu_seconds": 0.5875013790000168,
+     "compact_seconds": 0.020326423999904364,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -2510,7 +2625,6 @@
      "subject_id": "ad914f53-942f-4998-ab52-295de8c952e4",
      "tagged": false,
      "left": {
-      "chunks@earlier": 2,
       "ticket_summaries": 6
      },
      "in_backups": 0,
@@ -2520,8 +2634,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6120468060003077,
-     "cpu_seconds": 0.5942978960000005,
+     "seconds": 0.5814130710000427,
+     "cpu_seconds": 0.5817896990000122,
+     "compact_seconds": 0.019445870000026844,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -2531,7 +2647,6 @@
      "subject_id": "81b0265a-6cd4-419d-9ca4-d543e7dfa33d",
      "tagged": false,
      "left": {
-      "chunks@earlier": 3,
       "ticket_summaries": 4
      },
      "in_backups": 0,
@@ -2541,8 +2656,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.5756880919998366,
-     "cpu_seconds": 0.5645580420000158,
+     "seconds": 0.5887192040000855,
+     "cpu_seconds": 0.5849555469999927,
+     "compact_seconds": 0.023426931000017248,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -2552,7 +2669,6 @@
      "subject_id": "a8ea936f-32a8-4640-99b3-404b9501b396",
      "tagged": false,
      "left": {
-      "chunks@earlier": 4,
       "ticket_summaries": 5
      },
      "in_backups": 0,
@@ -2562,8 +2678,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6100446730006297,
-     "cpu_seconds": 0.5931363570000201,
+     "seconds": 0.6246297149999691,
+     "cpu_seconds": 0.6136571450000048,
+     "compact_seconds": 0.02103841900009229,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
@@ -2592,7 +2710,6 @@
      "subject_id": "6892218c-68f1-4572-a805-f571840bdd97",
      "tagged": false,
      "left": {
-      "chunks@earlier": 1,
       "ticket_summaries": 6
      },
      "in_backups": 0,
@@ -2602,8 +2719,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6437595319998763,
-     "cpu_seconds": 0.6300576610000235,
+     "seconds": 0.5920855390000952,
+     "cpu_seconds": 0.5895007609999965,
+     "compact_seconds": 0.0187605699999267,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -2613,7 +2732,6 @@
      "subject_id": "8c0e0783-19ee-4631-a514-002e2e738302",
      "tagged": false,
      "left": {
-      "chunks@earlier": 2,
       "ticket_summaries": 5
      },
      "in_backups": 0,
@@ -2623,8 +2741,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.5702824310001233,
-     "cpu_seconds": 0.56719352799999,
+     "seconds": 0.6417415760000722,
+     "cpu_seconds": 0.6428346860000005,
+     "compact_seconds": 0.020383152000022164,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -2634,7 +2754,6 @@
      "subject_id": "ed2dbbfe-ed0e-44af-addf-106886eb042b",
      "tagged": false,
      "left": {
-      "chunks@earlier": 3,
       "ticket_summaries": 7
      },
      "in_backups": 0,
@@ -2644,8 +2763,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6098813010003141,
-     "cpu_seconds": 0.5996237880000308,
+     "seconds": 0.6013003270001036,
+     "cpu_seconds": 0.6021889170000065,
+     "compact_seconds": 0.021115099999974518,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -2655,7 +2776,6 @@
      "subject_id": "b5b27a21-3049-4b34-8c6e-d89a8f6b8535",
      "tagged": false,
      "left": {
-      "chunks@earlier": 4,
       "ticket_summaries": 8
      },
      "in_backups": 0,
@@ -2665,8 +2785,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.5619114559999616,
-     "cpu_seconds": 0.5562242510000033,
+     "seconds": 0.5830026440000893,
+     "cpu_seconds": 0.5821734710000044,
+     "compact_seconds": 0.020226684000022033,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
@@ -2695,7 +2817,6 @@
      "subject_id": "136bfb76-68c9-49a2-b014-43b69040c798",
      "tagged": false,
      "left": {
-      "chunks@earlier": 1,
       "ticket_summaries": 4
      },
      "in_backups": 0,
@@ -2705,8 +2826,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6579869840002175,
-     "cpu_seconds": 0.6571022950000156,
+     "seconds": 0.6900929539999652,
+     "cpu_seconds": 0.6868699129999811,
+     "compact_seconds": 0.01907611900003303,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -2716,7 +2839,6 @@
      "subject_id": "8b952d50-7df0-4565-8963-7cbf65bb3863",
      "tagged": false,
      "left": {
-      "chunks@earlier": 2,
       "ticket_summaries": 6
      },
      "in_backups": 0,
@@ -2726,8 +2848,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6570835329998772,
-     "cpu_seconds": 0.6547740000000033,
+     "seconds": 0.6855046349999157,
+     "cpu_seconds": 0.6800266239999928,
+     "compact_seconds": 0.020213776999980837,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -2737,7 +2861,6 @@
      "subject_id": "3c6202fd-b714-46c0-a237-ea24c4fcacfe",
      "tagged": false,
      "left": {
-      "chunks@earlier": 3,
       "ticket_summaries": 5
      },
      "in_backups": 0,
@@ -2747,8 +2870,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6559364999998252,
-     "cpu_seconds": 0.6498844440000084,
+     "seconds": 0.6749403810000558,
+     "cpu_seconds": 0.6697178090000193,
+     "compact_seconds": 0.02277116400000523,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -2758,7 +2883,6 @@
      "subject_id": "3cf28e52-cd07-41b4-9cc0-10dd5dea9e41",
      "tagged": false,
      "left": {
-      "chunks@earlier": 4,
       "ticket_summaries": 7
      },
      "in_backups": 0,
@@ -2768,8 +2892,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.7136121200001071,
-     "cpu_seconds": 0.7110462549999568,
+     "seconds": 0.6982503700000962,
+     "cpu_seconds": 0.6897308709999947,
+     "compact_seconds": 0.017795757000044432,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
@@ -2800,7 +2926,6 @@
      "subject_id": "1dc9a3d3-3d20-4d67-af3b-59bf728867ed",
      "tagged": false,
      "left": {
-      "chunks@earlier": 1,
       "ticket_summaries": 5
      },
      "in_backups": 0,
@@ -2810,8 +2935,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.7664446399999179,
-     "cpu_seconds": 0.7557630649999965,
+     "seconds": 0.680898223999975,
+     "cpu_seconds": 0.6779503979999788,
+     "compact_seconds": 0.022075396999980512,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -2821,7 +2948,6 @@
      "subject_id": "90310a37-bc57-4f19-85f9-3900f512f269",
      "tagged": false,
      "left": {
-      "chunks@earlier": 2,
       "ticket_summaries": 4
      },
      "in_backups": 0,
@@ -2831,8 +2957,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.9763428190003651,
-     "cpu_seconds": 0.9345205289999967,
+     "seconds": 0.6667596700000331,
+     "cpu_seconds": 0.6663624980000122,
+     "compact_seconds": 0.01879680800004735,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -2842,7 +2970,6 @@
      "subject_id": "a38306bf-1c29-4dbf-bc95-42b919df15e0",
      "tagged": false,
      "left": {
-      "chunks@earlier": 3,
       "ticket_summaries": 4
      },
      "in_backups": 0,
@@ -2852,8 +2979,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.8855981130000146,
-     "cpu_seconds": 0.8839002489999928,
+     "seconds": 0.6664052169999195,
+     "cpu_seconds": 0.6653752789999601,
+     "compact_seconds": 0.01828004600008626,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -2863,7 +2992,6 @@
      "subject_id": "b42635fe-ed50-4469-b220-5c202ff444b6",
      "tagged": false,
      "left": {
-      "chunks@earlier": 4,
       "ticket_summaries": 5
      },
      "in_backups": 0,
@@ -2873,8 +3001,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.7029161559999011,
-     "cpu_seconds": 0.694662677999986,
+     "seconds": 0.6733146279999573,
+     "cpu_seconds": 0.6740606109999874,
+     "compact_seconds": 0.018980851000037546,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
@@ -2906,7 +3036,7 @@
      "tagged": true,
      "left": {
       "chunks": 2,
-      "chunks@earlier": 3,
+      "chunks@earlier": 1,
       "ticket_summaries": 3
      },
      "in_backups": 0,
@@ -2916,8 +3046,12 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.7362478079999164,
-     "cpu_seconds": 0.7263762059999976,
+     "seconds": 0.6051360750001322,
+     "cpu_seconds": 0.6054977489999942,
+     "compact_seconds": 0.01989411800002472,
+     "kept_by_tags": [
+      "audit-snapshot (version 3)"
+     ],
      "leaked": false
     },
     {
@@ -2928,7 +3062,6 @@
      "tagged": false,
      "left": {
       "chunks": 2,
-      "chunks@earlier": 5,
       "ticket_summaries": 6
      },
      "in_backups": 0,
@@ -2938,8 +3071,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.5725763149998784,
-     "cpu_seconds": 0.5708103569999992,
+     "seconds": 0.5865587499999947,
+     "cpu_seconds": 0.5907893830000148,
+     "compact_seconds": 0.0196281060000274,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -2950,7 +3085,6 @@
      "tagged": false,
      "left": {
       "chunks": 2,
-      "chunks@earlier": 5,
       "ticket_summaries": 5
      },
      "in_backups": 0,
@@ -2960,12 +3094,15 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.5972601799999211,
-     "cpu_seconds": 0.5964646440000081,
+     "seconds": 0.5765023190001557,
+     "cpu_seconds": 0.576037633999988,
+     "compact_seconds": 0.017618814000002203,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
    "collateral": {
+    "chunks@earlier": 793,
     "cache": 1,
     "logs": 1
    },
@@ -2991,7 +3128,7 @@
      "tagged": true,
      "left": {
       "chunks": 2,
-      "chunks@earlier": 3,
+      "chunks@earlier": 1,
       "ticket_summaries": 6
      },
      "in_backups": 0,
@@ -3001,8 +3138,12 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.5753189579995706,
-     "cpu_seconds": 0.5722423649999939,
+     "seconds": 0.5854713220001031,
+     "cpu_seconds": 0.5894142549999799,
+     "compact_seconds": 0.018421893999970962,
+     "kept_by_tags": [
+      "audit-snapshot (version 3)"
+     ],
      "leaked": false
     },
     {
@@ -3013,7 +3154,6 @@
      "tagged": false,
      "left": {
       "chunks": 2,
-      "chunks@earlier": 5,
       "ticket_summaries": 3
      },
      "in_backups": 0,
@@ -3023,8 +3163,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.5823759709996921,
-     "cpu_seconds": 0.5759287549999783,
+     "seconds": 0.587831314999903,
+     "cpu_seconds": 0.5906931970000073,
+     "compact_seconds": 0.018932023000047593,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -3035,7 +3177,6 @@
      "tagged": false,
      "left": {
       "chunks": 2,
-      "chunks@earlier": 5,
       "ticket_summaries": 3
      },
      "in_backups": 0,
@@ -3045,12 +3186,16 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6260357699998167,
-     "cpu_seconds": 0.6169952409999837,
+     "seconds": 0.5894948569998633,
+     "cpu_seconds": 0.5887899079999954,
+     "compact_seconds": 0.017196872999988955,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
-   "collateral": {},
+   "collateral": {
+    "chunks@earlier": 793
+   },
    "flips": {
     "customer": 0,
     "help_centre": 0
@@ -3072,7 +3217,6 @@
      "subject_id": "b3bfcd5d-5054-4214-b0af-b81e88249188",
      "tagged": false,
      "left": {
-      "chunks@earlier": 1,
       "ticket_summaries": 3
      },
      "in_backups": 0,
@@ -3082,8 +3226,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6599478100001761,
-     "cpu_seconds": 0.6516102770000316,
+     "seconds": 0.5836792170000535,
+     "cpu_seconds": 0.5848434629999986,
+     "compact_seconds": 0.017536584000026778,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -3093,7 +3239,6 @@
      "subject_id": "1d2eb7f8-e66e-4389-8522-435710ec8c94",
      "tagged": false,
      "left": {
-      "chunks@earlier": 2,
       "ticket_summaries": 4
      },
      "in_backups": 0,
@@ -3103,8 +3248,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.5795514090000324,
-     "cpu_seconds": 0.5691145230000245,
+     "seconds": 0.5755848459999697,
+     "cpu_seconds": 0.5756021960000055,
+     "compact_seconds": 0.016818173999922692,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -3115,7 +3262,6 @@
      "tagged": false,
      "left": {
       "cache": 1,
-      "chunks@earlier": 3,
       "logs": 1,
       "ticket_summaries": 5
      },
@@ -3126,8 +3272,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6033896079998158,
-     "cpu_seconds": 0.5977369350000004,
+     "seconds": 0.5726502500000379,
+     "cpu_seconds": 0.5732177550000017,
+     "compact_seconds": 0.016702262999956474,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
@@ -3157,7 +3305,6 @@
      "tagged": false,
      "left": {
       "cache": 1,
-      "chunks@earlier": 1,
       "logs": 1,
       "ticket_summaries": 4
      },
@@ -3168,8 +3315,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.5699720879997585,
-     "cpu_seconds": 0.5666742259999751,
+     "seconds": 0.5968921239999645,
+     "cpu_seconds": 0.5951071579999905,
+     "compact_seconds": 0.019119459999956234,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -3179,7 +3328,6 @@
      "subject_id": "23c7bb30-06f0-4cec-b50b-56d399c9838c",
      "tagged": false,
      "left": {
-      "chunks@earlier": 2,
       "ticket_summaries": 6
      },
      "in_backups": 0,
@@ -3189,8 +3337,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.5899154580001778,
-     "cpu_seconds": 0.5867428130000008,
+     "seconds": 0.5831217869999819,
+     "cpu_seconds": 0.5841032600000062,
+     "compact_seconds": 0.018114832000037495,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -3200,7 +3350,6 @@
      "subject_id": "92fccbd5-dbb5-4529-baaa-c6fe9f7434c7",
      "tagged": false,
      "left": {
-      "chunks@earlier": 3,
       "ticket_summaries": 3
      },
      "in_backups": 0,
@@ -3210,8 +3359,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6004065430001901,
-     "cpu_seconds": 0.5972628680000298,
+     "seconds": 0.58192975999998,
+     "cpu_seconds": 0.5812307649999866,
+     "compact_seconds": 0.01888627199991788,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
@@ -3241,7 +3392,6 @@
      "tagged": false,
      "left": {
       "chunks": 2,
-      "chunks@earlier": 1,
       "ticket_summaries": 4
      },
      "in_backups": 0,
@@ -3251,8 +3401,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6060155510003824,
-     "cpu_seconds": 0.5822110179999811,
+     "seconds": 0.6129292809999924,
+     "cpu_seconds": 0.6093298100000197,
+     "compact_seconds": 0.024869986999988214,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -3264,7 +3416,6 @@
      "left": {
       "cache": 1,
       "chunks": 2,
-      "chunks@earlier": 2,
       "logs": 1,
       "ticket_summaries": 5
      },
@@ -3275,8 +3426,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.5761075179998443,
-     "cpu_seconds": 0.5721060699999896,
+     "seconds": 0.6053647399999136,
+     "cpu_seconds": 0.5922695829999611,
+     "compact_seconds": 0.02037384599998404,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
@@ -3306,7 +3459,6 @@
      "tagged": false,
      "left": {
       "chunks": 2,
-      "chunks@earlier": 1,
       "ticket_summaries": 3
      },
      "in_backups": 0,
@@ -3316,8 +3468,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.7249676599999475,
-     "cpu_seconds": 0.7242328529999895,
+     "seconds": 0.5836841909999748,
+     "cpu_seconds": 0.5774347809999654,
+     "compact_seconds": 0.023456087999988995,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -3328,7 +3482,6 @@
      "tagged": false,
      "left": {
       "chunks": 2,
-      "chunks@earlier": 2,
       "ticket_summaries": 3
      },
      "in_backups": 0,
@@ -3338,8 +3491,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.7621340089995101,
-     "cpu_seconds": 0.7608002239999792,
+     "seconds": 0.5797051700000111,
+     "cpu_seconds": 0.5770665889999691,
+     "compact_seconds": 0.017825721999997768,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
@@ -3378,8 +3533,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6472598400000606,
-     "cpu_seconds": 0.6397865270000125,
+     "seconds": 0.591777191999995,
+     "cpu_seconds": 0.5891889300000059,
+     "compact_seconds": 0.020167191000041385,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -3406,8 +3563,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6195034219999798,
-     "cpu_seconds": 0.604478352999962,
+     "seconds": 0.5908051730000352,
+     "cpu_seconds": 0.58711416700001,
+     "compact_seconds": 0.0220482219999667,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
@@ -3446,8 +3605,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6225573320002695,
-     "cpu_seconds": 0.6100198940000041,
+     "seconds": 0.5962110120000261,
+     "cpu_seconds": 0.592634806999996,
+     "compact_seconds": 0.022331913000016357,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -3474,8 +3635,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.586539778000315,
-     "cpu_seconds": 0.5741999570000189,
+     "seconds": 0.5917875580000782,
+     "cpu_seconds": 0.5912153270000147,
+     "compact_seconds": 0.01936973300007594,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
@@ -3501,7 +3664,6 @@
      "subject_id": "b1438797-f3d7-474c-9c5a-e2afdfb11508",
      "tagged": false,
      "left": {
-      "chunks@earlier": 1,
       "ticket_summaries": 3
      },
      "in_backups": 0,
@@ -3511,8 +3673,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6396354120001888,
-     "cpu_seconds": 0.6343795330000148,
+     "seconds": 0.5976515260000497,
+     "cpu_seconds": 0.5956738410000071,
+     "compact_seconds": 0.01805144399997971,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -3522,7 +3686,6 @@
      "subject_id": "1f560f6d-d763-4704-91df-035567a53442",
      "tagged": false,
      "left": {
-      "chunks@earlier": 2,
       "ticket_summaries": 3
      },
      "in_backups": 0,
@@ -3532,8 +3695,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6712830960004794,
-     "cpu_seconds": 0.6698327820000145,
+     "seconds": 0.5949177840000175,
+     "cpu_seconds": 0.5931628900000021,
+     "compact_seconds": 0.017685630999949353,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -3543,7 +3708,6 @@
      "subject_id": "f268403a-fc6f-413e-b2e2-bbbd66f4a215",
      "tagged": false,
      "left": {
-      "chunks@earlier": 3,
       "ticket_summaries": 3
      },
      "in_backups": 0,
@@ -3553,8 +3717,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.5742828410002403,
-     "cpu_seconds": 0.5727636160000031,
+     "seconds": 0.5989682599999924,
+     "cpu_seconds": 0.5976320219999991,
+     "compact_seconds": 0.021839408000005278,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -3564,7 +3730,6 @@
      "subject_id": "0ac52e4d-9a64-4d58-9836-9573ed7f3bc2",
      "tagged": false,
      "left": {
-      "chunks@earlier": 4,
       "ticket_summaries": 6
      },
      "in_backups": 0,
@@ -3574,8 +3739,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6594792050000251,
-     "cpu_seconds": 0.6580203960000119,
+     "seconds": 0.6059375429999818,
+     "cpu_seconds": 0.5998176669999964,
+     "compact_seconds": 0.021435264999922765,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -3585,7 +3752,6 @@
      "subject_id": "88d64940-296e-4c69-8533-2ee5b0b3de56",
      "tagged": false,
      "left": {
-      "chunks@earlier": 5,
       "ticket_summaries": 3
      },
      "in_backups": 0,
@@ -3595,8 +3761,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6367652740000267,
-     "cpu_seconds": 0.6350937180000358,
+     "seconds": 0.5979699749999554,
+     "cpu_seconds": 0.5933530989999838,
+     "compact_seconds": 0.018348891999949046,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -3606,7 +3774,6 @@
      "subject_id": "83563a93-745f-446c-becf-017d279ed8bf",
      "tagged": false,
      "left": {
-      "chunks@earlier": 6,
       "ticket_summaries": 6
      },
      "in_backups": 0,
@@ -3616,8 +3783,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.5884985259999667,
-     "cpu_seconds": 0.5874906009999847,
+     "seconds": 0.5912658329999658,
+     "cpu_seconds": 0.5881141499999671,
+     "compact_seconds": 0.017475576000038018,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -3629,7 +3798,6 @@
      "left": {
       "cache": 2,
       "cache.sqlite bytes": 1,
-      "chunks@earlier": 7,
       "logs": 2,
       "ticket_summaries": 3
      },
@@ -3640,8 +3808,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.613669340999877,
-     "cpu_seconds": 0.5941689159999726,
+     "seconds": 0.567347590000054,
+     "cpu_seconds": 0.5688071309999998,
+     "compact_seconds": 0.015897010999992744,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -3651,7 +3821,6 @@
      "subject_id": "54588943-2fb3-41f8-a290-dceb709f7738",
      "tagged": false,
      "left": {
-      "chunks@earlier": 8,
       "ticket_summaries": 4
      },
      "in_backups": 0,
@@ -3661,8 +3830,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6474879839997811,
-     "cpu_seconds": 0.630499345000004,
+     "seconds": 0.5929763819999607,
+     "cpu_seconds": 0.5905889899999863,
+     "compact_seconds": 0.017643571000007796,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
@@ -3688,7 +3859,6 @@
      "subject_id": "f8843a28-b0f5-421b-8095-14aac2bfa180",
      "tagged": false,
      "left": {
-      "chunks@earlier": 1,
       "ticket_summaries": 5
      },
      "in_backups": 0,
@@ -3698,8 +3868,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.5796678270003213,
-     "cpu_seconds": 0.579029300000002,
+     "seconds": 0.6280103579999832,
+     "cpu_seconds": 0.6178844109999773,
+     "compact_seconds": 0.02248432099997899,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -3709,7 +3881,6 @@
      "subject_id": "3ab485b3-caf2-4113-b0c8-308be62d8477",
      "tagged": false,
      "left": {
-      "chunks@earlier": 2,
       "ticket_summaries": 3
      },
      "in_backups": 0,
@@ -3719,8 +3890,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6579402520001167,
-     "cpu_seconds": 0.6542621270000097,
+     "seconds": 0.6063949110000522,
+     "cpu_seconds": 0.5992876020000324,
+     "compact_seconds": 0.01979141999993317,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -3730,7 +3903,6 @@
      "subject_id": "b1f96c91-b545-4b60-b33d-64a93912bb43",
      "tagged": false,
      "left": {
-      "chunks@earlier": 3,
       "ticket_summaries": 3
      },
      "in_backups": 0,
@@ -3740,8 +3912,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.671319487999881,
-     "cpu_seconds": 0.6649148709999793,
+     "seconds": 0.7179750420000346,
+     "cpu_seconds": 0.6009229270000276,
+     "compact_seconds": 0.02086406099999749,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -3751,7 +3925,6 @@
      "subject_id": "e95b2ef3-c95d-4af6-815d-d55dc406559e",
      "tagged": false,
      "left": {
-      "chunks@earlier": 4,
       "ticket_summaries": 6
      },
      "in_backups": 0,
@@ -3761,8 +3934,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6044502419999844,
-     "cpu_seconds": 0.5883525890000385,
+     "seconds": 0.6104889729999741,
+     "cpu_seconds": 0.6101710669999818,
+     "compact_seconds": 0.02078525600006742,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -3772,7 +3947,6 @@
      "subject_id": "e94bcf64-06bc-4ce9-8d61-2a17c37ecf71",
      "tagged": false,
      "left": {
-      "chunks@earlier": 5,
       "ticket_summaries": 3
      },
      "in_backups": 0,
@@ -3782,8 +3956,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6320044909998614,
-     "cpu_seconds": 0.623741095000014,
+     "seconds": 0.5929889459998776,
+     "cpu_seconds": 0.593929744999997,
+     "compact_seconds": 0.018413385000030758,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -3793,7 +3969,6 @@
      "subject_id": "e03ce0c6-5089-4639-8c4b-8443fed5054d",
      "tagged": false,
      "left": {
-      "chunks@earlier": 6,
       "ticket_summaries": 3
      },
      "in_backups": 0,
@@ -3803,8 +3978,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.5758420289998867,
-     "cpu_seconds": 0.5716754890000288,
+     "seconds": 0.5976298770000312,
+     "cpu_seconds": 0.592447811999989,
+     "compact_seconds": 0.018826192999995328,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -3814,7 +3991,6 @@
      "subject_id": "5738abcb-b522-4b87-812f-24031b5ab13c",
      "tagged": false,
      "left": {
-      "chunks@earlier": 7,
       "ticket_summaries": 6
      },
      "in_backups": 0,
@@ -3824,8 +4000,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.5783213560002878,
-     "cpu_seconds": 0.5727878470000007,
+     "seconds": 0.5879346009999153,
+     "cpu_seconds": 0.5866926830000239,
+     "compact_seconds": 0.021859419000065827,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -3835,7 +4013,6 @@
      "subject_id": "28c02ff0-c4ee-4236-a05e-69d4e883bf38",
      "tagged": false,
      "left": {
-      "chunks@earlier": 8,
       "ticket_summaries": 3
      },
      "in_backups": 0,
@@ -3845,8 +4022,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.5792097439998543,
-     "cpu_seconds": 0.5731262939999908,
+     "seconds": 0.5849284240000543,
+     "cpu_seconds": 0.5866861039999947,
+     "compact_seconds": 0.019864058999928602,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
@@ -3872,7 +4051,6 @@
      "subject_id": "510fbf61-2e59-4df2-a2b4-690d47ca0039",
      "tagged": false,
      "left": {
-      "chunks@earlier": 1,
       "ticket_summaries": 3
      },
      "in_backups": 0,
@@ -3882,8 +4060,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6378937059998862,
-     "cpu_seconds": 0.611444524000035,
+     "seconds": 0.6075524809999706,
+     "cpu_seconds": 0.6067575870000326,
+     "compact_seconds": 0.022452885000006972,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -3893,7 +4073,6 @@
      "subject_id": "7ccca589-ffcb-4657-8cd2-32969ba961bf",
      "tagged": false,
      "left": {
-      "chunks@earlier": 2,
       "ticket_summaries": 4
      },
      "in_backups": 0,
@@ -3903,8 +4082,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6006726479999998,
-     "cpu_seconds": 0.5965639089999684,
+     "seconds": 0.6291039750000209,
+     "cpu_seconds": 0.6281521250000139,
+     "compact_seconds": 0.021889061000024412,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -3914,7 +4095,6 @@
      "subject_id": "28099ef1-9da1-4852-865d-e37d762f01f4",
      "tagged": false,
      "left": {
-      "chunks@earlier": 3,
       "ticket_summaries": 5
      },
      "in_backups": 0,
@@ -3924,8 +4104,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6049184819999027,
-     "cpu_seconds": 0.5947122949999937,
+     "seconds": 0.6058322869999984,
+     "cpu_seconds": 0.6044319609999889,
+     "compact_seconds": 0.020501875999912045,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -3935,7 +4117,6 @@
      "subject_id": "73624cc0-53b0-4237-9c1d-63f128aa3cd2",
      "tagged": false,
      "left": {
-      "chunks@earlier": 4,
       "ticket_summaries": 4
      },
      "in_backups": 0,
@@ -3945,8 +4126,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.5918750300002102,
-     "cpu_seconds": 0.5874281849999932,
+     "seconds": 0.6064574360000279,
+     "cpu_seconds": 0.6061427539999897,
+     "compact_seconds": 0.019209248000038315,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
@@ -3976,7 +4159,6 @@
      "subject_id": "429d8633-87e7-4ac0-ba14-7eb22469858e",
      "tagged": false,
      "left": {
-      "chunks@earlier": 1,
       "ticket_summaries": 5
      },
      "in_backups": 0,
@@ -3986,8 +4168,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.5991681629998311,
-     "cpu_seconds": 0.5980212799999833,
+     "seconds": 0.6000008399998933,
+     "cpu_seconds": 0.6004048309999916,
+     "compact_seconds": 0.017297782000014195,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -3999,7 +4183,6 @@
      "left": {
       "cache": 1,
       "cache.sqlite bytes": 1,
-      "chunks@earlier": 2,
       "logs": 1,
       "ticket_summaries": 6
      },
@@ -4010,8 +4193,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6012735750000502,
-     "cpu_seconds": 0.598617556999983,
+     "seconds": 0.594215509000037,
+     "cpu_seconds": 0.5946626729999878,
+     "compact_seconds": 0.018451118000029965,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -4021,7 +4206,6 @@
      "subject_id": "a440ea65-8980-44e0-86e8-e4808603cbd1",
      "tagged": false,
      "left": {
-      "chunks@earlier": 3,
       "ticket_summaries": 5
      },
      "in_backups": 0,
@@ -4031,8 +4215,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6587622219999503,
-     "cpu_seconds": 0.6529927659999828,
+     "seconds": 0.5968741839999439,
+     "cpu_seconds": 0.5919930539999996,
+     "compact_seconds": 0.02084400100000039,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -4042,7 +4228,6 @@
      "subject_id": "343a6b6c-c9e0-4c34-b034-21f0a1af470d",
      "tagged": false,
      "left": {
-      "chunks@earlier": 4,
       "ticket_summaries": 4
      },
      "in_backups": 0,
@@ -4052,8 +4237,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6557132109992381,
-     "cpu_seconds": 0.6509912029999612,
+     "seconds": 0.5983955599999717,
+     "cpu_seconds": 0.5974483200000122,
+     "compact_seconds": 0.02144777000000886,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
@@ -4083,7 +4270,6 @@
      "subject_id": "25979023-56ea-4e94-923c-0d9a44f47303",
      "tagged": false,
      "left": {
-      "chunks@earlier": 1,
       "ticket_summaries": 7
      },
      "in_backups": 0,
@@ -4093,8 +4279,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6092882270004338,
-     "cpu_seconds": 0.5891961369999876,
+     "seconds": 0.5994160270000748,
+     "cpu_seconds": 0.6008329689999812,
+     "compact_seconds": 0.020686062999971,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -4105,7 +4293,6 @@
      "tagged": false,
      "left": {
       "cache": 2,
-      "chunks@earlier": 2,
       "logs": 2,
       "ticket_summaries": 6
      },
@@ -4116,8 +4303,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.7597618740001053,
-     "cpu_seconds": 0.7445332919999714,
+     "seconds": 0.5915027730001157,
+     "cpu_seconds": 0.5933745970000075,
+     "compact_seconds": 0.018715343000053508,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -4128,7 +4317,6 @@
      "tagged": false,
      "left": {
       "cache": 1,
-      "chunks@earlier": 3,
       "logs": 1,
       "ticket_summaries": 6
      },
@@ -4139,8 +4327,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.5850605489999907,
-     "cpu_seconds": 0.5768984810000006,
+     "seconds": 0.594477897000047,
+     "cpu_seconds": 0.5945679879999943,
+     "compact_seconds": 0.01899637700000767,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -4150,7 +4340,6 @@
      "subject_id": "605012e7-e69d-4833-be86-76273008177c",
      "tagged": false,
      "left": {
-      "chunks@earlier": 4,
       "ticket_summaries": 5
      },
      "in_backups": 0,
@@ -4160,8 +4349,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.5898949869992975,
-     "cpu_seconds": 0.5866458790000024,
+     "seconds": 0.5942304199999171,
+     "cpu_seconds": 0.5921505580000144,
+     "compact_seconds": 0.018604632999995374,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
@@ -4190,7 +4381,6 @@
      "subject_id": "8397f052-d9ff-473b-89d9-3d72c84e1a73",
      "tagged": false,
      "left": {
-      "chunks@earlier": 1,
       "ticket_summaries": 5
      },
      "in_backups": 0,
@@ -4200,8 +4390,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.600917748000029,
-     "cpu_seconds": 0.5959790279999879,
+     "seconds": 0.5829706040000247,
+     "cpu_seconds": 0.5841438889999893,
+     "compact_seconds": 0.01675577000003159,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -4211,7 +4403,6 @@
      "subject_id": "7cff404c-8725-4221-b32a-5093fdc43c7b",
      "tagged": false,
      "left": {
-      "chunks@earlier": 2,
       "ticket_summaries": 4
      },
      "in_backups": 0,
@@ -4221,8 +4412,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.7398121989999709,
-     "cpu_seconds": 0.7381343040000274,
+     "seconds": 0.6718344849999767,
+     "cpu_seconds": 0.6729570539999941,
+     "compact_seconds": 0.017745213000011972,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -4232,7 +4425,6 @@
      "subject_id": "1e55692d-15d7-4e73-ad74-e719703e6d21",
      "tagged": false,
      "left": {
-      "chunks@earlier": 3,
       "ticket_summaries": 6
      },
      "in_backups": 0,
@@ -4242,8 +4434,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.5883248009999988,
-     "cpu_seconds": 0.5841142090000062,
+     "seconds": 0.5827614869999707,
+     "cpu_seconds": 0.5821015349999925,
+     "compact_seconds": 0.01974039799995353,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -4253,7 +4447,6 @@
      "subject_id": "4e172de0-c3d9-4008-b9a0-b9442889450b",
      "tagged": false,
      "left": {
-      "chunks@earlier": 4,
       "ticket_summaries": 5
      },
      "in_backups": 0,
@@ -4263,8 +4456,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6035408420002568,
-     "cpu_seconds": 0.5988568860000214,
+     "seconds": 0.607152519999886,
+     "cpu_seconds": 0.6027000250000185,
+     "compact_seconds": 0.01991383900008259,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
@@ -4296,7 +4491,6 @@
      "subject_id": "d6a8bc19-8da0-42b2-ad88-8567ecf22008",
      "tagged": false,
      "left": {
-      "chunks@earlier": 1,
       "ticket_summaries": 3
      },
      "in_backups": 0,
@@ -4306,8 +4500,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.7383827420003399,
-     "cpu_seconds": 0.7364317039999833,
+     "seconds": 0.7046531390000155,
+     "cpu_seconds": 0.7040481379999903,
+     "compact_seconds": 0.020580744999961098,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -4317,7 +4513,6 @@
      "subject_id": "a52a82a2-91eb-4e29-b06b-4a18344d4358",
      "tagged": false,
      "left": {
-      "chunks@earlier": 2,
       "ticket_summaries": 6
      },
      "in_backups": 0,
@@ -4327,8 +4522,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6705128380003771,
-     "cpu_seconds": 0.6695418680000671,
+     "seconds": 0.6935444580000194,
+     "cpu_seconds": 0.6914748470000234,
+     "compact_seconds": 0.02155258099992352,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -4338,7 +4535,6 @@
      "subject_id": "e0702e30-2c59-4e4e-93a1-56fcc68f3dba",
      "tagged": false,
      "left": {
-      "chunks@earlier": 3,
       "ticket_summaries": 3
      },
      "in_backups": 0,
@@ -4348,8 +4544,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6705613019998964,
-     "cpu_seconds": 0.667904601000032,
+     "seconds": 0.6810854489999656,
+     "cpu_seconds": 0.6819706719999772,
+     "compact_seconds": 0.018194341000025815,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -4359,7 +4557,6 @@
      "subject_id": "4babe089-29cf-4c07-9804-dfc84f6510ae",
      "tagged": false,
      "left": {
-      "chunks@earlier": 4,
       "ticket_summaries": 4
      },
      "in_backups": 0,
@@ -4369,8 +4566,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6888793130001432,
-     "cpu_seconds": 0.6873756429999958,
+     "seconds": 0.700585328000102,
+     "cpu_seconds": 0.6961529989999917,
+     "compact_seconds": 0.020244058999992376,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
@@ -4402,7 +4601,6 @@
      "subject_id": "4a4dfb4f-cc54-4db9-816d-27c411e22d8a",
      "tagged": false,
      "left": {
-      "chunks@earlier": 1,
       "ticket_summaries": 5
      },
      "in_backups": 0,
@@ -4412,8 +4610,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6946525390003444,
-     "cpu_seconds": 0.6832445179999809,
+     "seconds": 0.6947015830000964,
+     "cpu_seconds": 0.6956257809999897,
+     "compact_seconds": 0.020569645999898967,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -4423,7 +4623,6 @@
      "subject_id": "bfc6a117-1dec-43a3-8e7c-fa72d411fee8",
      "tagged": false,
      "left": {
-      "chunks@earlier": 2,
       "ticket_summaries": 5
      },
      "in_backups": 0,
@@ -4433,8 +4632,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6952092329997868,
-     "cpu_seconds": 0.682516215000021,
+     "seconds": 0.7125040999999328,
+     "cpu_seconds": 0.7028500380000082,
+     "compact_seconds": 0.022408636000022852,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -4444,7 +4645,6 @@
      "subject_id": "65752954-ab20-4622-aa54-0a47d977bf35",
      "tagged": false,
      "left": {
-      "chunks@earlier": 3,
       "ticket_summaries": 3
      },
      "in_backups": 0,
@@ -4454,8 +4654,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6887727590001305,
-     "cpu_seconds": 0.6823066099999551,
+     "seconds": 0.6789581980000321,
+     "cpu_seconds": 0.6793521269999871,
+     "compact_seconds": 0.02142173000004277,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -4465,7 +4667,6 @@
      "subject_id": "fd1f216e-58d9-417d-94f2-cfe964abfdb1",
      "tagged": false,
      "left": {
-      "chunks@earlier": 4,
       "ticket_summaries": 7
      },
      "in_backups": 0,
@@ -4475,8 +4676,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.838007270000162,
-     "cpu_seconds": 0.8323229149999065,
+     "seconds": 0.6804235969999581,
+     "cpu_seconds": 0.6820122800000092,
+     "compact_seconds": 0.020109361999971043,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
@@ -4508,7 +4711,7 @@
      "tagged": true,
      "left": {
       "chunks": 2,
-      "chunks@earlier": 3,
+      "chunks@earlier": 1,
       "ticket_summaries": 5
      },
      "in_backups": 0,
@@ -4518,8 +4721,12 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.5900390860001608,
-     "cpu_seconds": 0.5891929219999952,
+     "seconds": 0.6046054099999765,
+     "cpu_seconds": 0.6067786480000166,
+     "compact_seconds": 0.018769562999978007,
+     "kept_by_tags": [
+      "audit-snapshot (version 3)"
+     ],
      "leaked": false
     },
     {
@@ -4530,7 +4737,6 @@
      "tagged": false,
      "left": {
       "chunks": 2,
-      "chunks@earlier": 5,
       "ticket_summaries": 6
      },
      "in_backups": 0,
@@ -4540,8 +4746,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6036039380001057,
-     "cpu_seconds": 0.596201547000021,
+     "seconds": 0.6059275949999119,
+     "cpu_seconds": 0.6118626819999804,
+     "compact_seconds": 0.021089050000000498,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -4552,7 +4760,6 @@
      "tagged": false,
      "left": {
       "chunks": 2,
-      "chunks@earlier": 5,
       "ticket_summaries": 5
      },
      "in_backups": 0,
@@ -4562,12 +4769,16 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6395936639996762,
-     "cpu_seconds": 0.6401312899999994,
+     "seconds": 0.6019565970000258,
+     "cpu_seconds": 0.6032482420000349,
+     "compact_seconds": 0.020039602999986528,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
-   "collateral": {},
+   "collateral": {
+    "chunks@earlier": 793
+   },
    "flips": {
     "customer": 0,
     "help_centre": 0
@@ -4590,7 +4801,7 @@
      "tagged": true,
      "left": {
       "chunks": 2,
-      "chunks@earlier": 3,
+      "chunks@earlier": 1,
       "ticket_summaries": 4
      },
      "in_backups": 0,
@@ -4600,8 +4811,12 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6285626569997476,
-     "cpu_seconds": 0.6231430660000115,
+     "seconds": 0.6176747900000237,
+     "cpu_seconds": 0.6203531609999686,
+     "compact_seconds": 0.02085503199998584,
+     "kept_by_tags": [
+      "audit-snapshot (version 3)"
+     ],
      "leaked": false
     },
     {
@@ -4612,7 +4827,6 @@
      "tagged": false,
      "left": {
       "chunks": 2,
-      "chunks@earlier": 5,
       "ticket_summaries": 3
      },
      "in_backups": 0,
@@ -4622,8 +4836,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6141854160000548,
-     "cpu_seconds": 0.6145530409999651,
+     "seconds": 0.6392950059999976,
+     "cpu_seconds": 0.6427492609999774,
+     "compact_seconds": 0.022773066000013387,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -4634,7 +4850,6 @@
      "tagged": false,
      "left": {
       "chunks": 2,
-      "chunks@earlier": 5,
       "ticket_summaries": 3
      },
      "in_backups": 0,
@@ -4644,13 +4859,16 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6336830440000085,
-     "cpu_seconds": 0.6302905800000076,
+     "seconds": 0.6142089159999387,
+     "cpu_seconds": 0.610677107999976,
+     "compact_seconds": 0.01786112799993589,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
    "collateral": {
     "cache": 2,
+    "chunks@earlier": 793,
     "logs": 2
    },
    "flips": {
@@ -4674,7 +4892,6 @@
      "subject_id": "ba241098-8693-46ec-a712-0d9e25601d05",
      "tagged": false,
      "left": {
-      "chunks@earlier": 1,
       "ticket_summaries": 4
      },
      "in_backups": 0,
@@ -4684,8 +4901,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6231854910006405,
-     "cpu_seconds": 0.6159564089999776,
+     "seconds": 0.5919491170000128,
+     "cpu_seconds": 0.5889417870000102,
+     "compact_seconds": 0.01896291299999575,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -4695,7 +4914,6 @@
      "subject_id": "138dcd2b-093b-4f17-a545-a2754c32baba",
      "tagged": false,
      "left": {
-      "chunks@earlier": 2,
       "ticket_summaries": 5
      },
      "in_backups": 0,
@@ -4705,8 +4923,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.5966173400001935,
-     "cpu_seconds": 0.5892419269999891,
+     "seconds": 0.5857927220001784,
+     "cpu_seconds": 0.5855268480000007,
+     "compact_seconds": 0.017505674000062754,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -4716,7 +4936,6 @@
      "subject_id": "18034f45-466e-429e-b48a-6d6aebe30ef3",
      "tagged": false,
      "left": {
-      "chunks@earlier": 3,
       "ticket_summaries": 4
      },
      "in_backups": 0,
@@ -4726,8 +4945,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6496698910000305,
-     "cpu_seconds": 0.6329716790000361,
+     "seconds": 0.5847476420001385,
+     "cpu_seconds": 0.5845737660000339,
+     "compact_seconds": 0.018392489999996542,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
@@ -4756,7 +4977,6 @@
      "subject_id": "8d6e1070-ab76-40b0-84e5-2899136bcef2",
      "tagged": false,
      "left": {
-      "chunks@earlier": 1,
       "ticket_summaries": 4
      },
      "in_backups": 0,
@@ -4766,8 +4986,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6376212629998008,
-     "cpu_seconds": 0.6323235240000145,
+     "seconds": 0.597484631000043,
+     "cpu_seconds": 0.5944614100000081,
+     "compact_seconds": 0.019111371000008148,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -4777,7 +4999,6 @@
      "subject_id": "665ad64b-910c-4b12-8e56-b0f77c8e409e",
      "tagged": false,
      "left": {
-      "chunks@earlier": 2,
       "ticket_summaries": 4
      },
      "in_backups": 0,
@@ -4787,8 +5008,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6578888170001846,
-     "cpu_seconds": 0.6548141389999955,
+     "seconds": 0.5864681899998914,
+     "cpu_seconds": 0.5881881360000136,
+     "compact_seconds": 0.01630765300001258,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -4798,7 +5021,6 @@
      "subject_id": "9a555af2-f09d-4b1b-a3dc-c062ac663449",
      "tagged": false,
      "left": {
-      "chunks@earlier": 3,
       "ticket_summaries": 6
      },
      "in_backups": 0,
@@ -4808,8 +5030,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6297639570002502,
-     "cpu_seconds": 0.6229312250000021,
+     "seconds": 0.6019597099999601,
+     "cpu_seconds": 0.6035412410000163,
+     "compact_seconds": 0.016546378999919398,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
@@ -4836,7 +5060,6 @@
      "tagged": false,
      "left": {
       "chunks": 2,
-      "chunks@earlier": 1,
       "ticket_summaries": 6
      },
      "in_backups": 0,
@@ -4846,8 +5069,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6039974639998036,
-     "cpu_seconds": 0.5955185079999978,
+     "seconds": 0.6102540889999091,
+     "cpu_seconds": 0.6073085039999739,
+     "compact_seconds": 0.023086748999958218,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -4858,7 +5083,6 @@
      "tagged": false,
      "left": {
       "chunks": 2,
-      "chunks@earlier": 2,
       "ticket_summaries": 4
      },
      "in_backups": 0,
@@ -4868,8 +5092,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6562906400004067,
-     "cpu_seconds": 0.6512100730000157,
+     "seconds": 0.606000662999918,
+     "cpu_seconds": 0.6043412840000144,
+     "compact_seconds": 0.019742569000072763,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
@@ -4896,7 +5122,6 @@
      "tagged": false,
      "left": {
       "chunks": 2,
-      "chunks@earlier": 1,
       "ticket_summaries": 5
      },
      "in_backups": 0,
@@ -4906,8 +5131,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6590772990007281,
-     "cpu_seconds": 0.6573221529999955,
+     "seconds": 0.6616654599999947,
+     "cpu_seconds": 0.6566810020000275,
+     "compact_seconds": 0.02028428400001303,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -4920,7 +5147,6 @@
       "cache": 1,
       "cache.sqlite bytes": 1,
       "chunks": 2,
-      "chunks@earlier": 2,
       "logs": 1,
       "ticket_summaries": 5
      },
@@ -4931,8 +5157,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6164027389995681,
-     "cpu_seconds": 0.6139246320000211,
+     "seconds": 0.6132686789999298,
+     "cpu_seconds": 0.6119792420000465,
+     "compact_seconds": 0.02237111299996286,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
@@ -4974,8 +5202,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6449293519999628,
-     "cpu_seconds": 0.6287094839999554,
+     "seconds": 0.6311064149999766,
+     "cpu_seconds": 0.6198888630000283,
+     "compact_seconds": 0.022308724000026814,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -5001,8 +5231,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6223433939999268,
-     "cpu_seconds": 0.6161066509999955,
+     "seconds": 0.6154057889999649,
+     "cpu_seconds": 0.6074917199999845,
+     "compact_seconds": 0.020407133000048816,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],
@@ -5045,8 +5277,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6763944679996712,
-     "cpu_seconds": 0.6677905899999814,
+     "seconds": 0.5924422970000478,
+     "cpu_seconds": 0.5928786150000747,
+     "compact_seconds": 0.017378799999960393,
+     "kept_by_tags": [],
      "leaked": false
     },
     {
@@ -5073,8 +5307,10 @@
      "missed": 0,
      "verdict_complete": false,
      "omitted_flagged": true,
-     "seconds": 0.6322460699998373,
-     "cpu_seconds": 0.6234919919999697,
+     "seconds": 0.5961541829999533,
+     "cpu_seconds": 0.5908629730000143,
+     "compact_seconds": 0.017825001999995038,
+     "kept_by_tags": [],
      "leaked": false
     }
    ],

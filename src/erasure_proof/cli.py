@@ -61,8 +61,11 @@ def main() -> None:
         person = next(c for c in customers if c.subject_id == args.subject_id)
         findings = verify(paths.root, person, customers)
         report = {
-            "erased": erased,
-            "complete": findings.complete,
+            "erased": erased.deleted,
+            "versions_pruned": erased.compaction.versions_pruned,
+            # A tagged version still holds the person; its owner has to delete the tag.
+            "kept_by_tags": erased.compaction.kept_by_tags,
+            "complete": findings.complete and not erased.compaction.kept_by_tags,
             "residuals": findings.residuals,
             # Only a name shared with someone kept, and nothing to say whose: a person reviews these.
             "possible_residuals": findings.possible,

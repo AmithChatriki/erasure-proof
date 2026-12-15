@@ -2,7 +2,7 @@ from erasure_proof import report
 from erasure_proof.results import Batch, Outcome
 
 
-def outcome(seed=7, split="held_out", left=None, tagged=False, complete=False, flagged=True, leaked=False):
+def outcome(seed=7, split="held_out", left=None, tagged=False, complete=False, flagged=True, leaked=False, tags=()):
     return Outcome(
         seed=seed,
         segment="direct",
@@ -19,6 +19,8 @@ def outcome(seed=7, split="held_out", left=None, tagged=False, complete=False, f
         omitted_flagged=flagged,
         seconds=0.5,
         cpu_seconds=0.4,
+        compact_seconds=0.1,
+        kept_by_tags=tags,
         leaked=leaked,
     )
 
@@ -84,3 +86,21 @@ def test_history_rows_are_numbered_in_order(tmp_path):
     rows = [line for line in (tmp_path / "history.md").read_text().splitlines() if line.startswith("| 1 |") or line.startswith("| 2 |")]
     assert [r.split(" | ")[3] for r in rows] == ["Baseline", "Next change"]
     assert "1 of 1" in rows[0]
+
+
+def test_only_versions_held_by_a_reported_tag_are_counted_as_reported():
+    left = {"chunks@earlier": 2}
+    b = batch([outcome(left=left, tagged=True, tags=("audit (version 3)",)), outcome(left=left)])
+    r = report.row(b)
+    assert r.in_earlier_versions == 2 and r.reported_tags == 1
+
+
+def test_history_collateral_is_the_most_on_any_seed_not_the_worst_seeds(tmp_path):
+    # Seed 8 leaves more records, so it is the worst seed, but seed 7 lost more of other customers.
+    batches = [
+        batch([outcome(seed=7)], segment="shared", seed=7, collateral={"chunks": 21}),
+        batch([outcome(seed=8, left={"chunks": 1})], segment="shared", seed=8, collateral={"chunks": 18}),
+    ]
+    report.record(batches, tmp_path, "Change", "Pending review")
+    cells = (tmp_path / "history.md").read_text().splitlines()[-1].split(" | ")
+    assert "21 (shared)" in cells

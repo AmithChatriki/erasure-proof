@@ -26,7 +26,7 @@ from retrieval_ci.index import LanceIndex
 
 from erasure_proof import backup, report, stack
 from erasure_proof.ask import Searcher
-from erasure_proof.eraser import erase
+from erasure_proof.eraser import Erasure, erase
 from erasure_proof.generate import DataSet, generate, write
 from erasure_proof.hashing import HashingEmbedder
 from erasure_proof.oracle import Census, Oracle, residuals
@@ -37,7 +37,7 @@ from erasure_proof.results import Batch, Outcome
 from erasure_proof.scenarios import edit_ticket, restore, tag_index
 from erasure_proof.score import ORACLE_STORE, split_possible
 from erasure_proof.segments import Pick, pick
-from erasure_proof.verifier import verify
+from erasure_proof.verifier import Findings, verify
 
 # A fixed clock, so the log file names and the backup date repeat run to run.
 NOW = datetime(2026, 12, 12, tzinfo=UTC)
@@ -101,10 +101,10 @@ def run_batch(s: Stack, seed: int, segment: str, split: str, tagged: bool, picks
     before = s.oracle.census(paths, backups)
     found_before = {name: _found(paths, s.embedder, qs) for name, qs in controls.items()}
 
-    timings = {}
+    timings, erasures = {}, {}
     for p in picks:
         wall, cpu = time.perf_counter(), time.process_time()
-        erase(paths, p.subject_id)
+        erasures[p.subject_id] = erase(paths, p.subject_id)
         timings[p.subject_id] = (time.perf_counter() - wall, time.process_time() - cpu)
 
     if segment == "during_ingest":
@@ -116,7 +116,7 @@ def run_batch(s: Stack, seed: int, segment: str, split: str, tagged: bool, picks
     after = s.oracle.census(paths, backups)
     found_after = {name: _found(paths, s.embedder, qs) for name, qs in controls.items()}
     outcomes = [
-        _outcome(seed, p, people[p.subject_id], kept, paths, after, timings[p.subject_id])
+        _outcome(seed, p, people[p.subject_id], kept, paths, after, timings[p.subject_id], erasures[p.subject_id])
         for p in picks
     ]
     collateral: dict[str, int] = defaultdict(int)
@@ -158,6 +158,7 @@ def _outcome(
     paths: DataPaths,
     after: Census,
     erase_time: tuple[float, float],
+    erasure: Erasure,
 ) -> Outcome:
     files = _fingerprint(paths.root)
     wall, cpu = time.perf_counter(), time.process_time()
@@ -184,12 +185,20 @@ def _outcome(
         possible=possible,
         possible_theirs=theirs,
         missed=max(0, visible - confirmed - theirs),
-        verdict_complete=findings.complete,
+        verdict_complete=verdict(findings, erasure),
         omitted_flagged=bool(findings.residuals[OMITTED_STORE] + findings.possible[OMITTED_STORE]),
         seconds=seconds,
         cpu_seconds=cpu_seconds,
+        compact_seconds=erasure.compaction.seconds,
+        kept_by_tags=erasure.compaction.kept_by_tags,
         leaked=leaked,
     )
+
+
+def verdict(findings: Findings, erasure: Erasure) -> bool:
+    """The request's verdict: the verifier found nothing, and the eraser kept
+    no tagged version that may still hold the person."""
+    return findings.complete and not erasure.compaction.kept_by_tags
 
 
 def _found(paths: DataPaths, embedder: Embedder, controls: list[Control]) -> list[bool]:

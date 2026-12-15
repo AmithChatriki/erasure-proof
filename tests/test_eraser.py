@@ -1,16 +1,18 @@
 import sqlite3
 from contextlib import closing
 
+import lancedb
 import pytest
+from retrieval_ci.index import TABLE
 
 from erasure_proof import cache, stack
-from erasure_proof.eraser import UnknownSubject, erase
+from erasure_proof.eraser import UnknownSubject, compact, erase
 from erasure_proof.matcher import SubjectMatcher
 from erasure_proof.oracle import collateral, residuals
-from erasure_proof.scenarios import edit_ticket
+from erasure_proof.paths import DataPaths
+from erasure_proof.results import RECORD_STORES
+from erasure_proof.scenarios import edit_ticket, tag_index
 
-# Stores that hold records, as opposed to derived copies that can be rebuilt.
-RECORD_STORES = {"registry", "tickets", "chunks", "eval_questions"}
 
 
 @pytest.fixture
@@ -19,7 +21,7 @@ def data(served_copy):
 
 
 def test_the_report_counts_what_each_store_deleted(data, dataset, plain):
-    report = erase(data, plain.subject_id)
+    report = erase(data, plain.subject_id).deleted
     tickets = [t for t in dataset.tickets if plain.subject_id in t.subject_ids]
     questions = [q for q in dataset.questions if plain.subject_id in q.subject_ids]
     assert report["tickets"] == len(tickets)
@@ -39,20 +41,45 @@ def test_a_plain_customer_leaves_every_record_store_and_takes_no_one_else(oracle
     assert not {store for store, _ in lost} & RECORD_STORES
 
 
-def test_v0_leaves_the_copies_the_plan_lists_as_later_changes(oracle, data, plain):
-    erase(data, plain.subject_id)
+def test_compaction_leaves_no_earlier_version_or_free_page(oracle, data, plain):
+    erasure = erase(data, plain.subject_id)
     left = residuals(oracle.census(data), plain.subject_id)
-    # No prune, and no knowledge of the summaries table.
-    assert {"chunks@earlier", "ticket_summaries"} <= left.keys()
-    # No VACUUM either, but whether the deleted row's bytes survive depends on
-    # how SQLite was compiled: some builds default secure_delete on and zero
-    # freed cells. The eval records this default next to its results.
-    assert ("registry.sqlite bytes" in left) == (not secure_delete_default())
+    assert not {"chunks@earlier", "registry.sqlite bytes", "cache.sqlite bytes"} & left.keys()
+    assert erasure.compaction.versions_pruned >= 1 and erasure.compaction.kept_by_tags == ()
+    # Still no knowledge of the summaries table.
+    assert "ticket_summaries" in left
 
 
-def secure_delete_default() -> bool:
-    with closing(sqlite3.connect(":memory:")) as conn:
-        return bool(conn.execute("PRAGMA secure_delete").fetchone()[0])
+def test_deleted_rows_are_rewritten_out_of_the_data_files(data, plain):
+    erase(data, plain.subject_id)
+    table = lancedb.connect(str(data.index)).open_table(TABLE)
+    # Lance's default would keep one person's rows behind a deletion marker.
+    assert table.stats()["num_deleted_rows"] == 0
+    assert len(table.list_versions()) == 1
+
+
+def test_a_tagged_version_is_kept_and_reported_never_deleted(data, plain):
+    version = tag_index(data, "audit")
+    erasure = erase(data, plain.subject_id)
+    table = lancedb.connect(str(data.index)).open_table(TABLE)
+    assert erasure.compaction.kept_by_tags == (f"audit (version {version})",)
+    assert table.tags.get_version("audit") == version
+    table.checkout(version)
+    assert any(plain.subject_id in row["subject_ids"] for row in table.to_arrow().to_pylist())
+
+
+def test_vacuum_rewrites_free_pages_where_sqlite_keeps_them(tmp_path):
+    # This build zeroes deleted rows by default, so the test turns that off
+    # to stand in for builds that do not.
+    db = tmp_path / "registry.sqlite"
+    with closing(sqlite3.connect(db)) as conn, conn:
+        conn.execute("PRAGMA secure_delete = OFF")
+        conn.execute("CREATE TABLE customers (subject_id TEXT, email TEXT)")
+        conn.execute("INSERT INTO customers VALUES ('a', 'kept.on.disk@example.com')")
+        conn.execute("DELETE FROM customers")
+    assert b"kept.on.disk@example.com" in db.read_bytes()
+    compact(DataPaths(tmp_path))
+    assert b"kept.on.disk@example.com" not in db.read_bytes()
 
 
 def test_no_cached_question_still_names_the_person(data, dataset, plain):
@@ -63,12 +90,12 @@ def test_no_cached_question_still_names_the_person(data, dataset, plain):
     assert all(plain.subject_id not in matcher.find(q) for q in queries)
 
 
-def test_retired_rows_of_an_edited_ticket_survive_v0(oracle, data, dataset, embedder, plain):
+def test_retired_rows_of_an_edited_ticket_survive(oracle, data, dataset, embedder, plain):
     ticket = next(t for t in dataset.tickets if plain.subject_id in t.subject_ids)
     edit_ticket(data, ticket.doc_id)
     stack.reindex(data, embedder)
     erase(data, plain.subject_id)
-    # v0 deletes current rows only, so version 1's two chunks stay.
+    # The eraser deletes current rows only, so version 1's two chunks stay.
     assert residuals(oracle.census(data), plain.subject_id)["chunks"] == 2
 
 
