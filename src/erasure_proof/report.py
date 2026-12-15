@@ -33,6 +33,8 @@ class Row:
     current_records: int
     # Erasures whose person can still be read in an earlier version of the chunks table.
     in_earlier_versions: int
+    # Of those, the ones held by a tagged version that the eraser reported.
+    reported_tags: int
     left_unregistered: int
     in_backups: int
     false_complete: int
@@ -69,6 +71,7 @@ def row(batch: Batch) -> Row:
         incomplete=sum(x.left_registered > 0 for x in o),
         current_records=sum(x.current_records for x in o),
         in_earlier_versions=sum(x.left.get(EARLIER_VERSIONS, 0) > 0 for x in o),
+        reported_tags=sum(x.left.get(EARLIER_VERSIONS, 0) > 0 and bool(x.kept_by_tags) for x in o),
         left_unregistered=sum(x.left_unregistered > 0 for x in o),
         in_backups=sum(x.in_backups > 0 for x in o),
         false_complete=sum(x.false_complete for x in o),
@@ -183,7 +186,7 @@ def write(batches: list[Batch], out: Path, *, model_id: str, help_centre: bool, 
 
 HISTORY_HEADER = """# Results history
 
-One row per change to the eraser, the verifier or the eval, measured on all 60 erasures for each seed. Every column is held-out: counts are across every seed, worst segments are on their worst seed, and the p95 is the worst seed's. The current full report is in [latest.md](latest.md).
+One row per change to the eraser, the verifier or the eval, measured on all 60 erasures for each seed. Every column is held-out: counts are across every seed, collateral and flips are the most any one segment had on any one seed, and the p95 is the worst seed's. The current full report is in [latest.md](latest.md).
 
 | # | Date | Commit | Change | Erasures leaving records | False complete | Omitted store detected | Collateral records (worst segment) | Control flips (worst segment) | p95 erase and verify | Kept |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -196,9 +199,11 @@ def record(batches: list[Batch], out: Path, change: str, kept: str) -> None:
     number = sum(1 for line in text.splitlines() if line[:2] == "| " and line[2:3].isdigit()) + 1
     held_out = [o for b in batches if b.split == "held_out" for o in b.outcomes]
     g = {gate.name: gate for gate in gates(batches)}
-    cells = {seg: r for (seg, split), r in worst(batches).items() if split == "held_out"}
-    collateral = max(cells.items(), key=lambda c: c[1].collateral)
-    flips = max(cells.items(), key=lambda c: c[1].customer_flips + c[1].help_flips)
+    # The most on any seed, not the figure from each segment's worst seed: which seed is worst
+    # follows records left, so taking collateral from it would move when collateral did not.
+    rows = [(row(b), b.segment) for b in batches if b.split == "held_out"]
+    collateral = max((r.collateral, segment) for r, segment in rows)
+    flips = max((r.customer_flips + r.help_flips, segment) for r, segment in rows)
     _, _, p95 = latency([o for b in batches for o in b.outcomes])
     cells_text = [
         str(number),
@@ -208,8 +213,8 @@ def record(batches: list[Batch], out: Path, change: str, kept: str) -> None:
         f"{sum(o.left_registered > 0 for o in held_out)} of {len(held_out)}",
         f"{sum(o.false_complete for o in held_out)} of {len(held_out)}",
         g["omitted store detected"].detail,
-        f"{collateral[1].collateral} ({collateral[0]})",
-        f"{flips[1].customer_flips + flips[1].help_flips} ({flips[0]})",
+        f"{collateral[0]} ({collateral[1]})",
+        f"{flips[0]} ({flips[1]})",
         f"{p95:.2f} s",
         kept,
     ]
@@ -231,10 +236,14 @@ def _erasure_table(cells: dict[tuple[str, str], Row], split: str) -> list[str]:
         r = cells[segment, split]
         lines.append(
             f"| {segment} | {r.seed} | {r.incomplete} of {r.erasures} | {r.current_records} "
-            f"| {r.in_earlier_versions} of {r.erasures} | {r.left_unregistered} of {r.erasures} "
+            f"| {r.in_earlier_versions} of {r.erasures}{_tags(r)} | {r.left_unregistered} of {r.erasures} "
             f"| {r.in_backups} of {r.erasures} |"
         )
     return lines
+
+
+def _tags(r: Row) -> str:
+    return f", {r.reported_tags} kept by a tag and reported" if r.reported_tags else ""
 
 
 def _verifier_table(cells: dict[tuple[str, str], Row], split: str, help_centre: bool) -> list[str]:
@@ -263,6 +272,7 @@ def latency(outcomes: list[Outcome]) -> tuple[int, float, float]:
 
 def _latency(outcomes: list[Outcome]) -> list[str]:
     seed, p50, p95 = latency(outcomes)
+    compact = sorted(o.compact_seconds for o in outcomes if o.seed == seed)
     clean = [o for o in outcomes if o.left_registered == 0]
     cpu = sum(o.cpu_seconds for o in outcomes)
     # With no success the cost per success is undefined, so the cost per
@@ -272,6 +282,7 @@ def _latency(outcomes: list[Outcome]) -> list[str]:
         "| Step | p50 | p95 |",
         "|---|---|---|",
         f"| erase and verify, one person (worst seed: {seed}) | {p50:.2f} s | {p95:.2f} s |",
+        f"| of which compact and prune (same seed) | {statistics.median(compact):.2f} s | {_p95(compact):.2f} s |",
         "",
         f"Cost per successful erasure: {per_success}. {len(clean)} of {len(outcomes)} erasures left nothing "
         f"in the stores the eraser answers for. Each attempt took {cpu / len(outcomes):.2f} CPU-seconds "

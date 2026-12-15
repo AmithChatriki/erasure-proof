@@ -1,24 +1,27 @@
-"""Erase one person from every registered store. Version 0.
+"""Erase one person from every registered store.
 
-This is the baseline the first evaluation run measures, built to the plan's
-v0 scope: it deletes what a straightforward implementation would delete and
-stops there. It removes the person's tickets, their current chunks, the
-cached answers and log lines whose question names them, their eval
-questions and, last, their registry row.
+It removes the person's tickets, their current chunks, the cached answers
+and log lines whose question names them, their eval questions and, last,
+their registry row. Then it compacts the chunks table and prunes every
+earlier version of it, so no checkout can read the deleted rows, and
+vacuums the SQLite files, so their free pages are rewritten. That second
+phase is the first change measured against the v0 baseline.
 
-It does not redact shared tickets (the other customer's ticket goes too),
-touch retired rows or earlier table versions, compact LanceDB or vacuum
-SQLite, look inside cached or logged answers, freeze ingest, or handle
-backups. It has never heard of ticket_summaries. Each gap is a later change,
-measured against this baseline one at a time.
+It does not yet redact shared tickets (the other customer's ticket goes
+too), touch retired rows, look inside cached or logged answers, freeze
+ingest, or handle backups. It has never heard of ticket_summaries. Each gap
+is a later change, measured one at a time.
 """
 
 import json
 import re
 import sqlite3
+import time
+import warnings
 from collections.abc import Callable
 from contextlib import closing
 from dataclasses import dataclass
+from datetime import timedelta
 
 import lancedb
 from retrieval_ci.index import TABLE
@@ -118,8 +121,59 @@ REGISTERED: tuple[tuple[str, Callable[[DataPaths, Target], int]], ...] = (
 )
 
 
-def erase(data: DataPaths, subject_id: str) -> dict[str, int]:
-    """Erase one person. Returns how many records each store deleted."""
+@dataclass(frozen=True)
+class Compaction:
+    # Earlier versions of the chunks table removed by the prune.
+    versions_pruned: int
+    # Tagged versions the prune kept, as "name (version n)". Each can still be
+    # checked out, so an erasure that finds one is incomplete until the tag's
+    # owner deletes it. The eraser never deletes a tag itself.
+    kept_by_tags: tuple[str, ...]
+    seconds: float
+
+
+@dataclass(frozen=True)
+class Erasure:
+    # Records each registered store deleted.
+    deleted: dict[str, int]
+    compaction: Compaction
+
+
+def compact(data: DataPaths) -> Compaction:
+    """Rewrite the chunks table without deleted rows, drop its earlier versions, vacuum SQLite.
+
+    Timed on its own because it grows with the table, not with the person.
+    The zero retention window breaks any reader still on an older version,
+    which the freeze (a later change) will cover by pausing the ask path.
+    """
+    started = time.perf_counter()
+    pruned, kept = 0, ()
+    if (data.index / f"{TABLE}.lance").exists():
+        table = lancedb.connect(str(data.index)).open_table(TABLE)
+        before = {v["version"] for v in table.list_versions()}
+        kept = tuple(f"{name} (version {tag['version']})" for name, tag in sorted(table.tags.list().items()))
+        # By default Lance rewrites a fragment only once a tenth of its rows
+        # are deleted. One person is far below that, so their rows would stay
+        # in the data file behind a deletion marker. A zero threshold rewrites
+        # every fragment that has a deleted row.
+        with warnings.catch_warnings():
+            # lancedb warns that a zero window breaks readers on older
+            # versions. Breaking them is the point; the freeze pauses them.
+            warnings.filterwarnings("ignore", message=r"optimize\(cleanup_older_than=0\)", category=UserWarning)
+            table.optimize(
+                cleanup_older_than=timedelta(0),
+                compaction_options={"materialize_deletions_threshold": 0.0},
+            )
+        pruned = len(before - {v["version"] for v in table.list_versions()})
+    for path in (data.registry, data.cache):
+        if path.exists():
+            with closing(sqlite3.connect(path)) as conn:
+                conn.execute("VACUUM")
+    return Compaction(pruned, kept, time.perf_counter() - started)
+
+
+def erase(data: DataPaths, subject_id: str) -> Erasure:
+    """Erase one person: delete from each registered store, then compact."""
     if not SUBJECT_ID.fullmatch(subject_id):
         raise ValueError(f"{subject_id!r} is not a subject_id")
     customers = load_customers(data.registry)
@@ -127,4 +181,5 @@ def erase(data: DataPaths, subject_id: str) -> dict[str, int]:
     if person is None:
         raise UnknownSubject(f"{subject_id} is not in the registry")
     target = Target(person, SubjectMatcher(customers))
-    return {store: step(data, target) for store, step in REGISTERED}
+    deleted = {store: step(data, target) for store, step in REGISTERED}
+    return Erasure(deleted, compact(data))

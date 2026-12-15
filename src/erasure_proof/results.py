@@ -40,8 +40,13 @@ class Outcome:
     missed: int
     verdict_complete: bool
     omitted_flagged: bool
+    # Erase and verify, the compaction inside the erase included.
     seconds: float
     cpu_seconds: float
+    # The compaction and prune on its own: it grows with the table, not the person.
+    compact_seconds: float
+    # Tagged versions the eraser kept and reported.
+    kept_by_tags: tuple[str, ...]
     # Whether verifying changed any file under data/.
     leaked: bool
 

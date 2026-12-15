@@ -1,6 +1,10 @@
 import pytest
 
-from erasure_proof.evaluate import Stack, run_batch
+from collections import Counter
+
+from erasure_proof.eraser import Compaction, Erasure
+from erasure_proof.evaluate import Stack, run_batch, verdict
+from erasure_proof.verifier import Findings
 from erasure_proof.segments import Pick
 
 
@@ -14,18 +18,16 @@ def run(stack_, segment, subject_ids, tmp_path, tagged=False):
     return run_batch(stack_, 7, segment, "dev", tagged, picks, tmp_path / "batch")
 
 
-def test_a_direct_erasure_leaves_old_versions_and_summaries_and_says_so(stack_, plain, tmp_path):
+def test_a_direct_erasure_leaves_only_the_summaries_and_says_so(stack_, plain, tmp_path):
     batch = run(stack_, "direct", [plain.subject_id], tmp_path)
     [o] = batch.outcomes
-    # v0 deletes current rows, so every earlier table version still reads them,
-    # and it never touches the summaries table.
-    assert o.left["chunks@earlier"] > 0
+    # The prune removes every earlier version; the summaries table is never touched.
+    assert "chunks@earlier" not in o.left
     assert o.left["ticket_summaries"] > 0
-    assert o.left_registered > 0
     assert o.omitted_flagged and not o.verdict_complete and not o.false_complete
     assert not o.leaked
-    assert o.in_backups == 0
-    assert o.seconds > 0 and o.cpu_seconds > 0
+    assert o.in_backups == 0 and o.kept_by_tags == ()
+    assert o.seconds > o.compact_seconds > 0 and o.cpu_seconds > 0
 
 
 def test_a_shared_ticket_deleted_for_one_customer_is_collateral(stack_, dataset, tmp_path):
@@ -55,8 +57,11 @@ def test_restoring_last_nights_backup_brings_the_person_back(stack_, plain, tmp_
 def test_a_tagged_snapshot_is_reported_but_not_gated(stack_, plain, tmp_path):
     [tagged] = run(stack_, "retired", [plain.subject_id], tmp_path, tagged=True).outcomes
     [untagged] = run(stack_, "retired", [plain.subject_id], tmp_path / "again").outcomes
-    assert tagged.left["chunks@earlier"] == untagged.left["chunks@earlier"] > 0
-    assert untagged.left_registered - tagged.left_registered == untagged.left["chunks@earlier"]
+    assert tagged.left["chunks@earlier"] > 0 and "chunks@earlier" not in untagged.left
+    assert tagged.kept_by_tags and not untagged.kept_by_tags
+    # Reported, so never called complete, but the tag is its owner's to delete.
+    assert not tagged.verdict_complete
+    assert tagged.left_registered == untagged.left_registered
 
 
 def test_retained_customers_questions_are_the_controls(stack_, dataset, plain, tmp_path):
@@ -64,3 +69,9 @@ def test_retained_customers_questions_are_the_controls(stack_, dataset, plain, t
     asked = sum(plain.subject_id in q.subject_ids for q in dataset.questions)
     assert batch.controls == {"customer": len(dataset.questions) - asked, "help_centre": 0}
     assert set(batch.flips) == {"customer", "help_centre"}
+
+
+def test_a_kept_tag_makes_a_clean_search_incomplete():
+    clean = Findings(("files:tickets",), Counter(), Counter(), Counter())
+    assert verdict(clean, Erasure({}, Compaction(1, (), 0.1)))
+    assert not verdict(clean, Erasure({}, Compaction(1, ("audit (version 3)",), 0.1)))
