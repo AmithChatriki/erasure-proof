@@ -30,11 +30,12 @@ def test_a_direct_erasure_leaves_only_the_summaries_and_says_so(stack_, plain, t
     assert o.seconds > o.compact_seconds > 0 and o.cpu_seconds > 0
 
 
-def test_a_shared_ticket_deleted_for_one_customer_is_collateral(stack_, dataset, tmp_path):
+def test_a_shared_ticket_is_redacted_not_lost_to_the_other_customer(stack_, dataset, tmp_path):
     shared = next(t for t in dataset.tickets if len(t.subject_ids) == 2)
     batch = run(stack_, "shared", [shared.subject_ids[0]], tmp_path)
-    assert batch.collateral["tickets"] >= 1
-    assert batch.collateral["chunks"] >= 2
+    [o] = batch.outcomes
+    assert not {"tickets", "chunks"} & batch.collateral.keys()
+    assert not {"tickets", "chunks"} & o.left.keys()
 
 
 def test_an_ingest_planned_before_the_erasure_puts_chunks_back(stack_, plain, tmp_path):

@@ -1,8 +1,11 @@
+from dataclasses import replace
+
 from retrieval_ci.index import LanceIndex, MemoryIndex
+from retrieval_ci.ingest import AddChunks, RetireOldVersions
 
 from erasure_proof.matcher import SubjectMatcher
 from erasure_proof.registry import load_customers
-from erasure_proof.ticket_index import load_documents, plan_index_update, ticket_subjects
+from erasure_proof.ticket_index import load_documents, plan_documents_update, plan_index_update, ticket_subjects
 
 HELP_ARTICLE = """---
 doc_id: wallet-limits
@@ -118,3 +121,19 @@ def test_a_chunk_is_not_tagged_with_a_ticket_customer_it_does_not_name(built, da
         "Customer message": (first.subject_id,),
         "Agent reply": (),
     }
+
+
+def test_a_plan_for_some_documents_leaves_the_rest_of_the_index_alone(built, dataset, embedder):
+    index = MemoryIndex()
+    index.apply(_plan(built, index, embedder))
+    ticket = dataset.tickets[0]
+    document = load_documents(built.tickets, None)[ticket.doc_id]
+    edited = {ticket.doc_id: replace(document, doc_version=2)}
+    operations = plan_documents_update(
+        index, edited, ticket_subjects(built.tickets), embedder, SubjectMatcher(load_customers(built.registry))
+    )
+    # Given the whole index, plan_update would delete every other ticket.
+    [add, retire] = operations
+    assert isinstance(add, AddChunks) and {r.doc_id for r in add.records} == {ticket.doc_id}
+    assert all(r.subject_ids for r in add.records)
+    assert retire == RetireOldVersions(ticket.doc_id, 2)

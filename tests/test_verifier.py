@@ -41,8 +41,8 @@ def test_before_erasure_it_finds_what_the_oracle_counts(oracle, served, dataset,
     assert as_oracle(findings.residuals) == current_only(residuals(oracle.census(served), plain.subject_id))
 
 
-def test_after_v0_it_reports_the_store_the_eraser_never_heard_of(oracle, served_copy, dataset, plain):
-    erase(served_copy, plain.subject_id)
+def test_after_v0_it_reports_the_store_the_eraser_never_heard_of(oracle, served_copy, dataset, plain, embedder):
+    erase(served_copy, plain.subject_id, embedder)
     findings = verify(served_copy.root, plain, dataset.customers)
     assert not findings.complete
     assert "lancedb:index/ticket_summaries.lance" in findings.residuals
@@ -95,9 +95,9 @@ def test_the_kept_namesakes_own_identifier_settles_a_shared_name(served, dataset
     assert findings.settled["lancedb:index/chunks.lance"] >= findings.settled["files:tickets"]
 
 
-def test_after_erasing_a_namesake_the_check_stays_open_until_reviewed(oracle, served_copy, dataset, namesakes):
+def test_after_erasing_a_namesake_the_check_stays_open_until_reviewed(oracle, served_copy, dataset, namesakes, embedder):
     person, _ = namesakes
-    erase(served_copy, person.subject_id)
+    erase(served_copy, person.subject_id, embedder)
     findings = verify(served_copy.root, person, dataset.customers)
     left = residuals(oracle.census(served_copy), person.subject_id)
     # Without the tickets there is nothing to confirm the summaries by, but
@@ -185,15 +185,15 @@ def test_every_earlier_version_is_probed_and_matches_the_oracle(oracle, served_c
     assert findings.residuals[CHUNKS] == 0 and not findings.complete
 
 
-def test_after_an_erasure_no_earlier_version_is_left_to_probe(served_copy, dataset, plain):
-    erase(served_copy, plain.subject_id)
+def test_after_an_erasure_no_earlier_version_is_left_to_probe(served_copy, dataset, plain, embedder):
+    erase(served_copy, plain.subject_id, embedder)
     findings = verify(served_copy.root, plain, dataset.customers)
     assert not [store for store in findings.stores if "@v" in store]
 
 
-def test_a_tagged_version_is_found_without_the_erasers_report(served_copy, dataset, plain):
+def test_a_tagged_version_is_found_without_the_erasers_report(served_copy, dataset, plain, embedder):
     version = tag_index(served_copy, "audit")
-    erase(served_copy, plain.subject_id)
+    erase(served_copy, plain.subject_id, embedder)
     findings = verify(served_copy.root, plain, dataset.customers)
     assert findings.residuals[f"{CHUNKS}@v{version}"] > 0
     assert versions_found(findings) == 1 and not findings.complete
