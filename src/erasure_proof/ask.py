@@ -16,6 +16,7 @@ from retrieval_ci.records import ChunkRecord
 from retrieval_ci.retrieval import Retriever
 
 from erasure_proof import cache, logs
+from erasure_proof.matcher import SubjectMatcher
 
 TOP_K = 5
 # How many hits each retriever puts into the fusion.
@@ -44,6 +45,7 @@ class Searcher:
     def __init__(self, records: list[ChunkRecord], embedder: Embedder):
         self._retriever = Retriever(records)
         self._texts = {r.chunk_id: r.text for r in records if r.is_current}
+        self._subjects = {r.chunk_id: r.subject_ids for r in records if r.is_current}
         self._embedder = embedder
 
     def search(self, question: str) -> tuple[tuple[str, ...], np.ndarray]:
@@ -62,6 +64,9 @@ class Searcher:
     def text(self, chunk_id: str) -> str:
         return self._texts[chunk_id]
 
+    def subjects(self, chunk_id: str) -> tuple[str, ...]:
+        return self._subjects[chunk_id]
+
 
 def extract_snippet(chunk_text: str) -> str:
     """The opening sentences of a chunk's body, up to SNIPPET_CHARS.
@@ -77,7 +82,12 @@ def extract_snippet(chunk_text: str) -> str:
 
 
 def ask(
-    question: str, searcher: Searcher, conn: sqlite3.Connection, log_dir: Path, now: datetime
+    question: str,
+    searcher: Searcher,
+    matcher: SubjectMatcher,
+    conn: sqlite3.Connection,
+    log_dir: Path,
+    now: datetime,
 ) -> Answer:
     cached = cache.lookup(conn, cache.key(question))
     if cached is not None:
@@ -85,7 +95,10 @@ def ask(
     else:
         chunk_ids, vector = searcher.search(question)
         snippet = extract_snippet(searcher.text(chunk_ids[0])) if chunk_ids else ""
-        cache.store(conn, cache.Entry(question, vector, chunk_ids, snippet), now)
+        # Every retrieved chunk, not only the one the snippet quotes: the row
+        # stores all their ids, and an answer built from it would show them.
+        subjects = {s for c in chunk_ids for s in searcher.subjects(c)} | set(matcher.find(question))
+        cache.store(conn, cache.Entry(question, vector, chunk_ids, snippet, tuple(subjects)), now)
         answer = Answer(chunk_ids, snippet, cached=False)
     logs.append(
         log_dir,

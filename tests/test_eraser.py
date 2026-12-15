@@ -29,7 +29,10 @@ def test_the_report_counts_what_each_store_deleted(data, dataset, plain):
     assert report["chunks"] == 2 * len(tickets)
     assert report["eval_questions"] == len(questions)
     assert report["registry"] == 1
-    assert report["cache"] >= 1 and report["logs"] >= report["cache"]
+    # Every question that names them was asked once, so it left one cache row and one log line.
+    # The cache also loses answers that quote their tickets under other questions.
+    named = sum(1 for q in questions if plain.full_name in q.question)
+    assert report["logs"] >= named and report["cache"] >= named >= 1
 
 
 def test_a_plain_customer_leaves_every_record_store_and_takes_no_one_else(oracle, data, plain):
@@ -114,3 +117,18 @@ def test_an_erased_or_malformed_subject_is_refused(data, plain):
         erase(data, plain.subject_id)
     with pytest.raises(ValueError, match="not a subject_id"):
         erase(data, "x'] OR true OR array_has_any(subject_ids, ['y")
+
+
+def test_a_cached_answer_that_quotes_them_under_another_question_goes(oracle, data, dataset):
+    # Someone whose ticket a cached answer quotes under a question about someone else.
+    matcher = SubjectMatcher(dataset.customers)
+    with closing(sqlite3.connect(data.cache)) as conn:
+        rows = conn.execute("SELECT query, subject_ids FROM responses").fetchall()
+    person, query = next(
+        (s, query) for query, tags in rows for s in tags.split() if s not in matcher.find(query)
+    )
+    erasure = erase(data, person).deleted
+    with closing(sqlite3.connect(data.cache)) as conn:
+        assert conn.execute("SELECT count(*) FROM responses WHERE query = ?", (query,)).fetchone() == (0,)
+    assert erasure["cache"] >= 1
+    assert "cache" not in residuals(oracle.census(data), person)
