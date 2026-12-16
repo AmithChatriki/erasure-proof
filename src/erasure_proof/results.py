@@ -55,7 +55,8 @@ class Outcome:
     @property
     def left_registered(self) -> int:
         # A tagged version is kept on purpose (an audit snapshot), so what it
-        # holds is reported, not gated, until the plan's freeze step settles it.
+        # holds is reported and the erasure is not called complete, but it is
+        # not gated: only the tag's owner can delete it.
         skip = {EARLIER_VERSIONS} if self.tagged else set()
         return sum(n for store, n in self.left.items() if store in REGISTERED_STORES - skip)
 

@@ -111,7 +111,7 @@ class Oracle:
 
         if data.registry.exists():
             with closing(sqlite3.connect(data.registry)) as conn:
-                for row in conn.execute("SELECT * FROM customers"):
+                for row in conn.execute("SELECT subject_id, full_name, mobile, email, aliases FROM customers"):
                     yield Record("registry", " ".join(row), frozenset({row[0]}))
             yield Record("registry.sqlite bytes", _raw(data.registry), frozenset())
 

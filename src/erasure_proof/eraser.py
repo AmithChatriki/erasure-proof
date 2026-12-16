@@ -10,9 +10,12 @@ row. Then it compacts the chunks table and prunes every earlier version of
 it, so no checkout can read the deleted rows, and vacuums the SQLite files,
 so their free pages are rewritten.
 
-It does not yet look inside logged answers, freeze ingest, or handle
-backups. It has never heard of ticket_summaries. Each gap is a later change,
-measured one at a time.
+Before any of that it marks them `erasing` in the registry, and from then
+on an ingest or a cached answer that would tag them is refused (freeze.py).
+
+It does not yet look inside logged answers or handle backups. It has never
+heard of ticket_summaries. Each gap is a later change, measured one at a
+time.
 """
 
 import json
@@ -30,7 +33,7 @@ from retrieval_ci.corpus import parse_document
 from retrieval_ci.embedding import Embedder
 from retrieval_ci.index import TABLE, LanceIndex
 
-from erasure_proof import cache
+from erasure_proof import cache, freeze
 from erasure_proof.matcher import SubjectMatcher
 from erasure_proof.paths import DataPaths
 from erasure_proof.people import Customer
@@ -168,8 +171,9 @@ def compact(data: DataPaths) -> Compaction:
     """Rewrite the chunks table without deleted rows, drop its earlier versions, vacuum SQLite.
 
     Timed on its own because it grows with the table, not with the person.
-    The zero retention window breaks any reader still on an older version,
-    which the freeze (a later change) will cover by pausing the ask path.
+    The zero retention window breaks any reader still on an older version.
+    The ask path is not one: its searcher holds its records in memory, and
+    the freeze keeps it from caching the person again.
     """
     started = time.perf_counter()
     pruned, kept = 0, ()
@@ -183,7 +187,7 @@ def compact(data: DataPaths) -> Compaction:
         # every fragment that has a deleted row.
         with warnings.catch_warnings():
             # lancedb warns that a zero window breaks readers on older
-            # versions. Breaking them is the point; the freeze pauses them.
+            # versions. Breaking them is the point: an older version is a copy.
             warnings.filterwarnings("ignore", message=r"optimize\(cleanup_older_than=0\)", category=UserWarning)
             table.optimize(
                 cleanup_older_than=timedelta(0),
@@ -205,6 +209,8 @@ def erase(data: DataPaths, subject_id: str, embedder: Embedder) -> Erasure:
     person = next((c for c in customers if c.subject_id == subject_id), None)
     if person is None:
         raise UnknownSubject(f"{subject_id} is not in the registry")
+    # Before any store: from here on, a write that tags them is refused.
+    freeze.mark_erasing(data.registry, subject_id)
     target = Target(person, SubjectMatcher(customers), embedder)
     deleted = {store: step(data, target) for store, step in REGISTERED}
     return Erasure(deleted, compact(data))

@@ -38,12 +38,11 @@ def test_a_shared_ticket_is_redacted_not_lost_to_the_other_customer(stack_, data
     assert not {"tickets", "chunks"} & o.left.keys()
 
 
-def test_an_ingest_planned_before_the_erasure_puts_chunks_back(stack_, plain, tmp_path):
+def test_an_ingest_planned_before_the_erasure_is_refused_by_the_freeze(stack_, plain, tmp_path):
     batch = run(stack_, "during_ingest", [plain.subject_id], tmp_path)
     [o] = batch.outcomes
-    # The edited ticket is gone from disk, but the planned run re-adds its chunks.
-    assert o.left.get("tickets", 0) == 0
-    assert o.left["chunks"] > 0
+    # The run planned before the erasure still lands, but not its chunks of them.
+    assert "tickets" not in o.left and "chunks" not in o.left
 
 
 def test_restoring_last_nights_backup_brings_the_person_back(stack_, plain, tmp_path):

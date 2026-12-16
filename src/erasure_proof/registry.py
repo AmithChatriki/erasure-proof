@@ -18,7 +18,9 @@ CREATE TABLE IF NOT EXISTS customers (
     full_name TEXT NOT NULL,
     mobile TEXT NOT NULL,
     email TEXT NOT NULL,
-    aliases TEXT NOT NULL
+    aliases TEXT NOT NULL,
+    -- Set by the eraser before it touches any store; see freeze.py.
+    erasing INTEGER NOT NULL DEFAULT 0
 )
 """
 
@@ -29,7 +31,7 @@ def build_registry(customers_file: Path, db_file: Path) -> int:
     with closing(sqlite3.connect(db_file)) as conn, conn:
         conn.execute(SCHEMA)
         conn.executemany(
-            "INSERT OR REPLACE INTO customers VALUES (?, ?, ?, ?, ?)",
+            "INSERT OR REPLACE INTO customers (subject_id, full_name, mobile, email, aliases) VALUES (?, ?, ?, ?, ?)",
             [
                 (r["subject_id"], r["full_name"], r["mobile"], r["email"], json.dumps(r["aliases"]))
                 for r in rows
