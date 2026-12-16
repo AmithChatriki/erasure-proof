@@ -15,7 +15,7 @@ from retrieval_ci.embedding import Embedder
 from retrieval_ci.index import LanceIndex
 from retrieval_ci.ingest import Operation
 
-from erasure_proof import cache
+from erasure_proof import cache, freeze
 from erasure_proof.ask import Searcher, ask
 from erasure_proof.matcher import SubjectMatcher
 from erasure_proof.paths import DataPaths
@@ -41,9 +41,20 @@ def build(paths: DataPaths, customers_file: Path, embedder: Embedder, help_centr
     return Built(customers, len(records), sum(1 for r in records if r.subject_ids), summaries)
 
 
-def reindex(paths: DataPaths, embedder: Embedder, help_centre: Path | None = None) -> None:
-    """Bring the index up to date with the tickets folder, as the ingest job does."""
-    LanceIndex(paths.index).apply(plan_reindex(paths, embedder, help_centre))
+def reindex(paths: DataPaths, embedder: Embedder, help_centre: Path | None = None) -> tuple[str, ...]:
+    """Bring the index up to date with the tickets folder, as the ingest job does. Returns refused doc_ids."""
+    return apply_ingest(paths, plan_reindex(paths, embedder, help_centre))
+
+
+def apply_ingest(paths: DataPaths, operations: list[Operation]) -> tuple[str, ...]:
+    """Apply an ingest plan, however long ago it was made, past the freeze. Returns refused doc_ids.
+
+    The registry is read now, not when the plan was made, because the plan
+    may predate an erasure.
+    """
+    admitted = freeze.admit(operations, freeze.live_subjects(paths.registry))
+    LanceIndex(paths.index).apply(admitted.operations)
+    return admitted.refused
 
 
 def plan_reindex(paths: DataPaths, embedder: Embedder, help_centre: Path | None = None) -> list[Operation]:
@@ -67,5 +78,5 @@ def traffic(paths: DataPaths, embedder: Embedder, now: datetime) -> int:
     ]
     with closing(cache.connect(paths.cache)) as conn:
         for question in questions:
-            ask(question, searcher, matcher, conn, paths.logs, now)
+            ask(question, searcher, matcher, conn, paths.logs, now, paths.registry)
     return len(questions)

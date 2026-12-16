@@ -15,7 +15,7 @@ from retrieval_ci.embedding import Embedder
 from retrieval_ci.records import ChunkRecord
 from retrieval_ci.retrieval import Retriever
 
-from erasure_proof import cache, logs
+from erasure_proof import cache, freeze, logs
 from erasure_proof.matcher import SubjectMatcher
 
 TOP_K = 5
@@ -88,6 +88,7 @@ def ask(
     conn: sqlite3.Connection,
     log_dir: Path,
     now: datetime,
+    registry: Path,
 ) -> Answer:
     cached = cache.lookup(conn, cache.key(question))
     if cached is not None:
@@ -98,7 +99,10 @@ def ask(
         # Every retrieved chunk, not only the one the snippet quotes: the row
         # stores all their ids, and an answer built from it would show them.
         subjects = {s for c in chunk_ids for s in searcher.subjects(c)} | set(matcher.find(question))
-        cache.store(conn, cache.Entry(question, vector, chunk_ids, snippet, tuple(subjects)), now)
+        # A searcher loaded before an erasure still holds the person's chunks.
+        # The answer goes back, but it is not cached under their name again.
+        if freeze.allowed(subjects, freeze.live_subjects(registry)):
+            cache.store(conn, cache.Entry(question, vector, chunk_ids, snippet, tuple(subjects)), now)
         answer = Answer(chunk_ids, snippet, cached=False)
     logs.append(
         log_dir,

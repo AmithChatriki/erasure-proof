@@ -95,7 +95,7 @@ def main() -> None:
         searcher = Searcher(LanceIndex(paths.index).records(), embedder)
         matcher = SubjectMatcher(load_customers(paths.registry))
         with closing(cache.connect(paths.cache)) as conn:
-            answer = ask(args.question, searcher, matcher, conn, paths.logs, datetime.now(UTC))
+            answer = ask(args.question, searcher, matcher, conn, paths.logs, datetime.now(UTC), paths.registry)
         print(json.dumps(asdict(answer), indent=1, ensure_ascii=False))
 
 

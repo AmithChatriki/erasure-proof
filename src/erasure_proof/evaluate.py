@@ -108,8 +108,8 @@ def run_batch(s: Stack, seed: int, segment: str, split: str, tagged: bool, picks
         timings[p.subject_id] = (time.perf_counter() - wall, time.process_time() - cpu)
 
     if segment == "during_ingest":
-        # The ingest run planned before the erasure lands after it.
-        LanceIndex(paths.index).apply(pending)
+        # The ingest run planned before the erasure lands after it, through the freeze.
+        stack.apply_ingest(paths, pending)
     elif segment == "backup_restore":
         restore(pending, paths)
 
