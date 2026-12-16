@@ -54,7 +54,7 @@ def test_a_searcher_loaded_before_the_erasure_answers_but_does_not_cache_them(se
     erase(served_copy, plain.subject_id, embedder)
     question = f"Has the refund for {plain.full_name} reached the wallet?"
     with closing(cache.connect(served_copy.cache)) as conn:
-        answer = ask(question, searcher, matcher, conn, served_copy.logs, NOW, served_copy.registry)
+        answer = ask(question, searcher, matcher, conn, served_copy.logs, NOW, served_copy.registry, served_copy.log_keys)
         assert answer.chunk_ids and not answer.cached
         assert cache.lookup(conn, cache.key(question)) is None
     with closing(sqlite3.connect(served_copy.cache)) as conn:

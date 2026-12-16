@@ -5,6 +5,7 @@ are written once.
 """
 
 import json
+import shutil
 from contextlib import closing
 from dataclasses import dataclass
 from datetime import datetime
@@ -46,6 +47,13 @@ def reindex(paths: DataPaths, embedder: Embedder, help_centre: Path | None = Non
     return apply_ingest(paths, plan_reindex(paths, embedder, help_centre))
 
 
+def copy(source: DataPaths, target: DataPaths) -> None:
+    """Copy a deployment: the data folder and the log keys kept beside it."""
+    shutil.copytree(source.root, target.root)
+    if source.log_keys.exists():
+        shutil.copy2(source.log_keys, target.log_keys)
+
+
 def apply_ingest(paths: DataPaths, operations: list[Operation]) -> tuple[str, ...]:
     """Apply an ingest plan, however long ago it was made, past the freeze. Returns refused doc_ids.
 
@@ -78,5 +86,5 @@ def traffic(paths: DataPaths, embedder: Embedder, now: datetime) -> int:
     ]
     with closing(cache.connect(paths.cache)) as conn:
         for question in questions:
-            ask(question, searcher, matcher, conn, paths.logs, now, paths.registry)
+            ask(question, searcher, matcher, conn, paths.logs, now, paths.registry, paths.log_keys)
     return len(questions)

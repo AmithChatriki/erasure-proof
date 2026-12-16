@@ -115,7 +115,7 @@ def test_cached_and_logged_questions_count_for_who_they_name(oracle, data, datas
     with closing(cache.connect(data.cache)) as conn:
         for q in (question, adhoc):
             cache.store(conn, cache.Entry(q, np.zeros(4, np.float32), unrelated, "Refund started.", ()), NOW)
-            logs.append(data.logs, NOW, {"query": q, "chunk_ids": list(unrelated), "snippet": ""})
+            logs.append(data.logs, NOW, {"query": q, "chunk_ids": list(unrelated), "snippet": ""}, ())
     census = oracle.census(data)
     # The eval question counts by its owner, the ad hoc one by the mobile number in it.
     assert census["cache", customer.subject_id] == 2

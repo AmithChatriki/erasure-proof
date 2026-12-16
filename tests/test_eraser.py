@@ -29,10 +29,12 @@ def test_the_report_counts_what_each_store_deleted(data, dataset, plain, embedde
     assert report["chunks"] == 2 * len(tickets)
     assert report["eval_questions"] == len(questions)
     assert report["registry"] == 1
-    # Every question that names them was asked once, so it left one cache row and one log line.
+    # Every question that names them was asked once, so it left one cache row.
     # The cache also loses answers that quote their tickets under other questions.
     named = sum(1 for q in questions if plain.full_name in q.question)
-    assert report["logs"] >= named and report["cache"] >= named >= 1
+    assert report["cache"] >= named >= 1
+    # The logs lose their one key, not lines.
+    assert report["logs"] == 1
 
 
 def test_a_plain_customer_leaves_every_record_store_and_takes_no_one_else(oracle, data, plain, embedder):

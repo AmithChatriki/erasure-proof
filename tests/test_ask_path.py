@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 from retrieval_ci.index import LanceIndex
 
-from erasure_proof import cache
+from erasure_proof import cache, log_keys, logs
 from erasure_proof.ask import Searcher, ask, extract_snippet
 from erasure_proof.logs import log_file
 from erasure_proof.matcher import SubjectMatcher
@@ -28,8 +28,8 @@ def matcher(built):
 def test_a_repeated_question_is_answered_from_the_cache(built, dataset, embedder, searcher, matcher, tmp_path):
     question = dataset.questions[0].question
     with closing(cache.connect(tmp_path / "cache.sqlite")) as conn:
-        first = ask(question, searcher, matcher, conn, tmp_path / "logs", NOW, built.registry)
-        again = ask(f"  {question.upper()} ", searcher, matcher, conn, tmp_path / "logs", NOW, built.registry)
+        first = ask(question, searcher, matcher, conn, tmp_path / "logs", NOW, built.registry, tmp_path / "log-keys.json")
+        again = ask(f"  {question.upper()} ", searcher, matcher, conn, tmp_path / "logs", NOW, built.registry, tmp_path / "log-keys.json")
         rows = conn.execute("SELECT query, length(query_vector) FROM responses").fetchall()
 
     assert not first.cached and again.cached
@@ -41,13 +41,14 @@ def test_a_repeated_question_is_answered_from_the_cache(built, dataset, embedder
 def test_every_request_is_logged_in_that_day_s_file(built, dataset, searcher, matcher, tmp_path):
     question = dataset.questions[1].question
     with closing(cache.connect(tmp_path / "cache.sqlite")) as conn:
-        ask(question, searcher, matcher, conn, tmp_path / "logs", NOW, built.registry)
-        ask(question, searcher, matcher, conn, tmp_path / "logs", NOW + timedelta(days=1), built.registry)
+        ask(question, searcher, matcher, conn, tmp_path / "logs", NOW, built.registry, tmp_path / "log-keys.json")
+        ask(question, searcher, matcher, conn, tmp_path / "logs", NOW + timedelta(days=1), built.registry, tmp_path / "log-keys.json")
 
     today = log_file(tmp_path / "logs", NOW).read_text(encoding="utf-8").splitlines()
     tomorrow = log_file(tmp_path / "logs", NOW + timedelta(days=1)).read_text(encoding="utf-8")
-    line = json.loads(today[0])
     assert len(today) == 1 and json.loads(tomorrow)["cached"] is True
+    keys = {k.key_id: k.secret for k in log_keys.load(tmp_path / "log-keys.json").values()}
+    line = next(logs.read(tmp_path / "logs", keys))
     assert line["query"] == question and line["ts"] == NOW.isoformat()
     assert line["snippet"] and len(line["chunk_ids"]) == 5
 
@@ -64,7 +65,7 @@ def test_a_cached_answer_is_tagged_with_whoever_it_draws_on(built, dataset, sear
     customers = {c.subject_id: c for c in dataset.customers}
     q = next(q for q in dataset.questions if customers[q.subject_ids[0]].full_name in q.question)
     with closing(cache.connect(tmp_path / "cache.sqlite")) as conn:
-        answer = ask(q.question, searcher, matcher, conn, tmp_path / "logs", NOW, built.registry)
+        answer = ask(q.question, searcher, matcher, conn, tmp_path / "logs", NOW, built.registry, tmp_path / "log-keys.json")
         entry = cache.lookup(conn, cache.key(q.question))
     retrieved = {s for c in answer.chunk_ids for s in searcher.subjects(c)}
     assert set(entry.subject_ids) == retrieved | set(matcher.find(q.question))
@@ -89,6 +90,21 @@ def test_a_question_is_tagged_with_whoever_it_names_even_if_none_of_their_chunks
     )
     question = f"Why is the account on {person.mobile} still limited?"
     with closing(cache.connect(tmp_path / "cache.sqlite")) as conn:
-        ask(question, others_only, matcher, conn, tmp_path / "logs", NOW, built.registry)
+        ask(question, others_only, matcher, conn, tmp_path / "logs", NOW, built.registry, tmp_path / "log-keys.json")
         entry = cache.lookup(conn, cache.key(question))
     assert person.subject_id in entry.subject_ids
+
+
+def test_a_log_line_is_locked_by_everyone_its_answer_draws_on_not_only_who_it_names(
+    built, dataset, searcher, matcher, tmp_path
+):
+    def drawn_on(question):
+        return {s for c in searcher.search(question)[0] for s in searcher.subjects(c)}
+
+    question = next(q.question for q in dataset.questions if drawn_on(q.question) - set(matcher.find(q.question)))
+    with closing(cache.connect(tmp_path / "cache.sqlite")) as conn:
+        ask(question, searcher, matcher, conn, tmp_path / "logs", NOW, built.registry, tmp_path / "log-keys.json")
+    line = json.loads(log_file(tmp_path / "logs", NOW).read_text(encoding="utf-8"))
+    keys = log_keys.load(tmp_path / "log-keys.json")
+    everyone = drawn_on(question) | set(matcher.find(question))
+    assert set(line["shares"]) == {keys[s].key_id for s in everyone}

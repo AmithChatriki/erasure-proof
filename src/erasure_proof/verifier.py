@@ -23,6 +23,11 @@ of every LanceDB table is checked out and probed the same way, as a store of
 its own named `<table>@v<n>`: a deleted row stays one checkout away until the
 version is pruned, and a tag keeps a version for good. The verifier finds
 those versions itself rather than trusting the eraser to say they are gone.
+A request log line is read with the log keys kept beside the data folder,
+since anyone holding those keys can read it: the person is gone from the
+logs only once no key left opens a line about them. A line no key opens is
+searched as the ciphertext it is.
+
 SQLite free pages, vectors and backups are not searched yet. Those probes are
 later changes, each measured on its own.
 
@@ -30,6 +35,7 @@ Every store is opened read-only and no probe goes through the ask path, so
 verifying writes nothing back.
 """
 
+import json
 import re
 import sqlite3
 from collections import Counter
@@ -41,7 +47,9 @@ from pathlib import Path
 import lancedb
 import pyarrow as pa
 
+from erasure_proof import log_keys, logs
 from erasure_proof.matcher import mobile_pattern, normalise, prepare, words_pattern
+from erasure_proof.paths import DataPaths
 from erasure_proof.people import Customer
 
 SQLITE_HEADER = b"SQLite format 3\x00"
@@ -147,6 +155,7 @@ def verify(root: Path, person: Customer, others: list[Customer]) -> Findings:
 
 def records(root: Path) -> Iterator[Record]:
     """Every record under `root`, discovered from the folder itself."""
+    keys = {k.key_id: k.secret for k in log_keys.load(DataPaths(root).log_keys).values()}
     for path in sorted(root.rglob("*")):
         if any(part.endswith(".lance") for part in path.relative_to(root).parent.parts):
             continue
@@ -162,10 +171,23 @@ def records(root: Path) -> Iterator[Record]:
             text = path.read_bytes().decode("utf-8", errors="replace")
             if path.suffix == ".jsonl":
                 for line in text.splitlines():
-                    yield Record(store, line, None)
+                    yield Record(store, _readable(line, keys), None)
             else:
                 # A whole file is one document, named like a ticket's doc_id.
                 yield Record(store, text, path.stem)
+
+
+def _readable(line: str, keys: dict[str, bytes]) -> str:
+    """A JSON line as the key holders can read it: decrypted where the log keys open it."""
+    try:
+        parsed = json.loads(line)
+    except json.JSONDecodeError:
+        # Any file under data/ is searched, including one that is not JSON.
+        return line
+    if not isinstance(parsed, dict) or "sealed" not in parsed:
+        return line
+    opened = logs.open_line(parsed, keys)
+    return line if opened is None else json.dumps(opened, ensure_ascii=False)
 
 
 def _lance_records(path: Path, store: str) -> Iterator[Record]:
