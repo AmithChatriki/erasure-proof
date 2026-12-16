@@ -104,7 +104,7 @@ def run_batch(s: Stack, seed: int, segment: str, split: str, tagged: bool, picks
     timings, erasures = {}, {}
     for p in picks:
         wall, cpu = time.perf_counter(), time.process_time()
-        erasures[p.subject_id] = erase(paths, p.subject_id)
+        erasures[p.subject_id] = erase(paths, p.subject_id, s.embedder)
         timings[p.subject_id] = (time.perf_counter() - wall, time.process_time() - cpu)
 
     if segment == "during_ingest":

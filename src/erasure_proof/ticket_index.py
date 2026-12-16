@@ -21,8 +21,12 @@ from erasure_proof.matcher import SubjectMatcher
 
 def ticket_subjects(directory: Path) -> dict[str, tuple[str, ...]]:
     """doc_id to the subject_ids listed in each ticket's front matter."""
+    return files_subjects(sorted(directory.glob("*.md")))
+
+
+def files_subjects(paths: list[Path]) -> dict[str, tuple[str, ...]]:
     subjects = {}
-    for path in sorted(directory.glob("*.md")):
+    for path in paths:
         match = FRONT_MATTER.match(path.read_text(encoding="utf-8"))
         meta = yaml.safe_load(match.group(1)) if match else None
         if meta and "doc_id" in meta:
@@ -54,6 +58,28 @@ def plan_index_update(
     subjects, such as help-centre articles, get no tags.
     """
     operations = plan_update(current_versions(index.records()), corpus, embedder)
+    return _tag_all(operations, subjects, matcher)
+
+
+def plan_documents_update(
+    index: Index,
+    documents: dict[str, Document],
+    subjects: dict[str, tuple[str, ...]],
+    embedder: Embedder,
+    matcher: SubjectMatcher,
+) -> list[Operation]:
+    """The same plan for these documents alone, leaving the rest of the index as it is.
+
+    plan_update deletes every indexed document missing from the corpus it is
+    given, so the indexed versions it sees are narrowed to the same documents.
+    """
+    indexed = {d: v for d, v in current_versions(index.records()).items() if d in documents}
+    return _tag_all(plan_update(indexed, documents, embedder), subjects, matcher)
+
+
+def _tag_all(
+    operations: list[Operation], subjects: dict[str, tuple[str, ...]], matcher: SubjectMatcher
+) -> list[Operation]:
     return [_tagged(op, subjects, matcher) if isinstance(op, AddChunks) else op for op in operations]
 
 

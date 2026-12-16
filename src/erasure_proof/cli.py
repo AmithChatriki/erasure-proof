@@ -55,8 +55,10 @@ def main() -> None:
         # The probes need the person's identifiers, and v0 deletes the
         # registry row, so they are read before erasing.
         customers = load_customers(paths.registry)
+        # Shared tickets are redacted and indexed again, with the model the index was built with.
+        embedder = SentenceTransformerEmbedder(read_pin("primary", args.models_lock))
         try:
-            erased = erase(paths, args.subject_id)
+            erased = erase(paths, args.subject_id, embedder)
         except (ValueError, UnknownSubject) as refused:
             parser.exit(1, f"erase refused: {refused}\n")
         person = next(c for c in customers if c.subject_id == args.subject_id)
