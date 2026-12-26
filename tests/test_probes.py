@@ -92,3 +92,16 @@ def test_a_vector_of_another_width_is_not_checked(served_copy, dataset, plain, e
         conn.execute("INSERT INTO other_model VALUES (?)", (bytes(4 * (embedder.dims + 1)),))
     found = verify(served_copy.root, plain, dataset.customers, embedder)
     assert "sqlite:cache.sqlite/other_model vectors" not in found.stores
+
+
+class _ProtocolOnly:
+    """An embedder with only what retrieval-ci's Embedder protocol promises, as the pinned model has."""
+
+    def __init__(self, inner):
+        self.model_id = inner.model_id
+        self.embed = inner.embed
+
+
+def test_the_vector_check_needs_only_the_embedder_protocol(served_copy, dataset, plain, embedder):
+    found = verify(served_copy.root, plain, dataset.customers, _ProtocolOnly(embedder))
+    assert f"{CHUNKS} vectors" in found.stores

@@ -1,0 +1,62 @@
+name: Evaluate
+
+# The full evaluation with the pinned embedding model: three seeds, every
+# segment. It takes far longer than the tests, so it runs only when asked:
+# by adding the `evaluate` label to a pull request, or by hand from the
+# Actions tab. The results come back as an artifact to commit.
+on:
+  pull_request:
+    types: [labeled]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evaluate:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'evaluate'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The head commit, so the results name the code that produced them.
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      # The help-centre corpus and its labelled questions, at the commit
+      # pyproject.toml pins, for the control questions.
+      - uses: actions/checkout@v7
+        with:
+          repository: AmithChatriki/retrieval-ci
+          ref: a599b64bb346afdfac1d18d22e0f3933696974fa
+          path: retrieval-ci
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e .
+
+      # The model is pinned to a revision in models.lock.json, so the cache
+      # key follows that file.
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/huggingface
+          key: hf-${{ hashFiles('models.lock.json') }}
+
+      - name: Evaluate
+        run: >
+          python -m erasure_proof.evaluate --seeds 7 8 9 --out eval/results
+          --help-centre retrieval-ci/corpus
+          --help-questions retrieval-ci/eval/labels/questions.jsonl
+          --record "Full evaluation with the pinned embedding model, run on GitHub Actions"
+          --kept "Pending review"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: eval-results
+          path: eval/results/

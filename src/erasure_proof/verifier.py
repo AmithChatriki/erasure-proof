@@ -248,7 +248,8 @@ def unexplained_vectors(root: Path, embedder: Embedder) -> Counter[str]:
 
     Every store holding a vector is a key, so a store with none unexplained counts 0.
     """
-    rows = list(_vectors(root, embedder.dims))
+    # retrieval-ci's Embedder protocol has no width, so it is read off one vector.
+    rows = list(_vectors(root, embedder.embed(["width"]).shape[1]))
     # Try each row's longest string first, since that is usually what was
     # embedded, and embed in batches: one call per round, not one per row.
     candidates = [sorted(texts, key=len, reverse=True) for _, _, texts in rows]
