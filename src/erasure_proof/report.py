@@ -152,7 +152,7 @@ def write(batches: list[Batch], out: Path, *, model_id: str, help_centre: bool, 
         headline(batches),
         "",
         f"Run {date.today().isoformat()} on commit {commit()}, seeds {', '.join(map(str, seeds))}, "
-        f"embedding model `{model_id}`. {_model_note(model_id)} {_sqlite_note()}",
+        f"embedding model `{model_id}`. " + " ".join(n for n in (_model_note(model_id), _sqlite_note()) if n),
         "",
         "Each row is the segment's worst seed, named in its second column. A record counts as left when "
         "the oracle finds it. The stores the eraser answers for are the ones it registers, the registry, "

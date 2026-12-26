@@ -127,3 +127,10 @@ def test_a_registry_row_kept_for_review_is_held_not_left():
     # A complete erasure deletes the row, so one still there is left behind.
     assert outcome(left=left, complete=True).left_registered == 2
     assert report.row(batch([held, outcome()])).held == 2
+
+
+def test_the_run_line_names_the_model_without_a_gap_when_it_has_no_note(tmp_path):
+    batches = [batch([outcome(split=split)], segment=segment, split=split) for segment in report.SEGMENTS for split in ("dev", "held_out")]
+    report.write(batches, tmp_path, model_id="sentence-transformers/all-MiniLM-L6-v2@x", help_centre=False, wall_seconds=1.0)
+    run = next(line for line in (tmp_path / "latest.md").read_text().splitlines() if line.startswith("Run "))
+    assert "`. This SQLite build" in run
