@@ -23,12 +23,13 @@ from pathlib import Path
 from retrieval_ci.embedding import SentenceTransformerEmbedder, read_pin
 from retrieval_ci.index import LanceIndex
 
-from erasure_proof import backup, cache, stack
+from erasure_proof import backup, cache, ledger, stack
 from erasure_proof.ask import Searcher, ask
 from erasure_proof.eraser import UnknownSubject, erase
 from erasure_proof.matcher import SubjectMatcher
 from erasure_proof.paths import DataPaths
 from erasure_proof.registry import load_customers
+from erasure_proof.restore import restore
 from erasure_proof.verifier import verify
 
 
@@ -47,6 +48,9 @@ def main() -> None:
     backup_cmd.add_argument("--backups", type=Path, default=Path("backups"))
     erase_cmd = commands.add_parser("erase")
     erase_cmd.add_argument("subject_id")
+    erase_cmd.add_argument("--operator", required=True, help="who asked for the erasure, for the ledger")
+    restore_cmd = commands.add_parser("restore")
+    restore_cmd.add_argument("archive", type=Path)
     args = parser.parse_args()
 
     paths = DataPaths(args.data)
@@ -58,11 +62,13 @@ def main() -> None:
         # Shared tickets are redacted and indexed again, with the model the index was built with.
         embedder = SentenceTransformerEmbedder(read_pin("primary", args.models_lock))
         try:
-            erased = erase(paths, args.subject_id, embedder)
+            erased = erase(paths, args.subject_id, embedder, operator=args.operator)
         except (ValueError, UnknownSubject) as refused:
             parser.exit(1, f"erase refused: {refused}\n")
         person = next(c for c in customers if c.subject_id == args.subject_id)
         findings = verify(paths.root, person, customers, embedder)
+        # A tagged version holds them too, though the verifier may count it under the table.
+        ledger.record_verdict(paths, erased.request_id, [*findings.open_stores, *erased.compaction.kept_by_tags])
         report = {
             "erased": erased.deleted,
             "versions_pruned": erased.compaction.versions_pruned,
@@ -91,6 +97,9 @@ def main() -> None:
         )
     elif args.command == "traffic":
         print(f"{stack.traffic(paths, embedder, datetime.now(UTC))} questions asked")
+    elif args.command == "restore":
+        again = restore(args.archive, paths, embedder)
+        print(f"restored {args.archive}; erased {len(again)} people again from the ledger")
     else:
         searcher = Searcher(LanceIndex(paths.index).records(), embedder)
         matcher = SubjectMatcher(load_customers(paths.registry))

@@ -24,7 +24,7 @@ from pathlib import Path
 from retrieval_ci.embedding import Embedder, SentenceTransformerEmbedder, read_pin
 from retrieval_ci.index import LanceIndex
 
-from erasure_proof import backup, report, stack
+from erasure_proof import backup, ledger, report, stack
 from erasure_proof.ask import Searcher
 from erasure_proof.eraser import Erasure, erase
 from erasure_proof.generate import DataSet, generate, write
@@ -34,7 +34,8 @@ from erasure_proof.oracle import collateral as lost_records
 from erasure_proof.paths import DataPaths
 from erasure_proof.people import Customer
 from erasure_proof.results import Batch, Outcome
-from erasure_proof.scenarios import edit_ticket, restore, tag_index
+from erasure_proof.restore import restore
+from erasure_proof.scenarios import edit_ticket, tag_index
 from erasure_proof.score import ORACLE_STORE, split_possible, versions_found
 from erasure_proof.segments import Pick, pick
 from erasure_proof.verifier import Findings, verify
@@ -104,14 +105,15 @@ def run_batch(s: Stack, seed: int, segment: str, split: str, tagged: bool, picks
     timings, erasures = {}, {}
     for p in picks:
         wall, cpu = time.perf_counter(), time.process_time()
-        erasures[p.subject_id] = erase(paths, p.subject_id, s.embedder)
+        erasures[p.subject_id] = erase(paths, p.subject_id, s.embedder, operator="evaluation")
         timings[p.subject_id] = (time.perf_counter() - wall, time.process_time() - cpu)
 
     if segment == "during_ingest":
         # The ingest run planned before the erasure lands after it, through the freeze.
         stack.apply_ingest(paths, pending)
     elif segment == "backup_restore":
-        restore(pending, paths)
+        # The operator restores as the service does: data/ from the archive, then the ledger replayed.
+        restore(pending, paths, s.embedder)
 
     after = s.oracle.census(paths, backups)
     found_after = {name: _found(paths, s.embedder, qs) for name, qs in controls.items()}
@@ -164,6 +166,7 @@ def _outcome(
     files = _fingerprint(paths.root)
     wall, cpu = time.perf_counter(), time.process_time()
     findings = verify(paths.root, person, kept, embedder)
+    ledger.record_verdict(paths, erasure.request_id, [*findings.open_stores, *erasure.compaction.kept_by_tags])
     seconds = erase_time[0] + time.perf_counter() - wall
     cpu_seconds = erase_time[1] + time.process_time() - cpu
     leaked = _fingerprint(paths.root) != files

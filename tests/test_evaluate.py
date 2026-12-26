@@ -45,13 +45,13 @@ def test_an_ingest_planned_before_the_erasure_is_refused_by_the_freeze(stack_, p
     assert "tickets" not in o.left and "chunks" not in o.left
 
 
-def test_restoring_last_nights_backup_brings_the_person_back(stack_, plain, tmp_path):
+def test_restoring_last_nights_backup_replays_the_ledger_and_erases_them_again(stack_, plain, tmp_path):
     batch = run(stack_, "backup_restore", [plain.subject_id], tmp_path)
     [o] = batch.outcomes
-    # The archive is counted once, apart from what is back under data/.
+    # The archive still holds them and is counted once, apart from data/,
+    # which the replay erased again.
     assert o.in_backups == 1 and "backups" not in o.left
-    assert o.left["registry"] == 1 and o.left["tickets"] > 0
-    assert o.confirmed > 0
+    assert not {"registry", "tickets", "chunks", "cache", "logs", "eval_questions"} & set(o.left)
 
 
 def test_a_tagged_snapshot_is_reported_but_not_gated(stack_, plain, tmp_path):
@@ -75,5 +75,5 @@ def test_retained_customers_questions_are_the_controls(stack_, dataset, plain, t
 
 def test_a_kept_tag_makes_a_clean_search_incomplete():
     clean = Findings(("files:tickets",), Counter(), Counter(), Counter())
-    assert verdict(clean, Erasure({}, Compaction(1, (), 0.1)))
-    assert not verdict(clean, Erasure({}, Compaction(1, ("audit (version 3)",), 0.1)))
+    assert verdict(clean, Erasure({}, Compaction(1, (), 0.1), 1))
+    assert not verdict(clean, Erasure({}, Compaction(1, ("audit (version 3)",), 0.1), 1))

@@ -17,6 +17,11 @@ data/
 backups/
 # The generator's answer key: every customer and where they were written.
 truth/
+# Kept beside data/ so backups never hold them: the request log keys, the
+# erasure ledger and its key.
+/log-keys.json
+/erasure-ledger.sqlite
+/ledger-key
 
 # Editor and OS
 .vscode/
