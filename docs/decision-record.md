@@ -52,4 +52,4 @@ Deleting the source row leaves all of these behind, and nothing errors. An erasu
 - With the unregistered summaries table in place, no erasure in the evaluation closes complete: every registry row is held for review, by design.
 - Erased data stays in backup archives until they age out after 30 days. A restore runs the ledger replay itself, so the person never comes back into a running service.
 - The verifier shows that its probes found nothing. It cannot show that nothing exists: a mention that shares no identifier with the person is out of its reach, and the README says so.
-- Checking every stored vector means embedding every row again on each verify. On the hashing embedder that took p95 from 0.63 s to 0.88 s; with the pinned model it will cost more, and caching embeddings by content hash would bring it back down.
+- Checking every stored vector means embedding every row again on each verify. On the hashing embedder that took p95 from 0.63 s to 0.88 s. With the pinned model on a GitHub runner, erase plus verify takes 1.98 s at p95 and 1.58 CPU-seconds; caching embeddings by content hash would bring it back down.
