@@ -2,16 +2,12 @@
 
 Some segments need the stack in a particular state: a ticket edited so that
 retired rows and earlier table versions exist, a version tagged so that
-pruning cannot remove it, or a backup restored over the erased data. Each is
+pruning cannot remove it. Each is
 a plain operation on the data folder, written the way the service itself
 would do it.
 """
 
 import re
-import shutil
-import tarfile
-import tempfile
-from pathlib import Path
 
 import lancedb
 from retrieval_ci.index import TABLE
@@ -36,10 +32,3 @@ def tag_index(paths: DataPaths, tag: str) -> int:
     table.tags.create(tag, table.version)
     return table.version
 
-
-def restore(archive: Path, paths: DataPaths) -> None:
-    """Replace the data folder with the one inside a nightly archive."""
-    with tempfile.TemporaryDirectory() as scratch, tarfile.open(archive) as tar:
-        tar.extractall(scratch, filter="data")
-        shutil.rmtree(paths.root)
-        shutil.move(Path(scratch) / "data", paths.root)

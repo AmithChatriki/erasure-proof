@@ -48,10 +48,11 @@ def reindex(paths: DataPaths, embedder: Embedder, help_centre: Path | None = Non
 
 
 def copy(source: DataPaths, target: DataPaths) -> None:
-    """Copy a deployment: the data folder and the log keys kept beside it."""
+    """Copy a deployment: the data folder and what is kept beside it."""
     shutil.copytree(source.root, target.root)
-    if source.log_keys.exists():
-        shutil.copy2(source.log_keys, target.log_keys)
+    for path, copy in zip(source.beside, target.beside):
+        if path.exists():
+            shutil.copy2(path, copy)
 
 
 def apply_ingest(paths: DataPaths, operations: list[Operation]) -> tuple[str, ...]:

@@ -41,3 +41,17 @@ class DataPaths:
         # Beside data/, not in it: the nightly backup archives data/, and an
         # archive must not hold the keys to its own logs (log_keys.py).
         return self.root.parent / "log-keys.json"
+
+    @property
+    def ledger(self) -> Path:
+        # Beside data/ for the same reason: a restore must not roll it back.
+        return self.root.parent / "erasure-ledger.sqlite"
+
+    @property
+    def ledger_key(self) -> Path:
+        return self.root.parent / "ledger-key"
+
+    @property
+    def beside(self) -> tuple[Path, ...]:
+        """What a deployment keeps next to data/ rather than in it."""
+        return (self.log_keys, self.ledger, self.ledger_key)

@@ -25,14 +25,14 @@ import warnings
 from collections.abc import Callable
 from contextlib import closing
 from dataclasses import dataclass
-from datetime import timedelta
+from datetime import UTC, datetime, timedelta
 
 import lancedb
 from retrieval_ci.corpus import parse_document
 from retrieval_ci.embedding import Embedder
 from retrieval_ci.index import TABLE, LanceIndex
 
-from erasure_proof import cache, freeze, log_keys
+from erasure_proof import cache, freeze, ledger, log_keys
 from erasure_proof.matcher import SubjectMatcher
 from erasure_proof.paths import DataPaths
 from erasure_proof.people import Customer
@@ -159,6 +159,8 @@ class Erasure:
     # Records each registered store deleted. For logs, the keys removed.
     deleted: dict[str, int]
     compaction: Compaction
+    # The ledger row, where the verifier's verdict goes.
+    request_id: int
 
 
 def compact(data: DataPaths) -> Compaction:
@@ -195,16 +197,23 @@ def compact(data: DataPaths) -> Compaction:
     return Compaction(pruned, kept, time.perf_counter() - started)
 
 
-def erase(data: DataPaths, subject_id: str, embedder: Embedder) -> Erasure:
-    """Erase one person: delete from each registered store, then compact."""
+def erase(data: DataPaths, subject_id: str, embedder: Embedder, operator: str = "not given") -> Erasure:
+    """Erase one person: delete from each registered store, then compact.
+
+    The ledger row goes in first, so a crash partway still leaves a request
+    that a restore will replay.
+    """
     if not SUBJECT_ID.fullmatch(subject_id):
         raise ValueError(f"{subject_id!r} is not a subject_id")
     customers = load_customers(data.registry)
     person = next((c for c in customers if c.subject_id == subject_id), None)
     if person is None:
         raise UnknownSubject(f"{subject_id} is not in the registry")
+    request_id = ledger.open_request(data, subject_id, operator, datetime.now(UTC))
     # Before any store: from here on, a write that tags them is refused.
     freeze.mark_erasing(data.registry, subject_id)
     target = Target(person, SubjectMatcher(customers), embedder)
     deleted = {store: step(data, target) for store, step in REGISTERED}
-    return Erasure(deleted, compact(data))
+    compaction = compact(data)
+    ledger.finish_request(data, request_id, deleted, datetime.now(UTC))
+    return Erasure(deleted, compaction, request_id)

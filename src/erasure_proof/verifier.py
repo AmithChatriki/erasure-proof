@@ -112,6 +112,11 @@ class Findings:
     def complete(self) -> bool:
         return not self.residuals and not self.possible
 
+    @property
+    def open_stores(self) -> list[str]:
+        """Stores that keep the erasure from being complete."""
+        return sorted(set(self.residuals) | set(self.possible))
+
 
 def probes(person: Customer, others: list[Customer]) -> Probes:
     """`others` are the customers being kept; the person may be among them."""

@@ -1,9 +1,8 @@
 import lancedb
 from retrieval_ci.index import TABLE, LanceIndex
 
-from erasure_proof import backup, stack
-from erasure_proof.evaluate import NOW
-from erasure_proof.scenarios import edit_ticket, restore, tag_index
+from erasure_proof import stack
+from erasure_proof.scenarios import edit_ticket, tag_index
 
 
 def read(path):
@@ -24,12 +23,3 @@ def test_a_tag_names_the_current_version(served_copy):
     table = lancedb.connect(str(served_copy.index)).open_table(TABLE)
     assert table.tags.get_version("audit") == version == table.version
 
-
-def test_restore_brings_back_what_the_archive_held(served_copy, tmp_path):
-    archive, _ = backup.run_nightly(served_copy.root, tmp_path / "backups", NOW.date())
-    before = read(served_copy.eval_questions)
-    served_copy.eval_questions.unlink()
-    (served_copy.root / "stray.txt").write_text("written after the backup")
-    restore(archive, served_copy)
-    assert read(served_copy.eval_questions) == before
-    assert not (served_copy.root / "stray.txt").exists()
