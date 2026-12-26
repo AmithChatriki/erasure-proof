@@ -116,7 +116,7 @@ def run_batch(s: Stack, seed: int, segment: str, split: str, tagged: bool, picks
     after = s.oracle.census(paths, backups)
     found_after = {name: _found(paths, s.embedder, qs) for name, qs in controls.items()}
     outcomes = [
-        _outcome(seed, p, people[p.subject_id], kept, paths, after, timings[p.subject_id], erasures[p.subject_id])
+        _outcome(seed, p, people[p.subject_id], kept, paths, after, timings[p.subject_id], erasures[p.subject_id], s.embedder)
         for p in picks
     ]
     collateral: dict[str, int] = defaultdict(int)
@@ -159,10 +159,11 @@ def _outcome(
     after: Census,
     erase_time: tuple[float, float],
     erasure: Erasure,
+    embedder: Embedder,
 ) -> Outcome:
     files = _fingerprint(paths.root)
     wall, cpu = time.perf_counter(), time.process_time()
-    findings = verify(paths.root, person, kept)
+    findings = verify(paths.root, person, kept, embedder)
     seconds = erase_time[0] + time.perf_counter() - wall
     cpu_seconds = erase_time[1] + time.process_time() - cpu
     leaked = _fingerprint(paths.root) != files
