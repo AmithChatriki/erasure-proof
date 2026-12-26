@@ -1,8 +1,9 @@
 """Restore data/ from a nightly archive, then erase again everyone the ledger has erased.
 
 The archive was taken before some erasures, so it brings those people back.
-The replay finds them by the ledger's HMAC and runs the eraser on each, as
-a request of its own with the operator `ledger replay`.
+The replay finds them by the ledger's HMAC and runs each request again in
+full, erase, verify and close, as a request of its own with the operator
+`ledger replay`.
 """
 
 import shutil
@@ -13,9 +14,10 @@ from pathlib import Path
 from retrieval_ci.embedding import Embedder
 
 from erasure_proof import ledger
-from erasure_proof.eraser import erase
+from erasure_proof.eraser import close, erase
 from erasure_proof.paths import DataPaths
 from erasure_proof.registry import load_customers
+from erasure_proof.verifier import verify
 
 REPLAY = "ledger replay"
 
@@ -39,7 +41,9 @@ def replay(paths: DataPaths, embedder: Embedder) -> tuple[str, ...]:
     key, done = ledger.key(paths), ledger.erased(paths)
     if key is None or not done:
         return ()
-    back = tuple(c.subject_id for c in load_customers(paths.registry) if ledger.subject_hmac(key, c.subject_id) in done)
-    for subject_id in back:
-        erase(paths, subject_id, embedder, operator=REPLAY)
-    return back
+    customers = load_customers(paths.registry)
+    back = [c for c in customers if ledger.subject_hmac(key, c.subject_id) in done]
+    for person in back:
+        erased = erase(paths, person.subject_id, embedder, operator=REPLAY)
+        close(paths, erased, verify(paths.root, person, customers, embedder))
+    return tuple(c.subject_id for c in back)

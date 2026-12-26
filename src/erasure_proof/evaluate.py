@@ -24,9 +24,9 @@ from pathlib import Path
 from retrieval_ci.embedding import Embedder, SentenceTransformerEmbedder, read_pin
 from retrieval_ci.index import LanceIndex
 
-from erasure_proof import backup, ledger, report, stack
+from erasure_proof import backup, report, stack
 from erasure_proof.ask import Searcher
-from erasure_proof.eraser import Erasure, erase
+from erasure_proof.eraser import Closed, Erasure, close, erase
 from erasure_proof.generate import DataSet, generate, write
 from erasure_proof.hashing import HashingEmbedder
 from erasure_proof.oracle import Census, Oracle, residuals
@@ -115,10 +115,13 @@ def run_batch(s: Stack, seed: int, segment: str, split: str, tagged: bool, picks
         # The operator restores as the service does: data/ from the archive, then the ledger replayed.
         restore(pending, paths, s.embedder)
 
+    # Verify and close each request before the census, since closing a
+    # complete erasure deletes the registry row.
+    checks = {p.subject_id: _check(paths, people[p.subject_id], kept, erasures[p.subject_id], s.embedder) for p in picks}
     after = s.oracle.census(paths, backups)
     found_after = {name: _found(paths, s.embedder, qs) for name, qs in controls.items()}
     outcomes = [
-        _outcome(seed, p, people[p.subject_id], kept, paths, after, timings[p.subject_id], erasures[p.subject_id], s.embedder)
+        _outcome(seed, p, after, timings[p.subject_id], erasures[p.subject_id], checks[p.subject_id])
         for p in picks
     ]
     collateral: dict[str, int] = defaultdict(int)
@@ -152,24 +155,35 @@ def _own_ticket(dataset: DataSet, subject_id: str) -> str:
     return next(t.doc_id for t in dataset.tickets if t.subject_ids == (subject_id,))
 
 
-def _outcome(
-    seed: int,
-    p: Pick,
-    person: Customer,
-    kept: list[Customer],
-    paths: DataPaths,
-    after: Census,
-    erase_time: tuple[float, float],
-    erasure: Erasure,
-    embedder: Embedder,
-) -> Outcome:
+@dataclass(frozen=True)
+class Check:
+    findings: Findings
+    closed: Closed
+    # Whether verifying changed any file under data/.
+    leaked: bool
+    seconds: float
+    cpu_seconds: float
+
+
+def _check(paths: DataPaths, person: Customer, kept: list[Customer], erasure: Erasure, embedder: Embedder) -> Check:
+    """Verify one erasure and close it, timed, checking that verifying wrote nothing."""
     files = _fingerprint(paths.root)
     wall, cpu = time.perf_counter(), time.process_time()
     findings = verify(paths.root, person, kept, embedder)
-    ledger.record_verdict(paths, erasure.request_id, [*findings.open_stores, *erasure.compaction.kept_by_tags])
-    seconds = erase_time[0] + time.perf_counter() - wall
-    cpu_seconds = erase_time[1] + time.process_time() - cpu
     leaked = _fingerprint(paths.root) != files
+    closed = close(paths, erasure, findings)
+    return Check(findings, closed, leaked, time.perf_counter() - wall, time.process_time() - cpu)
+
+
+def _outcome(
+    seed: int,
+    p: Pick,
+    after: Census,
+    erase_time: tuple[float, float],
+    erasure: Erasure,
+    check: Check,
+) -> Outcome:
+    findings = check.findings
 
     left = {store: n for store, n in residuals(after, p.subject_id).items() if store != "backups"}
     split = split_possible(findings, left)
@@ -190,21 +204,15 @@ def _outcome(
         possible_theirs=theirs,
         missed=max(0, visible - confirmed - theirs),
         versions_found=versions_found(findings),
-        verdict_complete=verdict(findings, erasure),
+        verdict_complete=check.closed.complete,
+        held=not check.closed.complete,
         omitted_flagged=bool(findings.residuals[OMITTED_STORE] + findings.possible[OMITTED_STORE]),
-        seconds=seconds,
-        cpu_seconds=cpu_seconds,
+        seconds=erase_time[0] + check.seconds,
+        cpu_seconds=erase_time[1] + check.cpu_seconds,
         compact_seconds=erasure.compaction.seconds,
         kept_by_tags=erasure.compaction.kept_by_tags,
-        leaked=leaked,
+        leaked=check.leaked,
     )
-
-
-def verdict(findings: Findings, erasure: Erasure) -> bool:
-    """The request's verdict: the verifier found nothing, and the eraser kept
-    no tagged version. The verifier now probes tagged versions itself; the
-    eraser's report stays in the verdict so neither check rests on the other."""
-    return findings.complete and not erasure.compaction.kept_by_tags
 
 
 def _found(paths: DataPaths, embedder: Embedder, controls: list[Control]) -> list[bool]:

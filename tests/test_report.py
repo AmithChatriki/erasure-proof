@@ -17,6 +17,7 @@ def outcome(seed=7, split="held_out", left=None, tagged=False, complete=False, f
         missed=0,
         versions_found=found,
         verdict_complete=complete,
+        held=not complete,
         omitted_flagged=flagged,
         seconds=0.5,
         cpu_seconds=0.4,
@@ -117,3 +118,12 @@ def test_history_counts_earlier_versions_the_verifier_found(tmp_path):
     held = {"chunks@earlier": 2}
     report.record([batch([outcome(left=held, found=1), outcome(found=0)])], tmp_path, "Change", "Pending review")
     assert "| 1 of 2 |" in (tmp_path / "history.md").read_text()
+
+
+def test_a_registry_row_kept_for_review_is_held_not_left():
+    left = {"registry": 1, "registry.sqlite bytes": 1}
+    held = outcome(left=left)
+    assert held.left_registered == 0 and held.current_records == 0
+    # A complete erasure deletes the row, so one still there is left behind.
+    assert outcome(left=left, complete=True).left_registered == 2
+    assert report.row(batch([held, outcome()])).held == 2

@@ -1,4 +1,5 @@
 import json
+import shutil
 import sqlite3
 import stat
 import tarfile
@@ -14,7 +15,8 @@ from erasure_proof.restore import REPLAY, replay, restore, unpack
 from erasure_proof.results import RECORD_STORES
 from erasure_proof.verifier import verify
 
-RECORDS = {"registry", "tickets", "chunks", "cache", "logs", "eval_questions"}
+# The registry row is not among them: it is held while the erasure is incomplete.
+RECORDS = {"tickets", "chunks", "cache", "logs", "eval_questions"}
 
 
 def _rows(paths):
@@ -76,13 +78,21 @@ def test_a_restore_erases_again_whoever_the_ledger_erased_and_no_one_else(
     # Cached answers and log lines that drew on them go too; those are copies, not records.
     kept = {(store, s): n for (store, s), n in before.items() if store in RECORD_STORES and s != plain.subject_id}
     assert all(after[k] == n for k, n in kept.items())
-    assert [r["operator"] for r in _rows(served_copy)][-1] == REPLAY
+    rows = _rows(served_copy)
+    assert rows[-1]["operator"] == REPLAY and rows[-1]["verdict"].startswith("incomplete")
 
 
-def test_replaying_twice_finds_no_one_the_second_time(served_copy, plain, embedder, tmp_path):
+def test_a_replay_runs_a_held_erasure_again_and_a_closed_one_no_more(served_copy, plain, embedder, tmp_path):
     archive, _ = backup.run_nightly(served_copy.root, tmp_path / "backups", NOW.date())
     erase(served_copy, plain.subject_id, embedder)
-    restore(archive, served_copy, embedder)
+    # The archive brings back the unregistered summaries table too, so the
+    # replayed erasure is incomplete and its row is held.
+    assert restore(archive, served_copy, embedder) == (plain.subject_id,)
+    assert plain.subject_id in {c.subject_id for c in load_customers(served_copy.registry)}
+    # Once the cause is gone, the next replay closes it, and the one after finds no one.
+    shutil.rmtree(served_copy.index / "ticket_summaries.lance")
+    assert replay(served_copy, embedder) == (plain.subject_id,)
+    assert _rows(served_copy)[-1]["verdict"] == "complete"
     assert replay(served_copy, embedder) == ()
     assert plain.subject_id not in {c.subject_id for c in load_customers(served_copy.registry)}
 
