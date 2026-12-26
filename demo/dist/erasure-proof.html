@@ -1290,6 +1290,7 @@ return { BROWSER_STORES, normalise, prepare, SubjectMatcher, parseTicket, REMOVE
 // the recorded Python run and are labelled so.
 
 const DATA = JSON.parse(document.getElementById("demo-data").textContent);
+const REPO = "https://github.com/AmithChatriki/erasure-proof";
 const CUSTOMERS = new Map(DATA.customers.map((c) => [c.subject_id, c]));
 
 // Store names as the verifier reports them, in the order a reader meets them.
@@ -1359,8 +1360,20 @@ function renderPeople() {
 function renderFacts() {
   $("facts").textContent =
     "In the full evaluation, 90 of 90 held-out erasures leave nothing in the stores the eraser answers for, and the verifier flags the store nobody registered every time. The customers are made up.";
-  const model = DATA.meta.model_id;
-  $("build-line").textContent = `Built from seed ${DATA.meta.seed} at commit ${DATA.meta.commit}. Recorded run embedded with ${model}.`;
+  const { seed, commit, model_id: model } = DATA.meta;
+  const link = (href, text) => el("a", { href }, text);
+  // The hashing embedder is this repo's stand-in; any other id is a pinned Hugging Face model as name@revision.
+  const [name, revision] = model.split("@");
+  const embedder = model.startsWith("erasure-proof/hashing")
+    ? [link(`${REPO}/blob/${commit}/src/erasure_proof/hashing.py`, "the stand-in hashing embedder"), ` (${model}), not the pinned model`]
+    : [link(`https://huggingface.co/${name}/tree/${revision}`, name)];
+  $("build-line").replaceChildren(
+    `Built from seed ${seed} at commit `,
+    link(`${REPO}/commit/${commit}`, el("span", { class: "num" }, commit)),
+    ". The recorded run used ",
+    ...embedder,
+    ".",
+  );
 }
 
 function removedCell(key, result) {
