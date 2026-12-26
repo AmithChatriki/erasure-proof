@@ -56,6 +56,14 @@ jobs:
           --record "Full evaluation with the pinned embedding model, run on GitHub Actions"
           --kept "Pending review"
 
+      # The results also go into the log, which can be read where the
+      # artifact cannot be downloaded.
+      - name: Show the results
+        run: |
+          tail -n 1 eval/results/history.md
+          cat eval/results/latest.md
+          cat eval/results/latest.json
+
       - uses: actions/upload-artifact@v7
         with:
           name: eval-results
