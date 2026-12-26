@@ -3,8 +3,8 @@
 The evaluation scores the eraser and the verifier against these counts, so the
 oracle must not share their blind spots. It reads every LanceDB table under
 the index folder and every earlier version of it, every SQLite file both as
-rows and as raw bytes, every log line, every ticket file, the eval questions
-and every backup archive. It decides who a record holds from what the
+rows and as raw bytes, every log line the current log keys can still read,
+every ticket file, the eval questions and every backup archive. It decides who a record holds from what the
 generator wrote, never from subject tags or the matcher.
 
 A record holds a person when it contains their mobile number or email, which
@@ -31,6 +31,7 @@ from pathlib import Path
 
 import lancedb
 
+from erasure_proof import log_keys, logs
 from erasure_proof.generate import DataSet
 from erasure_proof.paths import DataPaths
 
@@ -76,12 +77,17 @@ class Oracle:
         for q in dataset.questions:
             owners = self._question_owners.get(q.question, frozenset())
             self._question_owners[q.question] = owners | frozenset(q.subject_ids)
-        # Archives never change once written, so each is read once.
-        self._archives: dict[tuple[str, int], frozenset[str]] = {}
+        # An archive never changes once written, but its logs go dark as keys
+        # are removed, so each is read once per set of keys.
+        self._archives: dict[tuple[str, int, frozenset[str]], frozenset[str]] = {}
 
     def census(self, data: DataPaths, backups: Path | None = None) -> Census:
+        keys = {k.key_id: k.secret for k in log_keys.load(data.log_keys).values()}
+        return self._census(data, backups, keys)
+
+    def _census(self, data: DataPaths, backups: Path | None, keys: dict[str, bytes]) -> Census:
         counts: Census = Counter()
-        for record in self._records(data):
+        for record in self._records(data, keys):
             for subject_id in self._held(record):
                 counts[record.store, subject_id] += 1
         for table, subjects in self._earlier_versions(data.index):
@@ -89,7 +95,7 @@ class Oracle:
                 counts[f"{table}@earlier", subject_id] += 1
         if backups is not None and backups.exists():
             for archive in sorted(backups.glob("*.tar.gz")):
-                for subject_id in self._archive_subjects(archive):
+                for subject_id in self._archive_subjects(archive, keys):
                     counts["backups", subject_id] += 1
         return counts
 
@@ -104,7 +110,7 @@ class Oracle:
     def _owners_of_doc(self, doc_id: str) -> frozenset[str]:
         return self._doc_owners.get(doc_id, frozenset())
 
-    def _records(self, data: DataPaths) -> Iterator[Record]:
+    def _records(self, data: DataPaths, keys: dict[str, bytes]) -> Iterator[Record]:
         unknown = sorted(p.name for p in data.root.iterdir() if p.name not in KNOWN)
         if unknown:
             raise UnknownStore(f"the oracle does not know how to count {', '.join(unknown)}")
@@ -123,10 +129,10 @@ class Oracle:
                     yield self._answer_record("cache", query, chunk_ids.split(), snippet)
             yield Record("cache.sqlite bytes", _raw(data.cache), frozenset())
 
-        for path in sorted(data.logs.glob("*.jsonl")) if data.logs.exists() else []:
-            for line in path.read_text(encoding="utf-8").splitlines():
-                entry = json.loads(line)
-                yield self._answer_record("logs", entry["query"], entry["chunk_ids"], entry["snippet"])
+        # A line no current key can read holds no one: the ciphertext is all
+        # that is left of it.
+        for entry in logs.read(data.logs, keys):
+            yield self._answer_record("logs", entry["query"], entry["chunk_ids"], entry["snippet"])
 
         for path in sorted(data.tickets.glob("*.md")) if data.tickets.exists() else []:
             yield Record("tickets", path.read_text(encoding="utf-8"), self._owners_of_doc(path.stem))
@@ -162,12 +168,14 @@ class Oracle:
                     for s in self._held(Record(name, _row_text(row), self._owners_of_doc(row.get("doc_id", ""))))
                 }
 
-    def _archive_subjects(self, archive: Path) -> frozenset[str]:
-        key = (archive.name, archive.stat().st_size)
+    def _archive_subjects(self, archive: Path, keys: dict[str, bytes]) -> frozenset[str]:
+        # The live key file, not one beside the extracted copy: an archive
+        # holds data/ only, and its logs are read with the keys that exist now.
+        key = (archive.name, archive.stat().st_size, frozenset(keys))
         if key not in self._archives:
             with tempfile.TemporaryDirectory() as scratch, tarfile.open(archive) as tar:
                 tar.extractall(scratch, filter="data")
-                counts = self.census(DataPaths(Path(scratch) / "data"))
+                counts = self._census(DataPaths(Path(scratch) / "data"), None, keys)
             self._archives[key] = frozenset(subject_id for _, subject_id in counts)
         return self._archives[key]
 

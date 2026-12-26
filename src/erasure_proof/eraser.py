@@ -4,17 +4,16 @@ It deletes the person's own tickets and redacts them from tickets they
 share, which go back into the index as new versions through retrieval-ci's
 update path. Then it deletes every chunk tagged with them in every
 doc_version, retired ones included, every cached answer tagged with them
-(the question names them or a retrieved chunk is theirs), the log lines
-whose question names them, their eval questions and, last, their registry
-row. Then it compacts the chunks table and prunes every earlier version of
+(the question names them or a retrieved chunk is theirs), their log key,
+which leaves every log line written under it unreadable, their eval
+questions and, last, their registry row. Then it compacts the chunks table and prunes every earlier version of
 it, so no checkout can read the deleted rows, and vacuums the SQLite files,
 so their free pages are rewritten.
 
 Before any of that it marks them `erasing` in the registry, and from then
 on an ingest or a cached answer that would tag them is refused (freeze.py).
 
-It does not yet look inside logged answers or handle backups. It has never
-heard of ticket_summaries. Each gap is a later change, measured one at a
+It does not yet handle backups. It has never heard of ticket_summaries. Each gap is a later change, measured one at a
 time.
 """
 
@@ -33,7 +32,7 @@ from retrieval_ci.corpus import parse_document
 from retrieval_ci.embedding import Embedder
 from retrieval_ci.index import TABLE, LanceIndex
 
-from erasure_proof import cache, freeze
+from erasure_proof import cache, freeze, log_keys
 from erasure_proof.matcher import SubjectMatcher
 from erasure_proof.paths import DataPaths
 from erasure_proof.people import Customer
@@ -106,18 +105,13 @@ def erase_cache(data: DataPaths, target: Target) -> int:
 
 
 def erase_logs(data: DataPaths, target: Target) -> int:
-    removed = 0
-    for path in sorted(data.logs.glob("*.jsonl")) if data.logs.exists() else []:
-        lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
-        kept = [
-            line
-            for line in lines
-            if target.person.subject_id not in target.matcher.find(json.loads(line)["query"])
-        ]
-        if len(kept) != len(lines):
-            path.write_text("".join(kept), encoding="utf-8")
-            removed += len(lines) - len(kept)
-    return removed
+    """Remove the person's log key. Returns 1, or 0 if they had none.
+
+    The log files are not touched: every line naming them was encrypted
+    under a share of this key, so without it no one can read those lines,
+    including the copies in backups.
+    """
+    return log_keys.shred(data.log_keys, target.person.subject_id)
 
 
 def erase_eval_questions(data: DataPaths, target: Target) -> int:
@@ -162,7 +156,7 @@ class Compaction:
 
 @dataclass(frozen=True)
 class Erasure:
-    # Records each registered store deleted.
+    # Records each registered store deleted. For logs, the keys removed.
     deleted: dict[str, int]
     compaction: Compaction
 

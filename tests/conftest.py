@@ -1,4 +1,3 @@
-import shutil
 from collections import Counter
 
 import pytest
@@ -41,7 +40,7 @@ def oracle(dataset):
 def served(built, embedder, tmp_path_factory) -> DataPaths:
     """The built stores after every customer eval question went through the ask path."""
     paths = DataPaths(tmp_path_factory.mktemp("served") / "data")
-    shutil.copytree(built.root, paths.root)
+    stack.copy(built, paths)
     stack.traffic(paths, embedder, NOW)
     return paths
 
@@ -49,8 +48,9 @@ def served(built, embedder, tmp_path_factory) -> DataPaths:
 @pytest.fixture
 def served_copy(served, tmp_path) -> DataPaths:
     """A copy of `served` that one test may change."""
-    shutil.copytree(served.root, tmp_path / "data")
-    return DataPaths(tmp_path / "data")
+    copy = DataPaths(tmp_path / "data")
+    stack.copy(served, copy)
+    return copy
 
 
 @pytest.fixture(scope="session")

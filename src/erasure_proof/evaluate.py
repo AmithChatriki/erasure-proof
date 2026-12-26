@@ -84,7 +84,7 @@ def run_seed(seed: int, embedder: Embedder, scratch: Path, help_centre: Path | N
 def run_batch(s: Stack, seed: int, segment: str, split: str, tagged: bool, picks: list[Pick], workdir: Path) -> Batch:
     paths = DataPaths(workdir / "data")
     backups = workdir / "backups"
-    shutil.copytree(s.served.root, paths.root)
+    stack.copy(s.served, paths)
     erased = {p.subject_id for p in picks}
     kept = [c for c in s.dataset.customers if c.subject_id not in erased]
     people = {c.subject_id: c for c in s.dataset.customers}

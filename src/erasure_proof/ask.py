@@ -3,6 +3,7 @@
 This is the path a deployed service runs, and it is why erasure is more than
 deleting chunks. Every question copies a customer's name or number into the
 cache and the log, and every answer copies ticket text into the cached snippet.
+The log keeps that text encrypted under the keys of the customers it names.
 """
 
 import sqlite3
@@ -15,7 +16,7 @@ from retrieval_ci.embedding import Embedder
 from retrieval_ci.records import ChunkRecord
 from retrieval_ci.retrieval import Retriever
 
-from erasure_proof import cache, freeze, logs
+from erasure_proof import cache, freeze, log_keys, logs
 from erasure_proof.matcher import SubjectMatcher
 
 TOP_K = 5
@@ -89,10 +90,13 @@ def ask(
     log_dir: Path,
     now: datetime,
     registry: Path,
+    keys: Path,
 ) -> Answer:
+    live = freeze.live_subjects(registry)
     cached = cache.lookup(conn, cache.key(question))
     if cached is not None:
         answer = Answer(cached.chunk_ids, cached.snippet, cached=True)
+        subjects = set(cached.subject_ids)
     else:
         chunk_ids, vector = searcher.search(question)
         snippet = extract_snippet(searcher.text(chunk_ids[0])) if chunk_ids else ""
@@ -101,9 +105,13 @@ def ask(
         subjects = {s for c in chunk_ids for s in searcher.subjects(c)} | set(matcher.find(question))
         # A searcher loaded before an erasure still holds the person's chunks.
         # The answer goes back, but it is not cached under their name again.
-        if freeze.allowed(subjects, freeze.live_subjects(registry)):
+        if freeze.allowed(subjects, live):
             cache.store(conn, cache.Entry(question, vector, chunk_ids, snippet, tuple(subjects)), now)
         answer = Answer(chunk_ids, snippet, cached=False)
+    # The same customers the cache row is tagged with. A line naming someone
+    # being erased is sealed, since a key issued for them now would outlive
+    # the erasure.
+    readers = log_keys.issue(keys, sorted(subjects)) if freeze.allowed(subjects, live) else None
     logs.append(
         log_dir,
         now,
@@ -113,5 +121,6 @@ def ask(
             "snippet": answer.snippet,
             "cached": answer.cached,
         },
+        readers,
     )
     return answer

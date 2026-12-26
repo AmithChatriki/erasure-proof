@@ -35,3 +35,9 @@ class DataPaths:
     @property
     def logs(self) -> Path:
         return self.root / "logs"
+
+    @property
+    def log_keys(self) -> Path:
+        # Beside data/, not in it: the nightly backup archives data/, and an
+        # archive must not hold the keys to its own logs (log_keys.py).
+        return self.root.parent / "log-keys.json"

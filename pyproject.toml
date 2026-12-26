@@ -10,6 +10,8 @@ dependencies = [
     "numpy>=2.0",
     "pyarrow>=16",
     "pyyaml>=6.0",
+    # AES-GCM for the request logs, whose lines are crypto-shredded on erasure.
+    "cryptography>=44",
     # Pinned because the generated people depend on Faker's name lists.
     "faker==40.69.0",
 ]
