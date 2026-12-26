@@ -196,8 +196,18 @@ def compact(data: DataPaths) -> Compaction:
     return Compaction(pruned, kept, time.perf_counter() - started)
 
 
-def erase(data: DataPaths, subject_id: str, embedder: Embedder, operator: str = "not given") -> Erasure:
+def erase(
+    data: DataPaths,
+    subject_id: str,
+    embedder: Embedder,
+    operator: str = "not given",
+    steps: tuple[tuple[str, Callable[[DataPaths, Target], int]], ...] | None = None,
+) -> Erasure:
     """Erase one person: delete from each registered store, then compact.
+
+    `steps` are the stores it erases, REGISTERED unless given. Only the demo
+    passes more, to show an erasure that closes once the summaries table is
+    registered too.
 
     The ledger row goes in first, so a crash partway still leaves a request
     that a restore will replay.
@@ -212,7 +222,7 @@ def erase(data: DataPaths, subject_id: str, embedder: Embedder, operator: str = 
     # Before any store: from here on, a write that tags them is refused.
     freeze.mark_erasing(data.registry, subject_id)
     target = Target(person, SubjectMatcher(customers), embedder)
-    deleted = {store: step(data, target) for store, step in REGISTERED}
+    deleted = {store: step(data, target) for store, step in (REGISTERED if steps is None else steps)}
     compaction = compact(data)
     ledger.finish_request(data, request_id, deleted, datetime.now(UTC))
     return Erasure(deleted, compaction, request_id, subject_id)

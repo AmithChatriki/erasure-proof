@@ -26,3 +26,6 @@ truth/
 # Editor and OS
 .vscode/
 .DS_Store
+
+# Python state the parity test compares; tests/test_demo.py writes a fresh one.
+demo/data/parity.json
