@@ -17,6 +17,9 @@ ORACLE_STORE = {
     "sqlite:cache.sqlite/responses": "cache",
     "files:logs": "logs",
     "files:eval": "eval_questions",
+    # Whole files as bytes, free pages included.
+    "sqlite:registry.sqlite bytes": "registry.sqlite bytes",
+    "sqlite:cache.sqlite bytes": "cache.sqlite bytes",
 }
 
 

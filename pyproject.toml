@@ -7,6 +7,8 @@ dependencies = [
     # The RAG stack this project erases from, pinned to the commit that added subject_ids.
     "retrieval-ci @ git+https://github.com/AmithChatriki/retrieval-ci@a599b64bb346afdfac1d18d22e0f3933696974fa",
     "lancedb==0.42.1",
+    # The verifier reads Lance data files row by row, deleted rows included.
+    "pylance==15.0.0",
     "numpy>=2.0",
     "pyarrow>=16",
     "pyyaml>=6.0",

@@ -62,7 +62,7 @@ def main() -> None:
         except (ValueError, UnknownSubject) as refused:
             parser.exit(1, f"erase refused: {refused}\n")
         person = next(c for c in customers if c.subject_id == args.subject_id)
-        findings = verify(paths.root, person, customers)
+        findings = verify(paths.root, person, customers, embedder)
         report = {
             "erased": erased.deleted,
             "versions_pruned": erased.compaction.versions_pruned,
