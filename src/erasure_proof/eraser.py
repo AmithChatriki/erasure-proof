@@ -5,16 +5,19 @@ share, which go back into the index as new versions through retrieval-ci's
 update path. Then it deletes every chunk tagged with them in every
 doc_version, retired ones included, every cached answer tagged with them
 (the question names them or a retrieved chunk is theirs), their log key,
-which leaves every log line written under it unreadable, their eval
-questions and, last, their registry row. Then it compacts the chunks table and prunes every earlier version of
-it, so no checkout can read the deleted rows, and vacuums the SQLite files,
-so their free pages are rewritten.
+which leaves every log line written under it unreadable, and their eval
+questions. Then it compacts the chunks table and prunes every earlier
+version of it, so no checkout can read the deleted rows, and vacuums the
+SQLite files, so their free pages are rewritten.
 
 Before any of that it marks them `erasing` in the registry, and from then
 on an ingest or a cached answer that would tag them is refused (freeze.py).
 
-It does not yet handle backups. It has never heard of ticket_summaries. Each gap is a later change, measured one at a
-time.
+The registry row goes last, in `close`, and only once the verifier finds
+the person nowhere else. Until then the row and the freeze stay, so the
+operator can fix the cause and erase again. A backup restored later is
+covered by the ledger (restore.py). The eraser has never heard of
+ticket_summaries.
 """
 
 import json
@@ -39,6 +42,7 @@ from erasure_proof.people import Customer
 from erasure_proof.redaction import redact_ticket
 from erasure_proof.registry import load_customers
 from erasure_proof.ticket_index import files_subjects, plan_documents_update, ticket_subjects
+from erasure_proof.verifier import Findings
 
 # subject_ids go into a LanceDB filter expression. Anything that is not a
 # UUID is refused before it can change the expression.
@@ -123,14 +127,9 @@ def erase_eval_questions(data: DataPaths, target: Target) -> int:
     return len(lines) - len(kept)
 
 
-def erase_registry(data: DataPaths, target: Target) -> int:
-    with closing(sqlite3.connect(data.registry)) as conn, conn:
-        cursor = conn.execute("DELETE FROM customers WHERE subject_id = ?", (target.person.subject_id,))
-    return cursor.rowcount
-
-
 # The stores the eraser knows about, in the order it erases them. The
-# registry goes last because it holds the identifiers the other steps match on.
+# registry is not among them: it holds the identifiers the other steps match
+# on, and its row goes in `close`, once the verifier has found nothing else.
 # A store missing from this list is never touched, which is what the
 # verifier's own discovery exists to catch.
 REGISTERED: tuple[tuple[str, Callable[[DataPaths, Target], int]], ...] = (
@@ -139,7 +138,6 @@ REGISTERED: tuple[tuple[str, Callable[[DataPaths, Target], int]], ...] = (
     ("cache", erase_cache),
     ("logs", erase_logs),
     ("eval_questions", erase_eval_questions),
-    ("registry", erase_registry),
 )
 
 
@@ -161,6 +159,7 @@ class Erasure:
     compaction: Compaction
     # The ledger row, where the verifier's verdict goes.
     request_id: int
+    subject_id: str
 
 
 def compact(data: DataPaths) -> Compaction:
@@ -216,4 +215,32 @@ def erase(data: DataPaths, subject_id: str, embedder: Embedder, operator: str = 
     deleted = {store: step(data, target) for store, step in REGISTERED}
     compaction = compact(data)
     ledger.finish_request(data, request_id, deleted, datetime.now(UTC))
-    return Erasure(deleted, compaction, request_id)
+    return Erasure(deleted, compaction, request_id, subject_id)
+
+
+@dataclass(frozen=True)
+class Closed:
+    # The registry row was deleted: nothing else holds the person.
+    complete: bool
+    # What kept the erasure open: stores the verifier found them in, and tagged versions.
+    open_stores: tuple[str, ...]
+
+
+def close(data: DataPaths, erasure: Erasure, findings: Findings) -> Closed:
+    """Delete the registry row if the verifier found the person nowhere else, and record the verdict.
+
+    The registry holds the person's identifiers until this step, so the
+    verifier always finds them there; its stores do not keep the erasure
+    open. Anything else does, a tagged version included, and then the row
+    and the freeze stay so the operator can retry after fixing the cause.
+    """
+    registry = f"sqlite:{data.registry.relative_to(data.root).as_posix()}"
+    own = {f"{registry}/customers", f"{registry} bytes"}
+    open_stores = (*(s for s in findings.open_stores if s not in own), *erasure.compaction.kept_by_tags)
+    if not open_stores:
+        with closing(sqlite3.connect(data.registry)) as conn:
+            with conn:
+                conn.execute("DELETE FROM customers WHERE subject_id = ?", (erasure.subject_id,))
+            conn.execute("VACUUM")
+    ledger.record_verdict(data, erasure.request_id, list(open_stores))
+    return Closed(not open_stores, open_stores)

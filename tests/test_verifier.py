@@ -107,7 +107,9 @@ def test_after_erasing_a_namesake_the_check_stays_open_until_reviewed(oracle, se
     left = residuals(oracle.census(served_copy), person.subject_id)
     # Without the tickets there is nothing to confirm the summaries by, but
     # they are still the person's, and the check does not pass.
-    assert not findings.residuals and not findings.complete
+    # Only the registry still confirms them, and it keeps its row until the erasure closes.
+    assert set(findings.residuals) <= {"sqlite:registry.sqlite/customers", "sqlite:registry.sqlite bytes"}
+    assert not findings.complete
     split = split_possible(findings, left)
     assert split["lancedb:index/ticket_summaries.lance"].theirs == left["ticket_summaries"]
     assert split["files:tickets"] == PossibleSplit(0, findings.possible["files:tickets"])

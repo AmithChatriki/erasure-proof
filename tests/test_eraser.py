@@ -13,6 +13,10 @@ from erasure_proof.paths import DataPaths
 from erasure_proof.results import RECORD_STORES
 from erasure_proof.scenarios import edit_ticket, tag_index
 
+# The record stores the eraser itself empties. The registry row goes when
+# the erasure closes (test_close.py).
+ERASED = RECORD_STORES - {"registry"}
+
 
 
 @pytest.fixture
@@ -28,7 +32,8 @@ def test_the_report_counts_what_each_store_deleted(data, dataset, plain, embedde
     # The generator writes every ticket as two sections, so two chunks each.
     assert report["chunks"] == 2 * len(tickets)
     assert report["eval_questions"] == len(questions)
-    assert report["registry"] == 1
+    # The registry row is not the eraser's: it goes when the erasure closes.
+    assert "registry" not in report
     # Every question that names them was asked once, so it left one cache row.
     # The cache also loses answers that quote their tickets under other questions.
     named = sum(1 for q in questions if plain.full_name in q.question)
@@ -41,7 +46,8 @@ def test_a_plain_customer_leaves_every_record_store_and_takes_no_one_else(oracle
     before = oracle.census(data)
     erase(data, plain.subject_id, embedder)
     after = oracle.census(data)
-    assert not RECORD_STORES & residuals(after, plain.subject_id).keys()
+    # The registry row stays until the erasure closes (test_close.py).
+    assert not ERASED & residuals(after, plain.subject_id).keys()
     lost = collateral(before, after, erased={plain.subject_id})
     assert not {store for store, _ in lost} & RECORD_STORES
 
@@ -49,7 +55,7 @@ def test_a_plain_customer_leaves_every_record_store_and_takes_no_one_else(oracle
 def test_compaction_leaves_no_earlier_version_or_free_page(oracle, data, plain, embedder):
     erasure = erase(data, plain.subject_id, embedder)
     left = residuals(oracle.census(data), plain.subject_id)
-    assert not {"chunks@earlier", "registry.sqlite bytes", "cache.sqlite bytes"} & left.keys()
+    assert not {"chunks@earlier", "cache.sqlite bytes"} & left.keys()
     assert erasure.compaction.versions_pruned >= 1 and erasure.compaction.kept_by_tags == ()
     # Still no knowledge of the summaries table.
     assert "ticket_summaries" in left
@@ -114,7 +120,7 @@ def test_a_shared_ticket_is_redacted_and_the_other_customer_keeps_it(oracle, dat
     # Cached answers that quoted the ticket go with the sender's tag; the cache refills.
     lost = collateral(before, after, erased={sender})
     assert not {store for store, _ in lost} & RECORD_STORES
-    assert not RECORD_STORES & residuals(after, sender).keys()
+    assert not ERASED & residuals(after, sender).keys()
     assert _ticket_rows(data, ticket.doc_id) == {(2, True, (receiver,))}
 
 
@@ -144,13 +150,12 @@ def test_erasing_both_customers_of_a_shared_ticket_removes_it(oracle, data, data
     # The second erasure finds a ticket that names only them, so it deletes it.
     assert not (data.tickets / f"{ticket.doc_id}.md").exists()
     census = oracle.census(data)
-    assert all(not RECORD_STORES & residuals(census, s).keys() for s in ticket.subject_ids)
+    assert all(not ERASED & residuals(census, s).keys() for s in ticket.subject_ids)
 
 
-def test_an_erased_or_malformed_subject_is_refused(data, plain, embedder):
-    erase(data, plain.subject_id, embedder)
+def test_an_unknown_or_malformed_subject_is_refused(data, embedder):
     with pytest.raises(UnknownSubject):
-        erase(data, plain.subject_id, embedder)
+        erase(data, "00000000-0000-4000-8000-000000000000", embedder)
     with pytest.raises(ValueError, match="not a subject_id"):
         erase(data, "x'] OR true OR array_has_any(subject_ids, ['y", embedder)
 

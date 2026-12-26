@@ -23,9 +23,9 @@ from pathlib import Path
 from retrieval_ci.embedding import SentenceTransformerEmbedder, read_pin
 from retrieval_ci.index import LanceIndex
 
-from erasure_proof import backup, cache, ledger, stack
+from erasure_proof import backup, cache, stack
 from erasure_proof.ask import Searcher, ask
-from erasure_proof.eraser import UnknownSubject, erase
+from erasure_proof.eraser import UnknownSubject, close, erase
 from erasure_proof.matcher import SubjectMatcher
 from erasure_proof.paths import DataPaths
 from erasure_proof.registry import load_customers
@@ -56,8 +56,6 @@ def main() -> None:
     paths = DataPaths(args.data)
     if args.command == "erase":
         # A wrong or already-erased id is an operator mistake, not a crash.
-        # The probes need the person's identifiers, and v0 deletes the
-        # registry row, so they are read before erasing.
         customers = load_customers(paths.registry)
         # Shared tickets are redacted and indexed again, with the model the index was built with.
         embedder = SentenceTransformerEmbedder(read_pin("primary", args.models_lock))
@@ -67,14 +65,16 @@ def main() -> None:
             parser.exit(1, f"erase refused: {refused}\n")
         person = next(c for c in customers if c.subject_id == args.subject_id)
         findings = verify(paths.root, person, customers, embedder)
-        # A tagged version holds them too, though the verifier may count it under the table.
-        ledger.record_verdict(paths, erased.request_id, [*findings.open_stores, *erased.compaction.kept_by_tags])
+        closed = close(paths, erased, findings)
         report = {
             "erased": erased.deleted,
             "versions_pruned": erased.compaction.versions_pruned,
             # A tagged version still holds the person; its owner has to delete the tag.
             "kept_by_tags": erased.compaction.kept_by_tags,
-            "complete": findings.complete and not erased.compaction.kept_by_tags,
+            "complete": closed.complete,
+            # An incomplete erasure keeps the registry row and the freeze, so it can be run again.
+            "registry_row": "deleted" if closed.complete else "kept for review",
+            "open_stores": closed.open_stores,
             "residuals": findings.residuals,
             # Only a name shared with someone kept, and nothing to say whose: a person reviews these.
             "possible_residuals": findings.possible,

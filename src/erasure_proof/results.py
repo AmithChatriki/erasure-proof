@@ -7,14 +7,20 @@ from dataclasses import dataclass
 
 from erasure_proof.eraser import REGISTERED
 
-# Oracle stores the eraser answers for: the ones it registers, the earlier
-# versions of the table it registers and the free pages of its SQLite files.
+# Oracle stores the eraser answers for: the ones it registers, the registry
+# whose row it closes, the earlier versions of the table it registers and the
+# free pages of its SQLite files.
 REGISTERED_STORES = {name for name, _ in REGISTERED} | {
+    "registry",
     "chunks@earlier",
     "registry.sqlite bytes",
     "cache.sqlite bytes",
 }
 EARLIER_VERSIONS = "chunks@earlier"
+# The registry row and its bytes. An erasure the verifier finds incomplete
+# keeps the row on purpose, so it can be run again; that row is held for
+# review, not left behind.
+HELD_STORES = {"registry", "registry.sqlite bytes"}
 # Stores that hold records, as opposed to derived copies the service rebuilds
 # on the next question. Losing a kept customer's record here is collateral
 # damage; losing a cached answer that quoted their ticket is not.
@@ -41,6 +47,8 @@ class Outcome:
     # Earlier versions of the chunks table in which the verifier found or flagged the person.
     versions_found: int
     verdict_complete: bool
+    # The erasure closed incomplete, so the registry row was kept for review.
+    held: bool
     omitted_flagged: bool
     # Erase and verify, the compaction inside the erase included.
     seconds: float
@@ -57,13 +65,19 @@ class Outcome:
         # A tagged version is kept on purpose (an audit snapshot), so what it
         # holds is reported and the erasure is not called complete, but it is
         # not gated: only the tag's owner can delete it.
-        skip = {EARLIER_VERSIONS} if self.tagged else set()
+        skip = ({EARLIER_VERSIONS} if self.tagged else set()) | self._held_stores
         return sum(n for store, n in self.left.items() if store in REGISTERED_STORES - skip)
 
     @property
     def current_records(self) -> int:
         """Records left in the registered stores' current state, earlier index versions aside."""
-        return sum(n for store, n in self.left.items() if store in REGISTERED_STORES - {EARLIER_VERSIONS})
+        return sum(
+            n for store, n in self.left.items() if store in REGISTERED_STORES - {EARLIER_VERSIONS} - self._held_stores
+        )
+
+    @property
+    def _held_stores(self) -> set[str]:
+        return HELD_STORES if self.held else set()
 
     @property
     def versions_missed(self) -> int:

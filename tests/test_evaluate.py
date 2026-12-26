@@ -1,10 +1,6 @@
 import pytest
 
-from collections import Counter
-
-from erasure_proof.eraser import Compaction, Erasure
-from erasure_proof.evaluate import Stack, run_batch, verdict
-from erasure_proof.verifier import Findings
+from erasure_proof.evaluate import Stack, run_batch
 from erasure_proof.segments import Pick
 
 
@@ -51,7 +47,9 @@ def test_restoring_last_nights_backup_replays_the_ledger_and_erases_them_again(s
     # The archive still holds them and is counted once, apart from data/,
     # which the replay erased again.
     assert o.in_backups == 1 and "backups" not in o.left
-    assert not {"registry", "tickets", "chunks", "cache", "logs", "eval_questions"} & set(o.left)
+    assert not {"tickets", "chunks", "cache", "logs", "eval_questions"} & set(o.left)
+    # The summaries table keeps the erasure open, so the registry row is held for review.
+    assert o.held and o.left_registered == 0
 
 
 def test_a_tagged_snapshot_is_reported_but_not_gated(stack_, plain, tmp_path):
@@ -73,7 +71,3 @@ def test_retained_customers_questions_are_the_controls(stack_, dataset, plain, t
     assert set(batch.flips) == {"customer", "help_centre"}
 
 
-def test_a_kept_tag_makes_a_clean_search_incomplete():
-    clean = Findings(("files:tickets",), Counter(), Counter(), Counter())
-    assert verdict(clean, Erasure({}, Compaction(1, (), 0.1), 1))
-    assert not verdict(clean, Erasure({}, Compaction(1, ("audit (version 3)",), 0.1), 1))

@@ -1,12 +1,13 @@
 """The byte scan and the vector check: the probes that do not read records."""
 
+import shutil
 import sqlite3
 from contextlib import closing
 
 import lancedb
 from retrieval_ci.index import TABLE
 
-from erasure_proof.eraser import compact, erase
+from erasure_proof.eraser import close, compact, erase
 from erasure_proof.verifier import verify
 
 CHUNKS = "lancedb:index/chunks.lance"
@@ -42,12 +43,13 @@ def test_a_deleted_registry_row_in_a_sqlite_free_page_is_found_until_vacuum(serv
     assert verify(served_copy.root, plain, dataset.customers, embedder).residuals["sqlite:registry.sqlite bytes"] == 0
 
 
-def test_after_a_full_erasure_no_byte_scan_finds_them(served_copy, dataset, plain, embedder):
-    erase(served_copy, plain.subject_id, embedder)
+def test_after_an_erasure_closes_no_byte_scan_finds_them(served_copy, dataset, plain, embedder):
+    # Without the unregistered summaries table, the erasure can close complete.
+    shutil.rmtree(served_copy.index / "ticket_summaries.lance")
+    erased = erase(served_copy, plain.subject_id, embedder)
+    assert close(served_copy, erased, verify(served_copy.root, plain, dataset.customers, embedder)).complete
     found = verify(served_copy.root, plain, dataset.customers, embedder)
-    # The summaries table is never erased, so its data file still holds them.
-    raw = {s for s in found.residuals if s.endswith((" bytes", " files"))}
-    assert raw == {"lancedb:index/ticket_summaries.lance files"}
+    assert not {s for s in found.residuals if s.endswith((" bytes", " files"))}
 
 
 def test_a_shared_name_in_raw_bytes_is_not_a_possible_residual(served, dataset, embedder):

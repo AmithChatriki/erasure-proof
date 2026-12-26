@@ -37,6 +37,8 @@ class Row:
     reported_tags: int
     left_unregistered: int
     in_backups: int
+    # Erasures that closed incomplete and kept the registry row for review.
+    held: int
     false_complete: int
     missed: int
     # Earlier versions of the chunks table that held the person, and how many of those the verifier found.
@@ -77,6 +79,7 @@ def row(batch: Batch) -> Row:
         reported_tags=sum(x.left.get(EARLIER_VERSIONS, 0) > 0 and bool(x.kept_by_tags) for x in o),
         left_unregistered=sum(x.left_unregistered > 0 for x in o),
         in_backups=sum(x.in_backups > 0 for x in o),
+        held=sum(x.held for x in o),
         false_complete=sum(x.false_complete for x in o),
         missed=sum(x.missed for x in o),
         versions_held=sum(x.left.get(EARLIER_VERSIONS, 0) for x in o),
@@ -152,9 +155,11 @@ def write(batches: list[Batch], out: Path, *, model_id: str, help_centre: bool, 
         f"embedding model `{model_id}`. {_model_note(model_id)} {_sqlite_note()}",
         "",
         "Each row is the segment's worst seed, named in its second column. A record counts as left when "
-        "the oracle finds it. The stores the eraser answers for are the ones it registers, the earlier "
-        "versions of its chunks table and the free pages of its SQLite files; earlier versions in a tagged "
-        "snapshot are reported but not gated. The unregistered store is `ticket_summaries`, which the "
+        "the oracle finds it. The stores the eraser answers for are the ones it registers, the registry, "
+        "the earlier versions of its chunks table and the free pages of its SQLite files; earlier versions "
+        "in a tagged snapshot are reported but not gated. An erasure the verifier finds incomplete keeps "
+        "the registry row so it can be run again: that row is held for review, counted in its own column "
+        "and not as left behind. The unregistered store is `ticket_summaries`, which the "
         "eraser is never told about and the verifier has to find. Earlier versions found counts the "
         "versions of the chunks table that the oracle says still hold the person and the verifier "
         "found by checking each one out. Collateral counts records of kept "
@@ -238,15 +243,15 @@ def commit() -> str:
 
 def _erasure_table(cells: dict[tuple[str, str], Row], split: str) -> list[str]:
     lines = [
-        "| Segment | Worst seed | Left something behind | Current records left | Readable in earlier index versions | Left in the unregistered store | Held in backups |",
-        "|---|---|---|---|---|---|---|",
+        "| Segment | Worst seed | Left something behind | Current records left | Readable in earlier index versions | Left in the unregistered store | Registry row held for review | Held in backups |",
+        "|---|---|---|---|---|---|---|---|",
     ]
     for segment in SEGMENTS:
         r = cells[segment, split]
         lines.append(
             f"| {segment} | {r.seed} | {r.incomplete} of {r.erasures} | {r.current_records} "
             f"| {r.in_earlier_versions} of {r.erasures}{_tags(r)} | {r.left_unregistered} of {r.erasures} "
-            f"| {r.in_backups} of {r.erasures} |"
+            f"| {r.held} of {r.erasures} | {r.in_backups} of {r.erasures} |"
         )
     return lines
 
