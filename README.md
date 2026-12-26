@@ -17,6 +17,25 @@ Deletes one person from every store of a RAG stack (the vector index and its old
 - The evaluation erases 60 customers per seed in eight segments (direct, aliases, shared tickets, namesakes, retired versions, the omitted store, an ingest planned before the erasure, a backup restored after it), split evenly into dev and held-out. Each segment's batch runs on its own copy of the served stack, and the oracle scores what is left, what kept customers lost, and whether control questions still find their documents. Results are reported per segment on the worst of three seeds, and the gates run on held-out only.
 - The verifier checks the eraser without trusting it. It ignores the eraser's store list and the subject tags: it walks `data/`, opens every LanceDB table, every table in every SQLite file and every other file, and looks for the person's name, aliases, email and mobile number in the text. After an erasure it reports the summaries table the eraser never heard of, and on seed 7 a full search takes under half a second. It also checks out every earlier version of every LanceDB table and probes it the same way, so a version the eraser forgot to prune, or a tag kept, is found without the eraser's word for it. It reads log lines with the current log keys, since anyone holding them can, so a line is clear only once no key left opens it. It also looks past what a table shows. Every SQLite file is read as raw bytes, free pages included, and every Lance data file is read row by row through the Lance file reader, so a row that was deleted but never compacted away is still found; a raw byte scan of a Lance file finds nothing, because Lance compresses it. Every stored vector is embedded again from the strings in its row, and a vector that matches none of them, such as a row whose text was redacted in place, counts as a possible residual, since no one can say whose text it was. These checks find nothing new after this eraser runs, because it compacts and re-embeds; the tests plant each fault and the verifier catches it. It does not search backup archives; the ledger is what covers a restore. It fails closed on namesakes. A record that holds only a name the person shares with a kept customer is a possible residual, and the erasure stays incomplete until a person reviews it, unless the same document holds an identifier of one of them. On seed 7's 20 namesake customers, a v0 erasure leaves 117 records the oracle says are still theirs. The verifier confirms 13 and flags 313 as possible, 104 of which are theirs. Under a rule that let shared-name hits pass, 12 of those 20 erasures would have been reported complete with records still in place.
 
+## Failure modes
+
+| Failure | What happens | How it is handled |
+|---|---|---|
+| A store nobody registered | The eraser never touches it | The verifier finds it by walking `data/`. The summaries table is kept unregistered to prove this: the verifier reports it in all 9 held-out erasures of the omitted-store segment. |
+| A retired row or an earlier table version | The person is one `checkout` away | Rows are deleted in every `doc_version`, then every earlier version is pruned. A tagged version survives; it is reported and the erasure is not called complete. |
+| A deleted row left in a data file | Invisible to queries, still on disk | Compaction with a zero threshold rewrites the file. The verifier reads every Lance data file row by row and every SQLite file as raw bytes. |
+| A ticket shared with another customer | Deleting it takes the other customer's record | The person is redacted and the ticket goes back in as a new version first. Kept customers lost 0 records in every segment. |
+| A write during the erasure | An ingest or a cached answer puts them back | The `erasing` mark refuses it. Measured in its own segment. |
+| A log line about them | An append-only file has no row to delete | Their key is removed and the line can no longer be read, in backups too. A line that also names someone else goes dark for both. |
+| A backup restored after the erasure | The person comes back with the archive | The restore command replays the ledger. Measured in its own segment. Archives keep the person until they age out after 30 days. |
+| A vector left after its text was redacted | The vector still encodes the text | The verifier embeds the strings beside every vector and flags one that matches none. |
+| A name shared with a kept customer | A match may be the other person's | It counts as possible unless the same document settles whose it is, so the erasure stays incomplete until someone reviews it. |
+| A mention with no identifier ("my brother", a job and a village) | Not found by any probe | A stated limit. No segment claims otherwise. |
+| A redacted dispute that still identifies them | The amount, date and reference may point to one person | A stated limit. Not measured. |
+| A crash partway through | Some stores done, others not | Every step can run again, and the ledger row is written before the first store is touched, so a restore replays it. There are no step checkpoints. |
+| An incomplete erasure | The verifier finds something | The verdict goes in the ledger, but the registry row is still deleted. The plan keeps it until the verifier finds nothing; that is not built yet. |
+| Old blocks below the file system | SSDs and snapshots can keep rewritten data | Out of scope. |
+
 ## How to run
 
 ```
@@ -34,3 +53,9 @@ python spikes/lancedb_deletion.py
 ```
 
 `data/`, `truth/`, `backups/` and the files kept beside `data/` (`log-keys.json`, `erasure-ledger.sqlite`, `ledger-key`) are git-ignored. `data/` holds what the service stores; `truth/` holds the generator's customer list and manifest, kept apart so they are not one more store to erase. The same seed always writes the same files. `build` downloads the embedding model pinned in `models.lock.json` (the same revision retrieval-ci pins) on first use; the tests use a hashing embedder and need no download. The evaluation uses the pinned model unless given `--embedder hashing`, and its report names the one it used. It builds every seed in a temporary folder and takes about two minutes per seed; `--record "what changed"` also adds a row to `history.md`.
+
+## Design documents
+
+- [Decision record](docs/decision-record.md): what the eraser and the verifier do, where the build differs from the plan, and the alternatives rejected
+- [Threat model](docs/threat-model.md): every copy of a person and how each one is handled
+- [LanceDB spike](docs/spike-lancedb.md): how deletion behaves on disk in lancedb 0.42.1
