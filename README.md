@@ -4,6 +4,18 @@ Deletes one person from every store of a RAG stack (the vector index and its old
 
 90 of 90 held-out erasures across three seeds now leave nothing in the stores the eraser answers for, up from 0 of 90 at the baseline, and all five held-out gates pass. The last 6 were a backup restored after the erasure: every erasure is now a row in a ledger kept beside `data/`, and a restore replays it, so the person is erased again the moment the archive comes back. Shared tickets are redacted rather than deleted, so kept customers lost 0 records in every segment (21 in the worst segment before). Compacting and pruning the index took earlier versions from 84 erasures to 3, and those 3 are versions a tag keeps, which the eraser reports and never deletes; the verifier finds all 3 on its own. Marking the person `erasing` before anything is deleted stops an ingest planned earlier from putting them back, and request log lines are crypto-shredded by destroying the person's key. The unregistered summaries table still holds the person in all 90, as designed, so the verifier calls none of them complete and every registry row is held for review rather than deleted, which is what the plan's close step asks for. Erase plus verify takes 0.91 s at p95 on this run and 0.75 CPU-seconds per erasure, with no model spend; the last run took 1.12 s, which puts run-to-run spread at about 0.2 s. It was 0.63 s before the verifier began embedding every stored row again to check its vector. Full results by segment: [eval/results/latest.md](eval/results/latest.md); one row per change: [eval/results/history.md](eval/results/history.md). These numbers come from the hashing embedder, because the pinned model could not be downloaded where they were produced.
 
+## Demo
+
+[`demo/dist/erasure-proof.html`](demo/dist/erasure-proof.html) is one self-contained page: download it and open it in a browser. Pick one of three synthetic customers and press Erase. The eraser runs on a copy of seed 7's stores inside the page, then the verifier searches every store for them. The certificate is refused, because the summaries table was never registered and still names them. Press "Register the summaries table and erase again" and it is stamped, with the registry row deleted.
+
+The page runs the matcher, the redaction, the registered erase steps, the log decryption and the verifier's probes in JavaScript (`demo/engine.js`, on top of retrieval-ci's own engine), and a parity test holds it to the Python for all six erasures. LanceDB cannot run in a browser, so earlier table versions, data files read row by row, raw bytes and the vector check come from the same erasure recorded in Python when the page was built, and the page says so. Registering the summaries table exists only in the demo (`summaries.resync`); the evaluation keeps it unregistered.
+
+```
+python -m erasure_proof.demo --out demo/data   # export the stores and the recorded run
+python demo/build.py                          # demo/dist/erasure-proof.html
+node demo/parity.mjs <dir with demo.json and parity.json>
+```
+
 ## Where it stands
 
 - retrieval-ci now tags each chunk with a `subject_ids` list, so a chunk from a ticket that names two customers can be erased for either.

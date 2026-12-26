@@ -26,3 +26,8 @@ truth/
 # Editor and OS
 .vscode/
 .DS_Store
+
+# The demo's export is the page's data, so it is kept.
+!demo/data/
+# Python state the parity test compares; tests/test_demo.py writes a fresh one.
+demo/data/parity.json

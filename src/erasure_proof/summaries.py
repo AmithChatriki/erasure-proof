@@ -7,6 +7,8 @@ that the verifier finds what the eraser was never told about.
 """
 
 import re
+import warnings
+from datetime import timedelta
 from pathlib import Path
 
 import lancedb
@@ -45,3 +47,27 @@ def write_summaries(index_dir: Path, tickets: dict[str, Document], embedder: Emb
     )
     lancedb.connect(str(index_dir)).create_table(TABLE, data=rows, mode="overwrite")
     return len(doc_ids)
+
+
+def resync(index_dir: Path, tickets: dict[str, Document], embedder: Embedder) -> int:
+    """Bring the summaries up to date with the tickets and drop every earlier version.
+
+    What an erasure would have to do here if this table were registered: a
+    deleted ticket's row goes, a redacted ticket's row is written again from
+    the redacted text, and pruning removes the versions that still hold the
+    old rows. Nothing calls it in the evaluation, where the table stays
+    unregistered; the demo uses it to show an erasure that closes. Returns
+    how many rows were removed or rewritten.
+    """
+    table = lancedb.connect(str(index_dir)).open_table(TABLE)
+    before = {row["doc_id"]: row["summary"] for row in table.to_arrow().select(["doc_id", "summary"]).to_pylist()}
+    after = {d: summarise(tickets[d]) for d in tickets}
+    changed = sum(1 for d, text in before.items() if after.get(d) != text)
+    if changed:
+        write_summaries(index_dir, tickets, embedder)
+        table = lancedb.connect(str(index_dir)).open_table(TABLE)
+        with warnings.catch_warnings():
+            # A zero window breaks readers on older versions, which is the point here.
+            warnings.filterwarnings("ignore", message=r"optimize\(cleanup_older_than=0\)", category=UserWarning)
+            table.optimize(cleanup_older_than=timedelta(0), compaction_options={"materialize_deletions_threshold": 0.0})
+    return changed
